@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on Holiday Hack Challenge 2026</title>
+    <link>http://localhost:1313/tags/</link>
+    <description>Recent content in Tags on Holiday Hack Challenge 2026</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 </copyright>
+    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>HHC</title>
+      <link>http://localhost:1313/tags/hhc/</link>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/tags/hhc/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>SANS</title>
+      <link>http://localhost:1313/tags/sans/</link>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/tags/sans/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>HHC2026</title>
+      <link>http://localhost:1313/tags/hhc2026/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/tags/hhc2026/</guid>
+      <description></description>
+      
+    </item>
+    
+  </channel>
+</rss>
