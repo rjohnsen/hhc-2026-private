@@ -10,6 +10,8 @@ showTableOfContents = true
 showReadingTime = true
 +++
 
+{{< katex >}}
+
 <!-- Add NPC portrait: ![NPC name](npc.png) -->
 
 ## Objective

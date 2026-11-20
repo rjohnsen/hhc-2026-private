@@ -3,20 +3,28 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
-    <loc>http://localhost:1313/posts/hello-world/</loc>
-    <lastmod>2026-11-19T13:41:47+01:00</lastmod>
+    <loc>http://localhost:1313/articles/</loc>
+    <lastmod>2026-11-20T08:16:36+01:00</lastmod>
   </url>
   <url>
     <loc>http://localhost:1313/</loc>
+    <lastmod>2026-11-20T08:16:36+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/holiday-hack-hero/</loc>
+    <lastmod>2026-11-20T08:16:36+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/holiday-hack-orientation/</loc>
+    <lastmod>2026-11-19T14:26:48+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/posts/hello-world/</loc>
     <lastmod>2026-11-19T13:41:47+01:00</lastmod>
   </url>
   <url>
     <loc>http://localhost:1313/posts/</loc>
     <lastmod>2026-11-19T13:41:47+01:00</lastmod>
-  </url>
-  <url>
-    <loc>http://localhost:1313/articles/</loc>
-    <lastmod>2026-11-19T00:00:00+00:00</lastmod>
   </url>
   <url>
     <loc>http://localhost:1313/articles/introduction/</loc>
