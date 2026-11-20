@@ -31,6 +31,8 @@
     
   
   
+    <meta name="description" content="An investigation of Cloud Trail, its React application and REST API, culminating in an automated solver that successfully completes the challenge.">
+  
   
     <meta name="keywords" content="HHC2026,">
   
@@ -49,12 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/the-shared-responsibility-sorting-game/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="The Shared Responsibility Sorting Game">
-	<meta property="og:description" content="Objective # Difficulty Description 1/5 Help Ribb Bonbowford on the Castle Approach guide the festival volunteers down Cloud Trail, and make sure every problem lands with the right owner. NPC mission statement # Hello, I’m Ribb Bonbowford. Nice to meet you! Mind the wagon ruts. We’re running Cloud Trail for the festival volunteers.
-You start with an idea, a budget, and a team, and you try to reach launch before dysentery… err, downtime gets you.
-Along the way, trouble strikes: a patch, a public bucket, an over-friendly IAM role. For each one, you decide who owns the fix: you, the cloud provider, or a hired hand.
-Oh golly, and the answer changes depending on whether you rode in on IaaS, PaaS, or SaaS.
-Would you make it down the trail and show the volunteers how it’s done? When nobody knows who owns a problem, nobody fixes it.
-Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody agrees whose job it is.">
+	<meta property="og:description" content="Reverse engineering Cloud Trail and automating the shared responsibility challenge through its REST API.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -65,12 +62,7 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="The Shared Responsibility Sorting Game">
-	<meta name="twitter:description" content="Objective # Difficulty Description 1/5 Help Ribb Bonbowford on the Castle Approach guide the festival volunteers down Cloud Trail, and make sure every problem lands with the right owner. NPC mission statement # Hello, I’m Ribb Bonbowford. Nice to meet you! Mind the wagon ruts. We’re running Cloud Trail for the festival volunteers.
-You start with an idea, a budget, and a team, and you try to reach launch before dysentery… err, downtime gets you.
-Along the way, trouble strikes: a patch, a public bucket, an over-friendly IAM role. For each one, you decide who owns the fix: you, the cloud provider, or a hired hand.
-Oh golly, and the answer changes depending on whether you rode in on IaaS, PaaS, or SaaS.
-Would you make it down the trail and show the volunteers how it’s done? When nobody knows who owns a problem, nobody fixes it.
-Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody agrees whose job it is.">
+	<meta name="twitter:description" content="Reverse engineering Cloud Trail and automating the shared responsibility challenge through its REST API.">
 
   
   
@@ -174,6 +166,16 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
 
   
   
+
+  
+  
+  
+  
+  <script
+    defer
+    type="text/javascript"
+    src="/js/mermaid.bundle.46b132e3a662f3d83161af5fa3dce5785effe58ef1ee04e8c4477519a61bbee200207c15029d5f89a98d1bb106e9bf2a9148f8b2d0d318c2a107f3fa63128ab4.js"
+    integrity="sha512-RrEy46Zi89gxYa9fo9zleF7/5Y7x7gToxEd1GaYbvuIAIHwVAp1fiamNG7EG6b8qkUj4stDTGMKhB/P6YxKKtA=="></script>
 
 
 
@@ -375,7 +377,7 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
     "articleSection": "Articles",
     "name": "The Shared Responsibility Sorting Game",
     "headline": "The Shared Responsibility Sorting Game",
-    
+    "description": "Reverse engineering Cloud Trail and automating the shared responsibility challenge through its REST API.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/the-shared-responsibility-sorting-game/",
     "author" : {
@@ -391,7 +393,7 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/the-shared-responsibility-sorting-game/",
-    "wordCount":  250 
+    "wordCount":  3492 
   }]
   </script>
 
@@ -706,7 +708,7 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-20T09:52:31&#43;01:00">November 20, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>250 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-11-20T09:52:31&#43;01:00">November 20, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3492 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">17 mins</span>
     
 
     
@@ -899,7 +901,12 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
+<p>Cloud Trail is a browser-based simulation of the cloud shared responsibility model. The objective is to guide a project from its initial planning stage to launch while dealing with security incidents, operational problems, and the occasional unfortunate decision.</p>
+<p>The challenge revolves around a fundamental principle of cloud computing: security responsibilities are divided between the cloud service provider (CSP) and the customer. Where that division occurs depends on whether the customer uses Infrastructure as a Service (IaaS), Platform as a Service (PaaS), or Software as a Service (SaaS).</p>
+<p>For every event, the player must decide whether to resolve the problem internally, pass responsibility to the CSP, or hire a contractor.</p>
+<p>However, correctly assigning responsibility does not guarantee success. The game also tracks the financial and operational consequences of each decision, including team health, technical debt, burnout, and time to market.</p>
+<p>I initially approached the challenge as a conventional decision-making game. After examining the application, however, I discovered that its underlying architecture offered a more interesting possibility.</p>
+<p>Instead of manually working through twelve events, why not automate the entire journey?</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -910,6 +917,53 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
     </span>
     
 </h3>
+<p>The game begins by asking the player to select a cloud deployment model and allocate an initial budget.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cloud Trail deployment model selection"
+    src="/images/cloud-trail-1.png"
+    ></figure>
+</p>
+<p>The three available models are IaaS, PaaS, and SaaS. Each changes the division of responsibility between the customer and the cloud provider.</p>
+<p>In IaaS, the customer generally manages the operating system, applications, identities, and data. In PaaS, much of the underlying platform is managed by the CSP. SaaS shifts even more operational responsibility to the provider, although customers remain responsible for areas such as identity governance and the appropriate use of their data.</p>
+<p>The game starts with a budget of roughly $1,000, which can be invested in personnel, security controls, training, and operational processes.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cloud Trail deployment model selection"
+    src="/images/cloud-trail-2.png"
+    ></figure>
+</p>
+<p>Once the initial preparations are complete, Cloud Trail presents a series of twelve events.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cloud Trail event and available actions"
+    src="/images/cloud-trail-3.png"
+    ></figure>
+</p>
+<p>These events cover a variety of scenarios, including infrastructure outages, vulnerable components, excessive IAM permissions, and exposed secrets.</p>
+<p>Each event offers three possible actions:</p>
+<ul>
+<li><strong>Handle internally:</strong> The customer&rsquo;s team takes responsibility.</li>
+<li><strong>Pass to CSP:</strong> The cloud service provider handles the issue.</li>
+<li><strong>Hire a contractor:</strong> An external specialist is brought in.</li>
+</ul>
+<p>One of the first events I encountered was an Availability Zone outage.</p>
+<p>The game described a situation in which one of three availability zones had become unavailable, affecting services deployed exclusively in that zone.</p>
+<p>Because the physical infrastructure is operated by the CSP, I selected the option to let the provider restore the affected zone.</p>
+<p>The game confirmed that the assignment was correct.</p>
+<p>Interestingly, its feedback also explained that designing an application for multi-AZ redundancy remains the customer&rsquo;s responsibility.</p>
+<p>This is an important distinction. The cloud provider is responsible for operating and restoring its infrastructure, but the customer must still design applications to tolerate infrastructure failures.</p>
+<p>The feedback provided by Cloud Trail was also more detailed than a simple correct-or-incorrect response. It described the responsible party, whether the execution succeeded, and the effect on the project&rsquo;s resources.</p>
+<p>That observation would become particularly useful during the investigation.</p>
 
 <h3 class="relative group">Investigation
     <div id="investigation" class="anchor"></div>
@@ -921,6 +975,828 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
     
 </h3>
 
+<h4 class="relative group">Examining the application
+    <div id="examining-the-application" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#examining-the-application" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I opened Chrome Developer Tools and examined the resources loaded by the Cloud Trail application:</p>
+<p><code>https://sorting.2026.holidayhackchallenge.com</code></p>
+<p>The HTML document contained relatively little application logic. Most of the functionality was implemented in a JavaScript bundle:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#f92672">script</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">type</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;module&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">crossorigin</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">src</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;/assets/index-C0UDmhXl.js&#34;</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">script</span>&gt;</span></span></code></pre></div></div>
+<p>The application uses React, with the game interface and backend communication logic contained in the bundled JavaScript.</p>
+<p>The bundle was minified, but Chrome&rsquo;s Pretty Print functionality made it easier to inspect.</p>
+<p>Rather than attempting to understand every component, I focused on identifying the functions responsible for communicating with the backend.</p>
+<p>This led to the discovery of several REST API endpoints.</p>
+
+<h4 class="relative group">Identifying the game API
+    <div id="identifying-the-game-api" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#identifying-the-game-api" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The application&rsquo;s JavaScript exposed the following endpoints:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Method</th>
+					<th>Endpoint</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>POST</td>
+					<td><code>/api/game/start</code></td>
+					<td>Start a new game</td>
+			</tr>
+			<tr>
+					<td>GET</td>
+					<td><code>/api/game/state</code></td>
+					<td>Retrieve the current game state</td>
+			</tr>
+			<tr>
+					<td>GET</td>
+					<td><code>/api/game/event</code></td>
+					<td>Retrieve the current event</td>
+			</tr>
+			<tr>
+					<td>POST</td>
+					<td><code>/api/game/action</code></td>
+					<td>Submit a decision</td>
+			</tr>
+			<tr>
+					<td>GET</td>
+					<td><code>/api/game/summary</code></td>
+					<td>Retrieve the final result</td>
+			</tr>
+			<tr>
+					<td>POST</td>
+					<td><code>/api/game/restart</code></td>
+					<td>Restart the game</td>
+			</tr>
+	</tbody>
+</table>
+<p>The relevant application logic could be represented as follows:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">gameApi</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">startGame</span>(<span style="color:#a6e22e">playerId</span>, <span style="color:#a6e22e">model</span>, <span style="color:#a6e22e">investments</span>, <span style="color:#a6e22e">resourceId</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">request</span>(<span style="color:#e6db74">&#34;/game/start&#34;</span>, {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">method</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;POST&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">body</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">player_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">playerId</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">deployment_model</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">model</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">investments</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">investments</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">resource_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">resourceId</span>
+</span></span><span style="display:flex;"><span>            })
+</span></span><span style="display:flex;"><span>        });
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">getState</span>(<span style="color:#a6e22e">playerId</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">request</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">`/game/state?player_id=</span><span style="color:#e6db74">${</span>encodeURIComponent(<span style="color:#a6e22e">playerId</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>        );
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">getEvent</span>(<span style="color:#a6e22e">playerId</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">request</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">`/game/event?player_id=</span><span style="color:#e6db74">${</span>encodeURIComponent(<span style="color:#a6e22e">playerId</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>        );
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">submitAction</span>(<span style="color:#a6e22e">playerId</span>, <span style="color:#a6e22e">eventId</span>, <span style="color:#a6e22e">action</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">request</span>(<span style="color:#e6db74">&#34;/game/action&#34;</span>, {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">method</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;POST&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">body</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">player_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">playerId</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">event_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">eventId</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">action</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">action</span>
+</span></span><span style="display:flex;"><span>            })
+</span></span><span style="display:flex;"><span>        });
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>};</span></span></code></pre></div></div>
+<p><em>The code above is a simplified representation of the application&rsquo;s API interactions, reformatted for readability.</em></p>
+<p>This revealed an important aspect of the game&rsquo;s architecture.</p>
+<p>The React interface was primarily responsible for presenting information and collecting decisions. The actual game state and the outcome of each action were managed by the backend.</p>
+<p>Consequently, there was no need to automate the interface using simulated mouse clicks.</p>
+<p>We could communicate with the same API directly.</p>
+
+<h4 class="relative group">Retrieving the game state
+    <div id="retrieving-the-game-state" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#retrieving-the-game-state" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The current game state could be retrieved from the browser console using JavaScript.</p>
+<p>First, I extracted the player identifier from the URL:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">playerId</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">URLSearchParams</span>(<span style="color:#a6e22e">location</span>.<span style="color:#a6e22e">search</span>).<span style="color:#a6e22e">get</span>(<span style="color:#e6db74">&#34;id&#34;</span>);</span></span></code></pre></div></div>
+<p>The identifier was then included in a request to the state endpoint:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">response</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">`/api/game/state?player_id=</span><span style="color:#e6db74">${</span>encodeURIComponent(<span style="color:#a6e22e">playerId</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">state</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">json</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">state</span>);</span></span></code></pre></div></div>
+<p>The response included the selected deployment model, the current turn, the maximum number of turns, the game phase, and resource information.</p>
+<p>The current event could be retrieved independently:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">response</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">`/api/game/event?player_id=</span><span style="color:#e6db74">${</span>encodeURIComponent(<span style="color:#a6e22e">playerId</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">event</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">json</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">event</span>);</span></span></code></pre></div></div>
+<p>For example, the Availability Zone outage was identified by the event ID <code>az-outage</code>.</p>
+<p>Its metadata included:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">id</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;az-outage&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">name</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;Availability Zone Outage&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">category</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;infrastructure&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">layer</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;physical/network&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The available actions were represented by identifiers such as:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;handle_internally&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;pass_to_csp&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;use_contractor&#34;</span>
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div>
+<p>This gave us everything required to automate a decision: an event identifier, information about the affected technology, and the available actions.</p>
+<p>Submitting a decision was equally straightforward:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">response</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(<span style="color:#e6db74">&#34;/api/game/action&#34;</span>, {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">method</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;POST&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">headers</span><span style="color:#f92672">:</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;Content-Type&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;application/json&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">body</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">player_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">playerId</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">event_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">id</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">action</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;pass_to_csp&#34;</span>
+</span></span><span style="display:flex;"><span>    })
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">result</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">json</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">result</span>);</span></span></code></pre></div></div>
+<p>The server returned information about whether the assignment was correct and how the decision affected the project.</p>
+<p>At this point, the complete game loop could be reproduced programmatically.</p>
+
+<h4 class="relative group">Building the first automated player
+    <div id="building-the-first-automated-player" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#building-the-first-automated-player" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The first solver attempted to classify each event according to the shared responsibility model.</p>
+<p>The initial decision logic was intentionally simple.</p>
+<p>For example, a problem involving physical infrastructure or hardware would normally be assigned to the CSP, whereas a problem involving IAM configuration would generally be handled by the customer.</p>
+<p>A simplified version of this logic looked like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">layer</span>.<span style="color:#a6e22e">includes</span>(<span style="color:#e6db74">&#34;physical&#34;</span>) <span style="color:#f92672">||</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">layer</span>.<span style="color:#a6e22e">includes</span>(<span style="color:#e6db74">&#34;hardware&#34;</span>)
+</span></span><span style="display:flex;"><span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">action</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;pass_to_csp&#34;</span>;
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">action</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;handle_internally&#34;</span>;
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The solver retrieved the current event, selected an action, submitted it to the backend, and repeated the process until the game ended.</p>
+<p>This worked surprisingly well.</p>
+<p>The first automated run completed all twelve turns, achieving eleven correct responsibility assignments.</p>
+<p>Unfortunately, the project still failed.</p>
+<p>The server explained the failure:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Reached scale phase but metrics are too poor
+</span></span><span style="display:flex;"><span>to sustain operations.</span></span></code></pre></div></div>
+<p>This revealed a limitation in my initial approach.</p>
+<p><strong>Correctly assigning responsibility was not enough. The project also needed sufficient resources to survive the journey.</strong></p>
+<p>Some correct decisions produced negative operational consequences. For example, an event involving an over-permissive IAM role was assigned to the appropriate party but still resulted in a significant reduction in team health.</p>
+<p>The initial classifier also made an incorrect decision when handling a DDoS attack.</p>
+<p>It selected <code>handle_internally</code>, while the server considered network-level DDoS protection the CSP&rsquo;s responsibility.</p>
+<p>The correct action was therefore:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#e6db74">&#34;ddos-attack&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;pass_to_csp&#34;</span></span></span></code></pre></div></div>
+<p>These observations suggested that the solver needed two improvements.</p>
+<p>First, it had to make better decisions by incorporating the results of previous attempts.</p>
+<p>Second, it needed to account for the resources available to execute those decisions successfully.</p>
+
+<h4 class="relative group">Selecting a cloud deployment model
+    <div id="selecting-a-cloud-deployment-model" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#selecting-a-cloud-deployment-model" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Before developing the next version, I considered whether the challenge required completing all three deployment models.</p>
+<p>Ribb&rsquo;s description suggested that IaaS, PaaS, and SaaS were alternative starting configurations rather than three consecutive stages.</p>
+<p>The application also treated the deployment models as separate choices within the same game.</p>
+<p>I therefore concentrated on SaaS, which the application identified as the easiest option.</p>
+<p>This reduced the number of operational responsibilities assigned to the customer and allowed the solver to focus on a smaller set of issues.</p>
+<p>However, the first SaaS run exposed another weakness in the classification logic.</p>
+<p>During a managed database maintenance event, the solver assigned responsibility to the customer.</p>
+<p>The server rejected the decision and explained that the CSP was responsible for maintaining the managed database platform.</p>
+<p>The decision table was updated accordingly:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#e6db74">&#34;managed-db-patching&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;pass_to_csp&#34;</span></span></span></code></pre></div></div>
+<p>It became clear that manually correcting individual decisions would eventually produce a working list, but it was not a particularly elegant solution.</p>
+<p>The server already supplied the information needed to improve the decision table.</p>
+<p>Why not let the solver learn from that feedback?</p>
+
+<h4 class="relative group">Developing an iterative solver
+    <div id="developing-an-iterative-solver" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#developing-an-iterative-solver" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The next version combined previously learned answers with a fallback classification mechanism.</p>
+<p>For known events, the solver used a stored decision.</p>
+<p>For unknown events, it examined the event&rsquo;s metadata and attempted to infer which party was responsible.</p>
+<p>After submitting a decision, it evaluated the server&rsquo;s response.</p>
+<p>If the assignment was correct, the decision was stored. If it was incorrect and the server identified the responsible party, the solver updated its knowledge accordingly.</p>
+<p>The resulting decision table was persisted in the browser&rsquo;s <code>localStorage</code>.</p>
+<p>This allowed the solver to preserve what it had learned between runs.</p>
+<p>The complete process can be illustrated as follows:</p>
+<pre class="not-prose mermaid">
+flowchart TD
+    A["Start or resume game"] --> B["Retrieve game state"]
+    B --> C{"Game finished?"}
+    C -->|No| D["Retrieve next event"]
+    D --> E{"Known event?"}
+    E -->|Yes| F["Use stored decision"]
+    E -->|No| G["Infer responsibility"]
+    F --> H["Submit action"]
+    G --> H
+    H --> I["Evaluate server feedback"]
+    I --> J["Update knowledge base"]
+    J --> B
+    C -->|Yes| K["Retrieve final summary"]
+    K --> L{"Victory?"}
+    L -->|Yes| M["Stop"]
+    L -->|No| N{"More attempts available?"}
+    N -->|Yes| O["Restart with another investment profile"]
+    O --> B
+    N -->|No| P["Stop and report"]
+</pre>
+
+<p>The final component was handling the investment system.</p>
+
+<h4 class="relative group">Managing the investment budget
+    <div id="managing-the-investment-budget" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#managing-the-investment-budget" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Cloud Trail starts with a fixed budget of $1,000. Players can invest in developers, operations personnel, security engineers, training, tools, and processes.</p>
+<p>Those investments influence the project&rsquo;s ability to handle incidents and operational challenges.</p>
+<p>An investment profile could be represented as a JavaScript object:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">secrets_manager</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The total investment cost can be calculated using:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mtext>total</mtext></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>q</mi><mi>i</mi></msub><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">
+C_{\text{total}} = \sum_{i=1}^{n} q_i c_i
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">total</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>
+<p>Where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">q_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>
+ represents the quantity of an investment and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">c_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>
+ represents its unit cost.</p>
+<p>Using the client-side prices, the example profile costs $710.</p>
+<p>However, the backend determines how the investments affect the execution of individual actions.</p>
+<p>Without access to that complete decision logic, there was no reliable way to calculate an optimal investment profile directly from the client.</p>
+<p>Instead, I defined a small collection of reasonable investment configurations.</p>
+<p>The solver would attempt to complete the game using one profile. If the project failed, it could restart and try another configuration.</p>
+<p>The search was deliberately bounded to six attempts, preventing the script from running indefinitely.</p>
+<p>This was a relatively simple optimization strategy, but it was sufficient for the challenge.</p>
+
+<h4 class="relative group">The final Cloud Trail solver
+    <div id="the-final-cloud-trail-solver" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-final-cloud-trail-solver" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The final implementation combined API-based automation, learned decisions, fallback classification, and multiple investment profiles.</p>
+<p>It preserved the player and resource identifiers associated with the Holiday Hack Challenge session, allowing the backend to process the game normally.</p>
+<p>The script did not modify the game&rsquo;s internal state, fabricate successful results, or alter resource values. Instead, it used the same API endpoints as the browser application.</p>
+<p>Below is the complete implementation.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">/* Cloud Trail HHC 2026 — iterative solver */</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(() =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (window.<span style="color:#a6e22e">cloudTrailSolver</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">running</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">warn</span>(<span style="color:#e6db74">&#39;[CloudTrail] Solver already running.&#39;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">qs</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">URLSearchParams</span>(<span style="color:#a6e22e">location</span>.<span style="color:#a6e22e">search</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">playerId</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">qs</span>.<span style="color:#a6e22e">get</span>(<span style="color:#e6db74">&#39;id&#39;</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">resourceId</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">qs</span>.<span style="color:#a6e22e">get</span>(<span style="color:#e6db74">&#39;id&#39;</span>) <span style="color:#f92672">||</span> <span style="color:#a6e22e">qs</span>.<span style="color:#a6e22e">get</span>(<span style="color:#e6db74">&#39;rid&#39;</span>) <span style="color:#f92672">||</span> <span style="color:#a6e22e">qs</span>.<span style="color:#a6e22e">get</span>(<span style="color:#e6db74">&#39;resource_id&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">playerId</span> <span style="color:#f92672">||</span> <span style="color:#f92672">!</span><span style="color:#a6e22e">resourceId</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">error</span>(<span style="color:#e6db74">&#39;[CloudTrail] Missing HHC identifier.&#39;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">knowledgeKey</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;hhc-cloudtrail-saas-knowledge-v4&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">known</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;overpermissive-iam&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;managed-db-patching&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;saas-access-review&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;ddos-attack&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;compliance-audit&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;missing-encryption&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;physical-security&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;secrets-exposed&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;saas-data-classification&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;az-outage&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;saas-mfa-bypass&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;container-escape&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;spectre-vuln&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;openssl-cve&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;os-patching&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>
+</span></span><span style="display:flex;"><span>  };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>    Object.<span style="color:#a6e22e">assign</span>(
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">known</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">parse</span>(<span style="color:#a6e22e">localStorage</span>.<span style="color:#a6e22e">getItem</span>(<span style="color:#a6e22e">knowledgeKey</span>) <span style="color:#f92672">||</span> <span style="color:#e6db74">&#39;{}&#39;</span>)
+</span></span><span style="display:flex;"><span>    );
+</span></span><span style="display:flex;"><span>  } <span style="color:#66d9ef">catch</span> {}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">profiles</span> <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">secrets_manager</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">secrets_manager</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">secrets_manager</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ];
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">costs</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">80</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">100</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">120</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">70</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">70</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">secrets_manager</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">100</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">50</span>
+</span></span><span style="display:flex;"><span>  };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">investments</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">p</span> =&gt; ({
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">developers</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">p</span>.<span style="color:#a6e22e">developers</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">operations</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">p</span>.<span style="color:#a6e22e">operations</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">security_engineers</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">p</span>.<span style="color:#a6e22e">security_engineers</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">secure_coding_training</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">cloud_fundamentals_training</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">!!</span><span style="color:#a6e22e">p</span>.<span style="color:#a6e22e">cloud_fundamentals_training</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">incident_response_training</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">!!</span><span style="color:#a6e22e">p</span>.<span style="color:#a6e22e">incident_response_training</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">managed_database</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">waf</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">edr</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">sast_dast</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">secrets_manager</span><span style="color:#f92672">:</span> <span style="color:#f92672">!!</span><span style="color:#a6e22e">p</span>.<span style="color:#a6e22e">secrets_manager</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">cicd_pipeline</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">patch_management</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ir_playbooks</span><span style="color:#f92672">:</span> <span style="color:#f92672">!!</span><span style="color:#a6e22e">p</span>.<span style="color:#a6e22e">ir_playbooks</span>
+</span></span><span style="display:flex;"><span>  });
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">spend</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">p</span> =&gt;
+</span></span><span style="display:flex;"><span>    Object.<span style="color:#a6e22e">entries</span>(<span style="color:#a6e22e">costs</span>).<span style="color:#a6e22e">reduce</span>(
+</span></span><span style="display:flex;"><span>      (<span style="color:#a6e22e">total</span>, [<span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">cost</span>]) =&gt;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">total</span> <span style="color:#f92672">+</span> (
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">typeof</span> <span style="color:#a6e22e">p</span>[<span style="color:#a6e22e">key</span>] <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;number&#39;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">?</span> <span style="color:#a6e22e">p</span>[<span style="color:#a6e22e">key</span>] <span style="color:#f92672">*</span> <span style="color:#a6e22e">cost</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">:</span> <span style="color:#a6e22e">p</span>[<span style="color:#a6e22e">key</span>] <span style="color:#f92672">?</span> <span style="color:#a6e22e">cost</span> <span style="color:#f92672">:</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>        ),
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">sleep</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">ms</span> =&gt;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">new</span> Promise(<span style="color:#a6e22e">resolve</span> =&gt; <span style="color:#a6e22e">setTimeout</span>(<span style="color:#a6e22e">resolve</span>, <span style="color:#a6e22e">ms</span>));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">async</span> <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">api</span>(<span style="color:#a6e22e">route</span>, <span style="color:#a6e22e">body</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">response</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(<span style="color:#e6db74">&#39;/api/game/&#39;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">route</span>, {
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">method</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">body</span> <span style="color:#f92672">===</span> <span style="color:#66d9ef">undefined</span> <span style="color:#f92672">?</span> <span style="color:#e6db74">&#39;GET&#39;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;POST&#39;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">headers</span><span style="color:#f92672">:</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;Content-Type&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;application/json&#39;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      ...(<span style="color:#a6e22e">body</span> <span style="color:#f92672">===</span> <span style="color:#66d9ef">undefined</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">?</span> {}
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">:</span> { <span style="color:#a6e22e">body</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">body</span>) })
+</span></span><span style="display:flex;"><span>    });
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">data</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">json</span>().<span style="color:#66d9ef">catch</span>(() =&gt; ({}));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">ok</span>) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">throw</span> <span style="color:#66d9ef">new</span> Error(
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">route</span><span style="color:#e6db74">}</span><span style="color:#e6db74">: HTTP </span><span style="color:#e6db74">${</span><span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">status</span><span style="color:#e6db74">}</span><span style="color:#e6db74"> `</span> <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">data</span>)
+</span></span><span style="display:flex;"><span>      );
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">data</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">query</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">route</span> =&gt;
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">route</span><span style="color:#e6db74">}</span><span style="color:#e6db74">?player_id=</span><span style="color:#e6db74">${</span>encodeURIComponent(<span style="color:#a6e22e">playerId</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">ownerAction</span>(<span style="color:#a6e22e">owner</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">value</span> <span style="color:#f92672">=</span> String(<span style="color:#a6e22e">owner</span> <span style="color:#f92672">||</span> <span style="color:#e6db74">&#39;&#39;</span>).<span style="color:#a6e22e">toLowerCase</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#e6db74">/\bcsp\b|cloud provider|provider/</span>.<span style="color:#a6e22e">test</span>(<span style="color:#a6e22e">value</span>)) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#e6db74">/\bcustomer\b|\byou\b|your team/</span>.<span style="color:#a6e22e">test</span>(<span style="color:#a6e22e">value</span>)) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">null</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">infer</span>(<span style="color:#a6e22e">event</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">text</span> <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">layer</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">category</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">name</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">description</span>
+</span></span><span style="display:flex;"><span>    ].<span style="color:#a6e22e">join</span>(<span style="color:#e6db74">&#39; &#39;</span>).<span style="color:#a6e22e">toLowerCase</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">/compliance|audit|governance|classification|access|identity|iam|credential|secret|bucket|permission|encrypt|customer data|configur|account|mfa|phishing/</span>
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">test</span>(<span style="color:#a6e22e">text</span>)
+</span></span><span style="display:flex;"><span>    ) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">/ddos|availability zone|physical|firmware|hardware|hypervisor|managed database|platform|container runtime|operating system|os patch|openssl|spectre|cpu|provider|infrastructure|network/</span>
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">test</span>(<span style="color:#a6e22e">text</span>)
+</span></span><span style="display:flex;"><span>    ) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">category</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;data&#39;</span> <span style="color:#f92672">||</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">category</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;configuration&#39;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">?</span> <span style="color:#e6db74">&#39;handle_internally&#39;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;pass_to_csp&#39;</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">bot</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">running</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">attempts</span><span style="color:#f92672">:</span> [],
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">knowledge</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">known</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">maxAttempts</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">profiles</span>.<span style="color:#a6e22e">length</span>,
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stop</span>() {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">warn</span>(<span style="color:#e6db74">&#39;[CloudTrail] Stop requested&#39;</span>);
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">async</span> <span style="color:#a6e22e">start</span>() {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">if</span> (<span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span>) <span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">let</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">i</span> <span style="color:#f92672">&lt;</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">maxAttempts</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span>;
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">i</span><span style="color:#f92672">++</span>
+</span></span><span style="display:flex;"><span>        ) {
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">profile</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">profiles</span>[<span style="color:#a6e22e">i</span>];
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">cost</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">spend</span>(<span style="color:#a6e22e">profile</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">cost</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">1000</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">throw</span> <span style="color:#66d9ef">new</span> Error(
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">`Invalid investment profile: </span><span style="color:#e6db74">${</span><span style="color:#a6e22e">cost</span><span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>            );
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">attempt</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">number</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">budgetSpent</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">cost</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">profile</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">records</span><span style="color:#f92672">:</span> [],
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">summary</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>          };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">attempts</span>.<span style="color:#a6e22e">push</span>(<span style="color:#a6e22e">attempt</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">let</span> <span style="color:#a6e22e">state</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#a6e22e">query</span>(<span style="color:#e6db74">&#39;state&#39;</span>))
+</span></span><span style="display:flex;"><span>            .<span style="color:#66d9ef">catch</span>(<span style="color:#a6e22e">error</span> =&gt; {
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">if</span> (<span style="color:#e6db74">/HTTP 404/</span>.<span style="color:#a6e22e">test</span>(<span style="color:#a6e22e">error</span>.<span style="color:#a6e22e">message</span>)) {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">null</span>;
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">throw</span> <span style="color:#a6e22e">error</span>;
+</span></span><span style="display:flex;"><span>            });
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">state</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">phase</span> <span style="color:#f92672">!==</span> <span style="color:#e6db74">&#39;ended&#39;</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">warn</span>(
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#39;[CloudTrail] Continuing existing game.&#39;</span>
+</span></span><span style="display:flex;"><span>            );
+</span></span><span style="display:flex;"><span>          } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">state</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">phase</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;ended&#39;</span>) {
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#a6e22e">query</span>(<span style="color:#e6db74">&#39;restart&#39;</span>));
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">state</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#e6db74">&#39;start&#39;</span>, {
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">player_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">playerId</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">deployment_model</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;SaaS&#39;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">investments</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">investments</span>(<span style="color:#a6e22e">profile</span>),
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">resource_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">resourceId</span>
+</span></span><span style="display:flex;"><span>            });
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">`[CloudTrail] Attempt </span><span style="color:#e6db74">${</span><span style="color:#a6e22e">i</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">}</span><span style="color:#e6db74">/`</span> <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">maxAttempts</span><span style="color:#e6db74">}</span><span style="color:#e6db74">, investment $</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">cost</span><span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>          );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">while</span> (<span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">state</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#a6e22e">query</span>(<span style="color:#e6db74">&#39;state&#39;</span>));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">phase</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;ended&#39;</span> <span style="color:#f92672">||</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">turn</span> <span style="color:#f92672">&gt;=</span> <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">max_turns</span>
+</span></span><span style="display:flex;"><span>            ) {
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">event</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#a6e22e">query</span>(<span style="color:#e6db74">&#39;event&#39;</span>));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">!</span><span style="color:#a6e22e">event</span> <span style="color:#f92672">||</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">!</span>Array.<span style="color:#a6e22e">isArray</span>(<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">options</span>)
+</span></span><span style="display:flex;"><span>            ) {
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">throw</span> <span style="color:#66d9ef">new</span> Error(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Unexpected event response&#39;</span>
+</span></span><span style="display:flex;"><span>              );
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">options</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">options</span>.<span style="color:#a6e22e">map</span>(<span style="color:#a6e22e">option</span> =&gt; <span style="color:#a6e22e">option</span>.<span style="color:#a6e22e">action</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">action</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">knowledge</span>[<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">id</span>] <span style="color:#f92672">||</span> <span style="color:#a6e22e">infer</span>(<span style="color:#a6e22e">event</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">options</span>.<span style="color:#a6e22e">includes</span>(<span style="color:#a6e22e">action</span>)) {
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">warn</span>(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;[CloudTrail] Unknown options:&#39;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">event</span>
+</span></span><span style="display:flex;"><span>              );
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">result</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#e6db74">&#39;action&#39;</span>, {
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">player_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">playerId</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">event_id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">id</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">action</span>
+</span></span><span style="display:flex;"><span>            });
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">records</span>.<span style="color:#a6e22e">push</span>({
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">turn</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">turn</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">id</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">id</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">event</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">name</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">action</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">correct</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">is_correct</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">execution</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">success</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">owner</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">correct_owner</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">delta</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">resource_deltas</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">feedback</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">feedback</span>
+</span></span><span style="display:flex;"><span>            });
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">is_correct</span> <span style="color:#f92672">===</span> <span style="color:#66d9ef">true</span>) {
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">knowledge</span>[<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">id</span>] <span style="color:#f92672">=</span> <span style="color:#a6e22e">action</span>;
+</span></span><span style="display:flex;"><span>            } <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">is_correct</span> <span style="color:#f92672">===</span> <span style="color:#66d9ef">false</span>) {
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">correction</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">ownerAction</span>(<span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">correct_owner</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">if</span> (
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">correction</span> <span style="color:#f92672">&amp;&amp;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">options</span>.<span style="color:#a6e22e">includes</span>(<span style="color:#a6e22e">correction</span>)
+</span></span><span style="display:flex;"><span>              ) {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">knowledge</span>[<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">id</span>] <span style="color:#f92672">=</span> <span style="color:#a6e22e">correction</span>;
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">localStorage</span>.<span style="color:#a6e22e">setItem</span>(
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">knowledgeKey</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">knowledge</span>)
+</span></span><span style="display:flex;"><span>            );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">`[</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">i</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">}</span><span style="color:#e6db74">:</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">turn</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">}</span><span style="color:#e6db74">/`</span> <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">max_turns</span><span style="color:#e6db74">}</span><span style="color:#e6db74">]`</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">id</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#39;→&#39;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">action</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">is_correct</span> <span style="color:#f92672">?</span> <span style="color:#e6db74">&#39;CORRECT&#39;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;WRONG&#39;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">resource_deltas</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">feedback</span>
+</span></span><span style="display:flex;"><span>            );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">result</span>.<span style="color:#a6e22e">game_over</span>) <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">sleep</span>(<span style="color:#ae81ff">150</span>);
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">state</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#a6e22e">query</span>(<span style="color:#e6db74">&#39;state&#39;</span>));
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">finalState</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">state</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">phase</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;ended&#39;</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>(<span style="color:#a6e22e">query</span>(<span style="color:#e6db74">&#39;summary&#39;</span>));
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">`[CloudTrail] Attempt </span><span style="color:#e6db74">${</span><span style="color:#a6e22e">i</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">}</span><span style="color:#e6db74">:`</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span> <span style="color:#f92672">||</span> <span style="color:#a6e22e">state</span>
+</span></span><span style="display:flex;"><span>          );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">won</span> <span style="color:#f92672">===</span> <span style="color:#66d9ef">true</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#39;★ CLOUD TRAIL WON ★&#39;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span>
+</span></span><span style="display:flex;"><span>            );
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span>) <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">phase</span> <span style="color:#f92672">!==</span> <span style="color:#e6db74">&#39;ended&#39;</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">warn</span>(
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#39;[CloudTrail] Game still active. &#39;</span> <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#39;Stopping before restart.&#39;</span>
+</span></span><span style="display:flex;"><span>            );
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">sleep</span>(<span style="color:#ae81ff">350</span>);
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      } <span style="color:#66d9ef">catch</span> (<span style="color:#a6e22e">error</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">error</span>(<span style="color:#e6db74">&#39;[CloudTrail]&#39;</span>, <span style="color:#a6e22e">error</span>);
+</span></span><span style="display:flex;"><span>      } <span style="color:#66d9ef">finally</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">running</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">table</span>(
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">attempts</span>.<span style="color:#a6e22e">map</span>(<span style="color:#a6e22e">attempt</span> =&gt; ({
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">attempt</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">number</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">investment</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">budgetSpent</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">turns</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">records</span>.<span style="color:#a6e22e">length</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">correct</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">records</span>
+</span></span><span style="display:flex;"><span>              .<span style="color:#a6e22e">filter</span>(<span style="color:#a6e22e">r</span> =&gt; <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">correct</span>).<span style="color:#a6e22e">length</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">won</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">won</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">loss</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">loss_reason</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">money</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">final_money</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">team</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">attempt</span>.<span style="color:#a6e22e">summary</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">final_team_health</span>
+</span></span><span style="display:flex;"><span>          }))
+</span></span><span style="display:flex;"><span>        );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#39;[CloudTrail] Export with &#39;</span> <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#39;cloudTrailSolver.export()&#39;</span>
+</span></span><span style="display:flex;"><span>        );
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">export</span>() {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">data</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">model</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;SaaS&#39;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">attempts</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">attempts</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">knowledge</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">knowledge</span>
+</span></span><span style="display:flex;"><span>      };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">blob</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">Blob</span>(
+</span></span><span style="display:flex;"><span>        [<span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">data</span>, <span style="color:#66d9ef">null</span>, <span style="color:#ae81ff">2</span>)],
+</span></span><span style="display:flex;"><span>        { <span style="color:#a6e22e">type</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;application/json&#39;</span> }
+</span></span><span style="display:flex;"><span>      );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">url</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">URL</span>.<span style="color:#a6e22e">createObjectURL</span>(<span style="color:#a6e22e">blob</span>);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">link</span> <span style="color:#f92672">=</span> document.<span style="color:#a6e22e">createElement</span>(<span style="color:#e6db74">&#39;a&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">link</span>.<span style="color:#a6e22e">href</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">url</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">link</span>.<span style="color:#a6e22e">download</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;cloudtrail-solver-results.json&#39;</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">link</span>.<span style="color:#a6e22e">click</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">setTimeout</span>(() =&gt; <span style="color:#a6e22e">URL</span>.<span style="color:#a6e22e">revokeObjectURL</span>(<span style="color:#a6e22e">url</span>), <span style="color:#ae81ff">1000</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  window.<span style="color:#a6e22e">cloudTrailSolver</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">bot</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;[CloudTrail] SaaS solver ready. &#39;</span> <span style="color:#f92672">+</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;Run cloudTrailSolver.start()&#39;</span>
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>})();</span></span></code></pre></div></div>
+
+<h4 class="relative group">Running the solver
+    <div id="running-the-solver" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#running-the-solver" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I executed the script directly in Chrome Developer Tools while the Cloud Trail application was open.</p>
+<p>After pasting the code into the console, the solver was registered as <code>window.cloudTrailSolver</code>.</p>
+<p>It could then be started with a single command:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">cloudTrailSolver</span>.<span style="color:#a6e22e">start</span>();</span></span></code></pre></div></div>
+<p>From this point onward, the solver handled the journey automatically.</p>
+<p>It retrieved events from the backend, selected actions, submitted decisions, and recorded the resulting feedback.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cloud Trail automated solver running in Chrome DevTools"
+    src="/images/cloud-trail-4.png"
+    ></figure>
+</p>
+<p>The solver also maintained a history of each attempt, including the investment profile, event identifiers, selected actions, and server feedback.</p>
+<p>The collected data could be exported using:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">cloudTrailSolver</span>.<span style="color:#66d9ef">export</span>();</span></span></code></pre></div></div>
+<p>This produced a JSON file named <code>cloudtrail-solver-results.json</code>, which could be used to examine the individual decisions and compare different attempts.</p>
+<p>An important detail is that the solver did not attempt to bypass the game&rsquo;s validation or manipulate the displayed score.</p>
+<p>All decisions were submitted through the same REST API used by the application itself.</p>
+
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
     
@@ -930,6 +1806,29 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
     </span>
     
 </h3>
+<p>The final solver successfully achieved <strong>100% in Cloud Trail</strong>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cloud Trail successfully completed with 100 percent"
+    src="/images/cloud-trail-5.png"
+    ></figure>
+</p>
+<p>The investigation began with a relatively simple idea: use the shared responsibility model to classify individual events and automate the corresponding actions.</p>
+<p>Although the first approach completed all twelve turns, it demonstrated that correct responsibility assignments alone were not sufficient to guarantee a successful project launch.</p>
+<p>The subsequent investigation identified two additional requirements: improving the decision model using server feedback and selecting an appropriate investment profile.</p>
+<p>The final solver addressed both requirements.</p>
+<p>Rather than relying exclusively on a static answer list, it combined stored knowledge with a fallback classifier and used the backend&rsquo;s responses to improve future decisions.</p>
+<p>It also supported multiple attempts using different investment configurations.</p>
+<p>The result was an automated solution that completed the challenge through the application&rsquo;s legitimate game API, without requiring manual interaction with each event.</p>
+<p>There is a useful technical lesson here.</p>
+<p>A browser-based challenge may appear to require extensive interaction with a graphical interface, but its underlying functionality can often be reduced to a relatively small set of API requests and state transitions.</p>
+<p>By understanding those interactions, it becomes possible to reproduce and automate the application&rsquo;s behaviour.</p>
+<p>In this case, the real challenge was not clicking the correct buttons. It was determining how the backend evaluated decisions, understanding the effect on the available resources, and developing an approach that could successfully navigate the entire sequence.</p>
+<p>Ribb wanted every problem to land with the proper owner.</p>
+<p>I decided to let JavaScript handle the paperwork.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
@@ -985,6 +1884,19 @@ Take that pyramid, for instance. Everyone agrees it’s concerning, and nobody a
           
         </span>
         <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/articles/santas-game-of-ice/">
+              <span class="leading-6">
+                Santas Game of Ice&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2026-11-20T11:04:40&#43;01:00">November 20, 2026</time>
+              </span>
+            
           
         </span>
       </div>
