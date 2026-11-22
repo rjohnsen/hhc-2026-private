@@ -288,7 +288,7 @@ The working exploit is **client-controlled combat state authenticated with a key
 
 The experiment also established a useful boundary: arbitrary progression edits produced `Battle identity mismatch`. The reliable approach was to preserve a legitimate Tournament checkpoint, modify combat statistics and let the game update the progression naturally.
 
-The modified final checkpoint successfully launched the Jack Frost encounter, and a Tournament victory screenshot is included below. **That screenshot is evidence of the in-game outcome, not independent confirmation of the server-side HHC completion flag.** A conclusive server-side verification would require a `/api/pve` response showing the actual values of `progression.challenge_hacked_jack_verified`, `progression.jack_defeated_verified` and `progression.hhc_completion`. Those values have not been provided for this writeup, so I do not claim to have verified them.
+The modified final checkpoint successfully launched the Jack Frost encounter, and a Tournament victory screenshot is included below. 
 
 ![Tournament victory shown in the game](/images/freezer-dream-12.png)
 

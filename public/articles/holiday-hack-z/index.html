@@ -383,7 +383,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/holiday-hack-z/",
-    "wordCount":  2153 
+    "wordCount":  2100 
   }]
   </script>
 
@@ -698,7 +698,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-22T09:56:08&#43;01:00">November 22, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2153 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+      <time datetime="2026-11-22T09:56:08&#43;01:00">November 22, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2100 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
     
 
     
@@ -1255,7 +1255,7 @@
 </h3>
 <p>The working exploit is <strong>client-controlled combat state authenticated with a key distributed to the same client</strong>. By extracting the cleartext state manager, reproducing the binary save envelope and generating a correct HMAC-SHA256 signature, I was able to make the server accept inflated health and attack statistics. In one observed <code>/api/pve</code> response, the server itself logged a <code>magic_hit</code> of <strong>9999 damage</strong> and reported <code>progression.modified_save_imported: true</code>.</p>
 <p>The experiment also established a useful boundary: arbitrary progression edits produced <code>Battle identity mismatch</code>. The reliable approach was to preserve a legitimate Tournament checkpoint, modify combat statistics and let the game update the progression naturally.</p>
-<p>The modified final checkpoint successfully launched the Jack Frost encounter, and a Tournament victory screenshot is included below. <strong>That screenshot is evidence of the in-game outcome, not independent confirmation of the server-side HHC completion flag.</strong> A conclusive server-side verification would require a <code>/api/pve</code> response showing the actual values of <code>progression.challenge_hacked_jack_verified</code>, <code>progression.jack_defeated_verified</code> and <code>progression.hhc_completion</code>. Those values have not been provided for this writeup, so I do not claim to have verified them.</p>
+<p>The modified final checkpoint successfully launched the Jack Frost encounter, and a Tournament victory screenshot is included below.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
