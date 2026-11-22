@@ -79,10 +79,10 @@ curl -fL \
   -o statemanagers.pck
 ```
 
-This PCK has a standard `GDPC` header, format version 3, and an **unencrypted** directory and file contents. I used a small Python extractor to parse the header, locate the directory, and write the indexed files to disk. The extractor is included in the accompanying `scripts/extract_pck.py`.
+This PCK has a standard `GDPC` header, format version 3, and an **unencrypted** directory and file contents. I used a small Python extractor to parse the header, locate the directory, and write the indexed files to disk. The extractor is available as [extract_pck.py](/resources/freezer-dream/extract_pck.py). Download it to the working directory before running the following command.
 
 ```bash
-python3 scripts/extract_pck.py statemanagers.pck -o extracted
+python3 extract_pck.py statemanagers.pck -o extracted
 find extracted/autoloads -maxdepth 1 -type f -print
 ```
 
@@ -147,11 +147,11 @@ The practical consequence is that anyone with the distributed game assets can cr
 
 #### 3. Reproducing the format in Python
 
-I built `scripts/hhz_save_tool.py` using only the Python standard library. It validates the HMAC before decompressing the payload, reads the JSON, and can encode modified JSON into a new `.hhz` file.
+I built [hhz_save_tool.py](/resources/freezer-dream/hhz_save_tool.py) using only the Python standard library. It validates the HMAC before decompressing the payload, reads the JSON, and can encode modified JSON into a new `.hhz` file.
 
 ```bash
-python3 scripts/hhz_save_tool.py decode save.hhz -o save.json
-python3 scripts/hhz_save_tool.py verify save.hhz
+python3 hhz_save_tool.py decode save.hhz -o save.json
+python3 hhz_save_tool.py verify save.hhz
 ```
 
 Example output:
@@ -164,13 +164,13 @@ Wrote save.json
 Encoding is equally simple:
 
 ```bash
-python3 scripts/hhz_save_tool.py encode modified.json -o modified.hhz
-python3 scripts/hhz_save_tool.py verify modified.hhz
+python3 hhz_save_tool.py encode modified.json -o modified.hhz
+python3 hhz_save_tool.py verify modified.hhz
 ```
 
 The encoder reconstructs the header, compresses the JSON using zlib, generates the HMAC over those compressed bytes, and Base64-encodes the completed binary envelope. It also performs a decode-and-verify round trip after generating the save.
 
-![Decode original save, show selected JSON fields, cahnge, encode and verify modified file](/images/freezer-dream-7.png)
+![Decode an original save, inspect JSON, and verify its HMAC-SHA256 signature](/images/freezer-dream-7.png)
 
 #### 4. Finding the correct game mode
 
@@ -204,34 +204,20 @@ The server's legitimate `/api/pve` response exposed the data model for a fighter
 
 The save JSON contained a nested `player_character_state` object. I preserved the legitimate Tournament structure and modified the player's statistics rather than rewriting the roster or claiming victories that had never happened.
 
-For a **genuine Tournament checkpoint**, decode the exported save and run:
+For a **genuine Tournament checkpoint**, decode the exported save and run the accompanying [modify_save.py](/resources/freezer-dream/modify_save.py) tool. Unlike the earlier experiments with victory counters, this tool edits only the player's combat attributes. It verifies that the checkpoint belongs to Tournament (`saved_game_mode = "pve"`) and that a fighter has actually been selected.
+
+Download [hhz_save_tool.py](/resources/freezer-dream/hhz_save_tool.py) and [modify_save.py](/resources/freezer-dream/modify_save.py) into your working directory, then run:
 
 ```bash
-python3 scripts/hhz_save_tool.py decode tournament-save.hhz -o tournament.json
-
-python3 - <<'PY'
-import json
-from pathlib import Path
-p = Path('tournament.json')
-data = json.loads(p.read_text(encoding='utf-8'))
-assert data['saved_game_mode'] == 'pve', 'Expected a Tournament save'
-assert data['player_character_id'] == 'santa', 'This example uses Santa'
-state = data['player_character_state']
-assert state['id'] == 'santa', 'Unexpected player state'
-state.update({
-    'health': 9999,
-    'max_health': 9999,
-    'energy': 100,
-    'base_melee_damage': 9999,
-    'base_ranged_damage': 9999,
-    'super_damage': 9999,
-})
-p.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
-PY
-
-python3 scripts/hhz_save_tool.py encode tournament.json -o tournament-hacked.hhz
-python3 scripts/hhz_save_tool.py verify tournament-hacked.hhz
+python3 hhz_save_tool.py decode tournament-save.hhz -o tournament.json
+python3 modify_save.py tournament.json
+python3 hhz_save_tool.py encode tournament.json -o tournament-hacked.hhz
+python3 hhz_save_tool.py verify tournament-hacked.hhz
 ```
+
+The modifier sets `health` and `max_health` to `9999`, `energy` to `100`, and `base_melee_damage`, `base_ranged_damage` and `super_damage` to `9999`. It preserves the actual opponent roster, the match history, the progression counters and the existing save owner token. Values may also be specified on the command line using `--health`, `--damage` and `--energy`.
+
+**Important:** The tool requires a real Tournament checkpoint with a non-empty `player_character_state`. A save exported from the main menu is not sufficient.
 
 Import the generated file with **Load Save File**. Unlike a manually forged victory counter, these changes were accepted by the server in a legitimate battle. The visual interface displayed Santa with **9,999 HP**, and the server's combat log recorded an actual `magic_hit` for **9,999 damage**:
 
@@ -280,42 +266,16 @@ The save produced after the Astro Troll encounter was particularly useful. It al
 
 In that save, Astro Troll's stored health was zero and Jack Frost's health was 120. We did **not** need to forge a `battle_id`, invent a `run_id`, or modify the tournament outcome flags. We already had a real checkpoint immediately before Jack.
 
-To reproduce the final modification, decode that checkpoint:
+The same modifier handles the Jack Frost checkpoint. When `final_jack_player_start_state` exists, it updates that nested state as well as `player_character_state`, while keeping the legitimate final-fight progression intact:
 
 ```bash
-python3 scripts/hhz_save_tool.py decode jack-checkpoint.hhz -o jack.json
+python3 hhz_save_tool.py decode jack-checkpoint.hhz -o jack.json
+python3 modify_save.py jack.json
+python3 hhz_save_tool.py encode jack.json -o jack-hacked.hhz
+python3 hhz_save_tool.py verify jack-hacked.hhz
 ```
 
-Then edit the player state, including the separately stored start state for the Jack phase:
-
-```bash
-python3 - <<'PY'
-import json
-from pathlib import Path
-p = Path('jack.json')
-data = json.loads(p.read_text(encoding='utf-8'))
-assert data['saved_game_mode'] == 'pve'
-assert data['is_final_fight'] is True
-assert data['final_jack_phase_active'] is True
-assert data['final_enemy_ids'] == ['astrotroll', 'jackfrost']
-assert data['player_character_id'] == 'santa'
-for name in ('player_character_state', 'final_jack_player_start_state'):
-    state = data[name]
-    assert isinstance(state, dict) and state, f'{name} is missing'
-    state.update({
-        'health': 9999,
-        'max_health': 9999,
-        'energy': 100,
-        'base_melee_damage': 9999,
-        'base_ranged_damage': 9999,
-        'super_damage': 9999,
-    })
-p.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
-PY
-
-python3 scripts/hhz_save_tool.py encode jack.json -o jack-hacked.hhz
-python3 scripts/hhz_save_tool.py verify jack-hacked.hhz
-```
+The tool also checks that the separately stored Jack start state is present when `final_jack_phase_active` is true. It does **not** forge a battle identity, claim an unearned victory or modify server-side completion flags.
 
 The resulting modified save successfully loaded into **the Jack Frost encounter** in our test. This is the last independently observed step at the time of writing; a successful import is not, by itself, proof of winning the encounter or earning the challenge completion flag.
 
@@ -324,14 +284,16 @@ The resulting modified save successfully loaded into **the Jack Frost encounter*
 
 ### Final result
 
-The working exploit is **client-controlled game state with a client-distributed HMAC key**. The save signature protected the file against accidental modification, but it could not establish that the signed statistics were trustworthy. By extracting the cleartext state manager, reconstructing the save envelope, and generating a new valid signature, we made the server accept inflated HP and damage values.
+The working exploit is **client-controlled combat state authenticated with a key distributed to the same client**. By extracting the cleartext state manager, reproducing the binary save envelope and generating a correct HMAC-SHA256 signature, I was able to make the server accept inflated health and attack statistics. In one observed `/api/pve` response, the server itself logged a `magic_hit` of **9999 damage** and reported `progression.modified_save_imported: true`.
 
-The investigation also identified a genuine boundary: the server rejected inconsistent battle identities and fabricated progression. The reliable route was to keep a real Tournament checkpoint intact, alter combat statistics, and let the game advance its own history.
+The experiment also established a useful boundary: arbitrary progression edits produced `Battle identity mismatch`. The reliable approach was to preserve a legitimate Tournament checkpoint, modify combat statistics and let the game update the progression naturally.
 
-At the latest verified checkpoint, the modified save launched the final Jack Frost fight. **The server-side Jack victory and `hhc_completion` status have not yet been independently captured for this writeup.** Before marking the challenge complete, the final `/api/pve` response should show the appropriate Jack verification flags and completion state, and the in-game NPC interaction should confirm the result.
+The modified final checkpoint successfully launched the Jack Frost encounter, and a Tournament victory screenshot is included below. **That screenshot is evidence of the in-game outcome, not independent confirmation of the server-side HHC completion flag.** A conclusive server-side verification would require a `/api/pve` response showing the actual values of `progression.challenge_hacked_jack_verified`, `progression.jack_defeated_verified` and `progression.hhc_completion`. Those values have not been provided for this writeup, so I do not claim to have verified them.
 
-![Tournament won!](/images/freezer-dream-12.png)
+![Tournament victory shown in the game](/images/freezer-dream-12.png)
 
+<!-- OPTIONAL FINAL EVIDENCE: Add a Network > /api/pve > Response screenshot
+showing the actual Jack/completion flags once captured. Do not invent values. -->
 
 ## NPC closing words
 
@@ -345,7 +307,25 @@ At the latest verified checkpoint, the modified save launched the final Jack Fro
 
 ## Extras
 
-The accompanying `scripts/` directory contains the tested PCK extractor and the save encoder/decoder. Both are standard-library Python scripts; no third-party packages or pre-forged save files are required.
+### Tools and reproducibility
 
-For publication, retain the evidence for the rejected progression edit as well as the successful combat-stat manipulation. Together they distinguish a narrowly exploitable trust boundary from the misleading claim that the server accepts any modified game state.
+All three Python tools use only the standard library and are available directly from this site:
+
+- [extract_pck.py — Godot PCK extractor](/resources/freezer-dream/extract_pck.py)
+- [hhz_save_tool.py — HHZ save decoder, encoder and HMAC verifier](/resources/freezer-dream/hhz_save_tool.py)
+- [modify_save.py — Tournament combat-stat modifier](/resources/freezer-dream/modify_save.py)
+
+These tools work with the reader's own exported checkpoint. The workflow does not depend on downloading a pre-forged save or using another player's owner token. An existing, legitimate Tournament checkpoint is still required.
+
+### Security observations
+
+The tests demonstrate three distinct trust decisions:
+
+| Control | Observed behaviour |
+| ------- | ------------------ |
+| Save integrity | A correct HMAC-SHA256 is required for import. |
+| Battle identity | Inconsistent progression or battle identity can be rejected with `Battle identity mismatch`. |
+| Combat attributes | Modified `health` and damage attributes were accepted and used in server-side combat calculations. |
+
+The flaw was not that the server accepted *every* modified value. Rather, the HMAC key was shipped to the client and the server treated some client-supplied, correctly signed combat attributes as authoritative. An HMAC can detect modifications by parties without the key; it cannot establish authenticity if the party supplying the data also possesses the signing key.
 

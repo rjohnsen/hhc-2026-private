@@ -383,7 +383,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/holiday-hack-z/",
-    "wordCount":  1982 
+    "wordCount":  2153 
   }]
   </script>
 
@@ -698,7 +698,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-22T09:56:08&#43;01:00">November 22, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1982 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+      <time datetime="2026-11-22T09:56:08&#43;01:00">November 22, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2153 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
     
 
     
@@ -791,7 +791,12 @@
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
-    <li><a href="#extras">Extras</a></li>
+    <li><a href="#extras">Extras</a>
+      <ul>
+        <li><a href="#tools-and-reproducibility">Tools and reproducibility</a></li>
+        <li><a href="#security-observations">Security observations</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   </div>
@@ -815,7 +820,12 @@
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
-    <li><a href="#extras">Extras</a></li>
+    <li><a href="#extras">Extras</a>
+      <ul>
+        <li><a href="#tools-and-reproducibility">Tools and reproducibility</a></li>
+        <li><a href="#security-observations">Security observations</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   </div>
@@ -952,8 +962,8 @@
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -fL <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>  https://hhz.2026.holidayhackchallenge.com/statemanagers.pck <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>  -o statemanagers.pck</span></span></code></pre></div></div>
-<p>This PCK has a standard <code>GDPC</code> header, format version 3, and an <strong>unencrypted</strong> directory and file contents. I used a small Python extractor to parse the header, locate the directory, and write the indexed files to disk. The extractor is included in the accompanying <code>scripts/extract_pck.py</code>.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 scripts/extract_pck.py statemanagers.pck -o extracted
+<p>This PCK has a standard <code>GDPC</code> header, format version 3, and an <strong>unencrypted</strong> directory and file contents. I used a small Python extractor to parse the header, locate the directory, and write the indexed files to disk. The extractor is available as <a href="/resources/freezer-dream/extract_pck.py" >extract_pck.py</a>. Download it to the working directory before running the following command.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 extract_pck.py statemanagers.pck -o extracted
 </span></span><span style="display:flex;"><span>find extracted/autoloads -maxdepth <span style="color:#ae81ff">1</span> -type f -print</span></span></code></pre></div></div>
 <p>The package exposes four GDScript files:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>extracted/autoloads/audio_bus_manager.gd
@@ -1054,22 +1064,22 @@
     </span>
     
 </h4>
-<p>I built <code>scripts/hhz_save_tool.py</code> using only the Python standard library. It validates the HMAC before decompressing the payload, reads the JSON, and can encode modified JSON into a new <code>.hhz</code> file.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py decode save.hhz -o save.json
-</span></span><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py verify save.hhz</span></span></code></pre></div></div>
+<p>I built <a href="/resources/freezer-dream/hhz_save_tool.py" >hhz_save_tool.py</a> using only the Python standard library. It validates the HMAC before decompressing the payload, reads the JSON, and can encode modified JSON into a new <code>.hhz</code> file.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 hhz_save_tool.py decode save.hhz -o save.json
+</span></span><span style="display:flex;"><span>python3 hhz_save_tool.py verify save.hhz</span></span></code></pre></div></div>
 <p>Example output:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Valid HMAC-SHA256 signature; schema=1
 </span></span><span style="display:flex;"><span>Wrote save.json</span></span></code></pre></div></div>
 <p>Encoding is equally simple:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py encode modified.json -o modified.hhz
-</span></span><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py verify modified.hhz</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 hhz_save_tool.py encode modified.json -o modified.hhz
+</span></span><span style="display:flex;"><span>python3 hhz_save_tool.py verify modified.hhz</span></span></code></pre></div></div>
 <p>The encoder reconstructs the header, compresses the JSON using zlib, generates the HMAC over those compressed bytes, and Base64-encodes the completed binary envelope. It also performs a decode-and-verify round trip after generating the save.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Decode original save, show selected JSON fields, cahnge, encode and verify modified file"
+    alt="Decode an original save, inspect JSON, and verify its HMAC-SHA256 signature"
     src="/images/freezer-dream-7.png"
     ></figure>
 </p>
@@ -1112,31 +1122,14 @@
 </h4>
 <p>The server&rsquo;s legitimate <code>/api/pve</code> response exposed the data model for a fighter. Unlike my early guesses (<code>hp</code>, <code>attack</code>), the actual health and energy fields were <code>health</code>, <code>max_health</code> and <code>energy</code>. The runtime also exposed <code>base_melee_damage</code>, <code>base_ranged_damage</code> and <code>super_damage</code>.</p>
 <p>The save JSON contained a nested <code>player_character_state</code> object. I preserved the legitimate Tournament structure and modified the player&rsquo;s statistics rather than rewriting the roster or claiming victories that had never happened.</p>
-<p>For a <strong>genuine Tournament checkpoint</strong>, decode the exported save and run:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py decode tournament-save.hhz -o tournament.json
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>python3 - <span style="color:#e6db74">&lt;&lt;&#39;PY&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">import json
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">from pathlib import Path
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">p = Path(&#39;tournament.json&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">data = json.loads(p.read_text(encoding=&#39;utf-8&#39;))
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert data[&#39;saved_game_mode&#39;] == &#39;pve&#39;, &#39;Expected a Tournament save&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert data[&#39;player_character_id&#39;] == &#39;santa&#39;, &#39;This example uses Santa&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">state = data[&#39;player_character_state&#39;]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert state[&#39;id&#39;] == &#39;santa&#39;, &#39;Unexpected player state&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">state.update({
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#39;health&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#39;max_health&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#39;energy&#39;: 100,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#39;base_melee_damage&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#39;base_ranged_damage&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#39;super_damage&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">})
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">p.write_text(json.dumps(data, indent=2) + &#39;\n&#39;, encoding=&#39;utf-8&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">PY</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py encode tournament.json -o tournament-hacked.hhz
-</span></span><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py verify tournament-hacked.hhz</span></span></code></pre></div></div>
+<p>For a <strong>genuine Tournament checkpoint</strong>, decode the exported save and run the accompanying <a href="/resources/freezer-dream/modify_save.py" >modify_save.py</a> tool. Unlike the earlier experiments with victory counters, this tool edits only the player&rsquo;s combat attributes. It verifies that the checkpoint belongs to Tournament (<code>saved_game_mode = &quot;pve&quot;</code>) and that a fighter has actually been selected.</p>
+<p>Download <a href="/resources/freezer-dream/hhz_save_tool.py" >hhz_save_tool.py</a> and <a href="/resources/freezer-dream/modify_save.py" >modify_save.py</a> into your working directory, then run:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 hhz_save_tool.py decode tournament-save.hhz -o tournament.json
+</span></span><span style="display:flex;"><span>python3 modify_save.py tournament.json
+</span></span><span style="display:flex;"><span>python3 hhz_save_tool.py encode tournament.json -o tournament-hacked.hhz
+</span></span><span style="display:flex;"><span>python3 hhz_save_tool.py verify tournament-hacked.hhz</span></span></code></pre></div></div>
+<p>The modifier sets <code>health</code> and <code>max_health</code> to <code>9999</code>, <code>energy</code> to <code>100</code>, and <code>base_melee_damage</code>, <code>base_ranged_damage</code> and <code>super_damage</code> to <code>9999</code>. It preserves the actual opponent roster, the match history, the progression counters and the existing save owner token. Values may also be specified on the command line using <code>--health</code>, <code>--damage</code> and <code>--energy</code>.</p>
+<p><strong>Important:</strong> The tool requires a real Tournament checkpoint with a non-empty <code>player_character_state</code>. A save exported from the main menu is not sufficient.</p>
 <p>Import the generated file with <strong>Load Save File</strong>. Unlike a manually forged victory counter, these changes were accepted by the server in a legitimate battle. The visual interface displayed Santa with <strong>9,999 HP</strong>, and the server&rsquo;s combat log recorded an actual <code>magic_hit</code> for <strong>9,999 damage</strong>:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;actor&#34;</span>:<span style="color:#e6db74">&#34;player&#34;</span>,<span style="color:#f92672">&#34;damage&#34;</span>:<span style="color:#ae81ff">9999</span>,<span style="color:#f92672">&#34;target&#34;</span>:<span style="color:#ae81ff">0</span>,<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;magic_hit&#34;</span>}</span></span></code></pre></div></div>
 <p>More importantly, the server returned both <code>save_imported: true</code> and <code>progression.modified_save_imported: true</code>, and recorded a won battle with the opponent&rsquo;s health reduced to zero. That is stronger evidence than a client-side HP bar alone.</p>
@@ -1234,35 +1227,12 @@
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;pve_opponent_index&#34;</span>: <span style="color:#ae81ff">1</span>
 </span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
 <p>In that save, Astro Troll&rsquo;s stored health was zero and Jack Frost&rsquo;s health was 120. We did <strong>not</strong> need to forge a <code>battle_id</code>, invent a <code>run_id</code>, or modify the tournament outcome flags. We already had a real checkpoint immediately before Jack.</p>
-<p>To reproduce the final modification, decode that checkpoint:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py decode jack-checkpoint.hhz -o jack.json</span></span></code></pre></div></div>
-<p>Then edit the player state, including the separately stored start state for the Jack phase:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 - <span style="color:#e6db74">&lt;&lt;&#39;PY&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">import json
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">from pathlib import Path
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">p = Path(&#39;jack.json&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">data = json.loads(p.read_text(encoding=&#39;utf-8&#39;))
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert data[&#39;saved_game_mode&#39;] == &#39;pve&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert data[&#39;is_final_fight&#39;] is True
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert data[&#39;final_jack_phase_active&#39;] is True
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert data[&#39;final_enemy_ids&#39;] == [&#39;astrotroll&#39;, &#39;jackfrost&#39;]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">assert data[&#39;player_character_id&#39;] == &#39;santa&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">for name in (&#39;player_character_state&#39;, &#39;final_jack_player_start_state&#39;):
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    state = data[name]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    assert isinstance(state, dict) and state, f&#39;{name} is missing&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    state.update({
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#39;health&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#39;max_health&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#39;energy&#39;: 100,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#39;base_melee_damage&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#39;base_ranged_damage&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#39;super_damage&#39;: 9999,
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    })
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">p.write_text(json.dumps(data, indent=2) + &#39;\n&#39;, encoding=&#39;utf-8&#39;)
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">PY</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py encode jack.json -o jack-hacked.hhz
-</span></span><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py verify jack-hacked.hhz</span></span></code></pre></div></div>
+<p>The same modifier handles the Jack Frost checkpoint. When <code>final_jack_player_start_state</code> exists, it updates that nested state as well as <code>player_character_state</code>, while keeping the legitimate final-fight progression intact:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 hhz_save_tool.py decode jack-checkpoint.hhz -o jack.json
+</span></span><span style="display:flex;"><span>python3 modify_save.py jack.json
+</span></span><span style="display:flex;"><span>python3 hhz_save_tool.py encode jack.json -o jack-hacked.hhz
+</span></span><span style="display:flex;"><span>python3 hhz_save_tool.py verify jack-hacked.hhz</span></span></code></pre></div></div>
+<p>The tool also checks that the separately stored Jack start state is present when <code>final_jack_phase_active</code> is true. It does <strong>not</strong> forge a battle identity, claim an unearned victory or modify server-side completion flags.</p>
 <p>The resulting modified save successfully loaded into <strong>the Jack Frost encounter</strong> in our test. This is the last independently observed step at the time of writing; a successful import is not, by itself, proof of winning the encounter or earning the challenge completion flag.</p>
 <p><figure><img
     class="my-0 rounded-md"
@@ -1283,15 +1253,15 @@
     </span>
     
 </h3>
-<p>The working exploit is <strong>client-controlled game state with a client-distributed HMAC key</strong>. The save signature protected the file against accidental modification, but it could not establish that the signed statistics were trustworthy. By extracting the cleartext state manager, reconstructing the save envelope, and generating a new valid signature, we made the server accept inflated HP and damage values.</p>
-<p>The investigation also identified a genuine boundary: the server rejected inconsistent battle identities and fabricated progression. The reliable route was to keep a real Tournament checkpoint intact, alter combat statistics, and let the game advance its own history.</p>
-<p>At the latest verified checkpoint, the modified save launched the final Jack Frost fight. <strong>The server-side Jack victory and <code>hhc_completion</code> status have not yet been independently captured for this writeup.</strong> Before marking the challenge complete, the final <code>/api/pve</code> response should show the appropriate Jack verification flags and completion state, and the in-game NPC interaction should confirm the result.</p>
+<p>The working exploit is <strong>client-controlled combat state authenticated with a key distributed to the same client</strong>. By extracting the cleartext state manager, reproducing the binary save envelope and generating a correct HMAC-SHA256 signature, I was able to make the server accept inflated health and attack statistics. In one observed <code>/api/pve</code> response, the server itself logged a <code>magic_hit</code> of <strong>9999 damage</strong> and reported <code>progression.modified_save_imported: true</code>.</p>
+<p>The experiment also established a useful boundary: arbitrary progression edits produced <code>Battle identity mismatch</code>. The reliable approach was to preserve a legitimate Tournament checkpoint, modify combat statistics and let the game update the progression naturally.</p>
+<p>The modified final checkpoint successfully launched the Jack Frost encounter, and a Tournament victory screenshot is included below. <strong>That screenshot is evidence of the in-game outcome, not independent confirmation of the server-side HHC completion flag.</strong> A conclusive server-side verification would require a <code>/api/pve</code> response showing the actual values of <code>progression.challenge_hacked_jack_verified</code>, <code>progression.jack_defeated_verified</code> and <code>progression.hhc_completion</code>. Those values have not been provided for this writeup, so I do not claim to have verified them.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Tournament won!"
+    alt="Tournament victory shown in the game"
     src="/images/freezer-dream-12.png"
     ></figure>
 </p>
@@ -1319,8 +1289,57 @@
     </span>
     
 </h2>
-<p>The accompanying <code>scripts/</code> directory contains the tested PCK extractor and the save encoder/decoder. Both are standard-library Python scripts; no third-party packages or pre-forged save files are required.</p>
-<p>For publication, retain the evidence for the rejected progression edit as well as the successful combat-stat manipulation. Together they distinguish a narrowly exploitable trust boundary from the misleading claim that the server accepts any modified game state.</p>
+
+<h3 class="relative group">Tools and reproducibility
+    <div id="tools-and-reproducibility" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tools-and-reproducibility" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>All three Python tools use only the standard library and are available directly from this site:</p>
+<ul>
+<li><a href="/resources/freezer-dream/extract_pck.py" >extract_pck.py — Godot PCK extractor</a></li>
+<li><a href="/resources/freezer-dream/hhz_save_tool.py" >hhz_save_tool.py — HHZ save decoder, encoder and HMAC verifier</a></li>
+<li><a href="/resources/freezer-dream/modify_save.py" >modify_save.py — Tournament combat-stat modifier</a></li>
+</ul>
+<p>These tools work with the reader&rsquo;s own exported checkpoint. The workflow does not depend on downloading a pre-forged save or using another player&rsquo;s owner token. An existing, legitimate Tournament checkpoint is still required.</p>
+
+<h3 class="relative group">Security observations
+    <div id="security-observations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#security-observations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The tests demonstrate three distinct trust decisions:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Control</th>
+					<th>Observed behaviour</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Save integrity</td>
+					<td>A correct HMAC-SHA256 is required for import.</td>
+			</tr>
+			<tr>
+					<td>Battle identity</td>
+					<td>Inconsistent progression or battle identity can be rejected with <code>Battle identity mismatch</code>.</td>
+			</tr>
+			<tr>
+					<td>Combat attributes</td>
+					<td>Modified <code>health</code> and damage attributes were accepted and used in server-side combat calculations.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The flaw was not that the server accepted <em>every</em> modified value. Rather, the HMAC key was shipped to the client and the server treated some client-supplied, correctly signed combat attributes as authoritative. An HMAC can detect modifications by parties without the key; it cannot establish authenticity if the party supplying the data also possesses the signing key.</p>
 
           
           
