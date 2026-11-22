@@ -963,6 +963,24 @@
 <p>The most relevant one was <code>save_file_manager.gd</code>. It implemented save encoding, decoding, format validation and the browser download bridge.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -nE <span style="color:#e6db74">&#39;SAVE_MAGIC|SIGNING_KEY|encode_save|decode_save|hmac&#39;</span> <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>  extracted/autoloads/save_file_manager.gd</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="PCK extraction"
+    src="/images/freezer-dream-6-1.png"
+    ></figure>
+</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Encode save and decode save"
+    src="/images/freezer-dream-6-2.png"
+    ></figure>
+</p>
 
 <h4 class="relative group">2. Recovering the save-file format
     <div id="2-recovering-the-save-file-format" class="anchor"></div>
@@ -1046,6 +1064,15 @@
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py encode modified.json -o modified.hhz
 </span></span><span style="display:flex;"><span>python3 scripts/hhz_save_tool.py verify modified.hhz</span></span></code></pre></div></div>
 <p>The encoder reconstructs the header, compresses the JSON using zlib, generates the HMAC over those compressed bytes, and Base64-encodes the completed binary envelope. It also performs a decode-and-verify round trip after generating the save.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Decode original save, show selected JSON fields, cahnge, encode and verify modified file"
+    src="/images/freezer-dream-7.png"
+    ></figure>
+</p>
 
 <h4 class="relative group">4. Finding the correct game mode
     <div id="4-finding-the-correct-game-mode" class="anchor"></div>

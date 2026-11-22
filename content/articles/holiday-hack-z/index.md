@@ -102,10 +102,9 @@ grep -nE 'SAVE_MAGIC|SIGNING_KEY|encode_save|decode_save|hmac' \
   extracted/autoloads/save_file_manager.gd
 ```
 
-<!-- SCREENSHOT TO CAPTURE: screenshots/06-extracted-gdscript.png
-     Show the PCK extraction in a terminal followed by the actual key and
-     encode_save/decode_save implementation in a code editor. Do not substitute
-     an AI summary for the original source evidence. -->
+![PCK extraction](/images/freezer-dream-6-1.png)
+
+![Encode save and decode save](/images/freezer-dream-6-2.png)
 
 #### 2. Recovering the save-file format
 
@@ -171,9 +170,7 @@ python3 scripts/hhz_save_tool.py verify modified.hhz
 
 The encoder reconstructs the header, compresses the JSON using zlib, generates the HMAC over those compressed bytes, and Base64-encodes the completed binary envelope. It also performs a decode-and-verify round trip after generating the save.
 
-<!-- SCREENSHOT TO CAPTURE: screenshots/07-save-format-verification.png
-     Terminal: decode an original save, show selected JSON fields, then
-     encode and verify a modified file. Keep only a few meaningful lines. -->
+![Decode original save, show selected JSON fields, cahnge, encode and verify modified file](/images/freezer-dream-7.png)
 
 #### 4. Finding the correct game mode
 
@@ -200,10 +197,6 @@ We also discovered that **Arcade and Tournament are distinct modes**. Vivaldi's 
 Tournament, the mode named in the objective, uses `mode: "pve"`, with `saved_game_mode: "pve"` in its save data. Its initial opponents included Luigi, Fr0sty8org and Icecracker.
 
 ![A rejected attempt to continue a mismatched battle](/images/freezer-dream-2.png)
-
-<!-- SCREENSHOT TO CAPTURE: screenshots/08-tournament-pve-request.png
-     Network > Payload: a legitimate Tournament request with mode="pve".
-     Include the relevant Response fields in the same capture if legible. -->
 
 #### 5. Modifying combat statistics, not victory flags
 
@@ -249,11 +242,6 @@ Import the generated file with **Load Save File**. Unlike a manually forged vict
 More importantly, the server returned both `save_imported: true` and `progression.modified_save_imported: true`, and recorded a won battle with the opponent's health reduced to zero. That is stronger evidence than a client-side HP bar alone.
 
 ![The imported save gives Santa 9,999 HP](/images/freezer-dream-3.png)
-
-<!-- SCREENSHOT TO CAPTURE: screenshots/09-server-confirmed-damage.png
-     Vivaldi Network > Response showing state.runtime.player.base_melee_damage=9999,
-     result.log magic_hit damage=9999, phase="won", and modified_save_imported=true.
-     Crop to the important fields; redact session tokens/cookies. -->
 
 #### 6. Saving progress between Tournament fights
 
@@ -341,11 +329,6 @@ The working exploit is **client-controlled game state with a client-distributed 
 The investigation also identified a genuine boundary: the server rejected inconsistent battle identities and fabricated progression. The reliable route was to keep a real Tournament checkpoint intact, alter combat statistics, and let the game advance its own history.
 
 At the latest verified checkpoint, the modified save launched the final Jack Frost fight. **The server-side Jack victory and `hhc_completion` status have not yet been independently captured for this writeup.** Before marking the challenge complete, the final `/api/pve` response should show the appropriate Jack verification flags and completion state, and the in-game NPC interaction should confirm the result.
-
-<!-- REQUIRED FINAL EVIDENCE: screenshots/11-jack-server-verification.png
-     Capture actual /api/pve Response after defeating Jack. Include
-     progression.challenge_hacked_jack_verified, jack_defeated_verified,
-     hhc_completion and any required follow-on conditions. Do NOT fabricate values. -->
 
 ![Tournament won!](/images/freezer-dream-12.png)
 
