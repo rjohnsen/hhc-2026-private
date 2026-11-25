@@ -383,7 +383,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/holiday-portal/",
-    "wordCount":  3629 
+    "wordCount":  4978 
   }]
   </script>
 
@@ -698,7 +698,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3629 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span>
+      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>4978 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">24 mins</span>
     
 
     
@@ -892,6 +892,7 @@
     </span>
     
 </h2>
+<p>The game is available at <a href="https://portal.2026.holidayhackchallenge.com"  target="_blank" rel="noreferrer">Holiday Portal</a>.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -940,7 +941,61 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;index.wasm&#34;</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">37685705</span>
 </span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
 <p>The distinction between these files is important. The WASM module contains executable engine code, whereas the PCK contains the packaged game resources. If my objective is to understand how the game implements a particular feature, examining the game scripts is a sensible starting point before attempting to reverse engineer an entire engine binary.</p>
-<p>The loader retrieves <code>index.pck.manifest.json</code> and downloads the resource pack in chunks. The configured chunk origin is:</p>
+<p>The manifest filename was not something I had to guess. It could be derived directly from the HTML loader. The <code>packPath()</code> function falls back to the configured executable name followed by <code>.pck</code>, and the startup sequence appends <code>.manifest.json</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">packPath</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">GODOT_CONFIG</span>[<span style="color:#e6db74">&#39;mainPack&#39;</span>] <span style="color:#f92672">||</span> <span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">GODOT_CONFIG</span>[<span style="color:#e6db74">&#39;executable&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">.pck`</span>;
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectedPackPath</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">packPath</span>();
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// ...
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">loadChunkedPck</span>(<span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">selectedPackPath</span><span style="color:#e6db74">}</span><span style="color:#e6db74">.manifest.json`</span>, <span style="color:#a6e22e">selectedPackPath</span>, <span style="color:#a6e22e">updateStatusProgress</span>)</span></span></code></pre></div></div>
+<p>With <code>executable</code> set to <code>index</code>, this resolves to <a href="https://portal.2026.holidayhackchallenge.com/index.pck.manifest.json"  target="_blank" rel="noreferrer"><code>index.pck.manifest.json</code></a>, relative to the game page. The manifest is a JSON index of the resource pack, not the pack itself. From the loader&rsquo;s validation and assembly code, I could establish the following schema:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>version</code></td>
+					<td>Manifest format version (expected to be 1)</td>
+			</tr>
+			<tr>
+					<td><code>encoding</code></td>
+					<td>Compression format (gzip)</td>
+			</tr>
+			<tr>
+					<td><code>pack</code></td>
+					<td>Name of the reconstructed resource pack</td>
+			</tr>
+			<tr>
+					<td><code>rawBytes</code></td>
+					<td>Total decoded size</td>
+			</tr>
+			<tr>
+					<td><code>rawSha256</code></td>
+					<td>Expected SHA-256 digest of the complete decoded pack</td>
+			</tr>
+			<tr>
+					<td><code>chunks[].index</code></td>
+					<td>Chunk sequence number</td>
+			</tr>
+			<tr>
+					<td><code>chunks[].offset</code></td>
+					<td>Byte offset within the decoded pack</td>
+			</tr>
+			<tr>
+					<td><code>chunks[].rawBytes</code></td>
+					<td>Expected decoded chunk length</td>
+			</tr>
+			<tr>
+					<td><code>chunks[].url</code></td>
+					<td>Location of the chunk</td>
+			</tr>
+	</tbody>
+</table>
+<p>The configured chunk origin is:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://storage.googleapis.com/holidayhack2026-holiday-portal-static</span></span></code></pre></div></div>
 <p>The manifest specifies the chunks, their offsets and their decoded sizes. The loader validates their layout, assembles the decoded content in a byte array and optionally verifies the SHA-256 digest of the reconstructed pack. Only then does it preload the pack into the engine.</p>
 <p>This explains why looking for a single PCK download in the browser&rsquo;s Network panel would not necessarily reveal the entire resource pack. The browser reconstructs it before starting the game.</p>
@@ -954,7 +1009,12 @@
     </span>
     
 </h4>
-<p>I reconstructed and unpacked the resource pack and obtained a collection of GDScript files and Godot scene definitions. The recovered source archive provided a much more useful representation of the application than the WASM disassembly alone.</p>
+<p>The resource recovery involved two distinct operations: reconstructing the binary PCK from its distributed chunks, and recovering readable project resources from that binary. The resulting archive contained GDScript files and Godot scene definitions, which provided a much more useful representation of the application than the WASM disassembly alone.</p>
+<p>The reconstruction approach developed during the investigation was to retrieve the manifest, process its chunks in index order, decode gzip content where necessary, validate each decoded length and offset, and concatenate the resulting bytes into <code>index.pck</code>. The final size and SHA-256 digest could then be compared against the manifest. The loader itself uses the same principles; HTTP clients may already decode gzip content when the server supplies the appropriate <code>Content-Encoding</code> header, so decompressing every response unconditionally would be incorrect.</p>
+<p>For project recovery, <a href="https://github.com/GDRETools/gdsdecomp"  target="_blank" rel="noreferrer">Godot RE Tools (GDRE Tools)</a> was identified as a suitable utility. It can recover Godot project resources from PCK archives and decompile supported GDScript bytecode. It is available from its <a href="https://github.com/GDRETools/gdsdecomp/releases"  target="_blank" rel="noreferrer">GitHub releases page</a>. The documented command-line recovery syntax is:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>gdre_tools --headless --recover<span style="color:#f92672">=</span>index.pck</span></span></code></pre></div></div>
+<p>Alternatively, the graphical interface exposes <strong>RE Tools → Recover Project</strong>. These are reproducibility instructions based on the loader and the tool documentation, not a retained transcript of my original extraction. I did not preserve the exact downloader script or confirm which GDRE invocation was used. The recovered archive itself was available for inspection and contained <code>project.godot</code>, readable <code>.gd</code> scripts and <code>.tscn</code> scene definitions.</p>
+<p>I used ChatGPT as an investigative assistant throughout the source review. I supplied the HTML loader, the recovered source archive and search results from the scripts. ChatGPT helped identify relevant functions, trace relationships between scene objects, formulate hypotheses and interpret screenshots. I then tested the proposed mechanics in the running game. Not every suggestion was correct; the distinction between source-derived hypotheses and observed behaviour was important throughout the investigation.</p>
 <p>The files I concentrated on were:</p>
 <table>
 	<thead>
@@ -999,7 +1059,7 @@
 	</tbody>
 </table>
 <p>I used the scripts to understand behaviour and the scene definitions to understand how individual objects were connected. This distinction became particularly useful later: knowing what a switch does in general is not the same as knowing which door it controls in a particular chamber.</p>
-<p>The recovered archive is the basis for the code excerpts in this article. I did not retain a complete command transcript of the original resource extraction, so I have not attempted to reconstruct one from memory.</p>
+<p>The recovered archive is the basis for the source-code discussion in this article.</p>
 
 <h4 class="relative group">Discovering the maintenance console
     <div id="discovering-the-maintenance-console" class="anchor"></div>
@@ -1086,9 +1146,135 @@
     </span>
     
 </h4>
+<p><a href="https://www.cheatengine.org/"  target="_blank" rel="noreferrer">Cheat Engine</a> is a memory scanner and debugger commonly used to inspect and modify the runtime state of games. Unlike the browser&rsquo;s Memory Inspector, it can narrow a set of candidate memory locations by comparing their values across successive scans. This made it a suitable tool for investigating the spectral regulator in this challenge, where memory inspection is explicitly suggested by the NPC.</p>
+<p>Cheat Engine is available for download from the <a href="https://www.cheatengine.org/downloads.php"  target="_blank" rel="noreferrer">official download page</a>; its <a href="https://github.com/cheat-engine/cheat-engine"  target="_blank" rel="noreferrer">source code</a> and <a href="https://wiki.cheatengine.org/index.php?title=Cheat_Engine:Help_File"  target="_blank" rel="noreferrer">documentation</a> are also available. The standard installer may offer additional software, so review its installation options carefully.</p>
 <p>I used Cheat Engine to examine the renderer process associated with my own Holiday Portal tab. Chromium-based browsers use multiple processes, which makes selecting the relevant renderer important; the browser&rsquo;s main process is not necessarily where the game state resides.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cheat Engine interface"
+    src="/images/holiday-portal-6.png"
+    ></figure>
+</p>
+
+<h5 class="relative group">Identifying the browser process
+    <div id="identifying-the-browser-process" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#identifying-the-browser-process" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Before examining memory, I needed to establish which operating-system process belonged to the game. Vivaldi, like other Chromium-based browsers, distributes its work across several processes. Selecting an arbitrary <code>vivaldi.exe</code> instance would therefore be unreliable.</p>
+<p>I opened Vivaldi&rsquo;s built-in Task Manager with <code>Shift + Esc</code>, located the Holiday Portal tab and noted its process identifier (PID). If the Process ID column is hidden, it can be enabled through the column-header context menu. This is the browser&rsquo;s Task Manager, not the Windows Task Manager.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Vivaldi Task Manager in Norwegian language"
+    src="/images/holiday-portal-5.png"
+    ></figure>
+</p>
+<p>Note: screenshots were taken on a replay of the game, thus values in screenshots may differ from the writup.</p>
+<p>The process list in Cheat Engine displayed identifiers in hexadecimal, whereas Vivaldi displayed them in decimal. Both representations refer to the same operating-system identifier. For example, the host process in my session had PID <code>26356</code>, which is <code>66F4</code> in hexadecimal. The guest process later had PID <code>47204</code>, or <code>B864</code> in hexadecimal.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Participant</th>
+					<th style="text-align: right">Decimal PID</th>
+					<th>Hexadecimal PID</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Host</td>
+					<td style="text-align: right">26356</td>
+					<td><code>000066F4</code></td>
+			</tr>
+			<tr>
+					<td>Guest</td>
+					<td style="text-align: right">47204</td>
+					<td><code>0000B864</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Windows Calculator in Programmer mode can perform this conversion, as can PowerShell using its hexadecimal numeric format (<code>X8</code>). The leading zeroes are display padding, not part of a different identifier.</p>
+<p>In Cheat Engine, I used the process-selection window to match the hexadecimal PID against the corresponding <code>vivaldi.exe</code> entry. The PID identifies the process, not a location within its memory. The memory address of a particular game property is a separate matter, and neither the PID nor the address should be assumed to remain constant across sessions.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cheat Engine interface"
+    src="/images/holiday-portal-7.png"
+    ></figure>
+</p>
+
+<h5 class="relative group">Correlating runtime values
+    <div id="correlating-runtime-values" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#correlating-runtime-values" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
 <p>The experiment relied on a simple principle: a candidate memory location should follow changes made to the spectral regulator. A match against a single value is weak evidence, especially when the value is a common floating-point number. A match that follows several independent adjustments provides considerably stronger evidence.</p>
 <p>I used an eight-byte floating-point interpretation, corresponding to GDScript&rsquo;s double-precision float. My first attempt left too many candidates. I restarted the experiment with exactly representable binary fractions and without the alignment optimisation that could exclude potential candidates.</p>
+<p>Planting Ghost value 0.150 in game:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Planting Ghost value in game"
+    src="/images/holiday-portal-9.png"
+    ></figure>
+</p>
+<p>Finding Ghost value 0.150 using Cheat Engine, selecting &ldquo;First Scan&rdquo;:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Cheat Engine - First Scan"
+    src="/images/holiday-portal-8.png"
+    ></figure>
+</p>
+<p>Bumping Ghost value to 0.200 in game:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Bumping Ghost value in game"
+    src="/images/holiday-portal-10.png"
+    ></figure>
+</p>
+<p>Finding memory address that stores the Ghost value so we can manipulate it later:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Bumping Ghost value in game"
+    src="/images/holiday-portal-11.png"
+    ></figure>
+</p>
+<p>Storing memory address for later abuse:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Storing memory address"
+    src="/images/holiday-portal-12.png"
+    ></figure>
+</p>
 <table>
 	<thead>
 			<tr>
@@ -1112,6 +1298,16 @@
 	</tbody>
 </table>
 <p>The third observation mattered more than the number of results. It established a relationship between the candidate location and the actual game property, rather than simply relying on the fact that only one result remained.</p>
+<p>Setting the Ghost value to 0.8 in Cheat Engine:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Changing value of Ghost value in Cheat Engine"
+    src="/images/holiday-portal-13.png"
+    ></figure>
+</p>
 <p>I then tested the recovered phase mechanism in the challenge&rsquo;s own game environment. The maintenance console reported a runtime reading beyond the range that it would accept through its normal command interface.</p>
 <p><figure><img
     class="my-0 rounded-md"
@@ -1119,10 +1315,19 @@
     decoding="async"
     fetchpriority="low"
     alt="The console reports a runtime spectral reading outside its approved range."
-    src="spectral-verification.png"
+    src="/images/holiday-portal-14.png"
     ></figure>
 </p>
 <p>Flight became available, confirming that the phase mechanism was functional. The controls were straightforward: WASD for movement, Space to ascend, Ctrl to descend, and Shift to move faster. Returning to the ordinary spectral state restored normal movement.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Fly mode enabled"
+    src="/images/holiday-portal-15.png"
+    ></figure>
+</p>
 <p>This was the point at which the investigation moved from source-derived hypothesis to demonstrated runtime behaviour.</p>
 
 <h4 class="relative group">Why the address did not survive a chamber transition
@@ -1149,6 +1354,15 @@
 </h4>
 <p>Flight was useful, but it did not make every puzzle trivial. In particular, the flight branch of the player controller returns before the ordinary carried-object update is performed. I discovered that flying while carrying a cube could leave the cube behind.</p>
 <p>Rather than trying to force every chamber into a solo strategy, I explored the game&rsquo;s supported multiplayer functionality. The room code was visible in the browser console, where <code>network_client.gd</code> logs the creation of a room. I opened a second browser tab and joined my existing room as an unregistered guest using that code.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Room code in console"
+    src="/images/holiday-portal-16.png"
+    ></figure>
+</p>
 <p>I could now control both participants by switching between tabs. I also established that the guest had its own spectral state and that the same flight mechanism was available to it.</p>
 <p>This was a hybrid approach: I used the memory-based mechanism where it helped and ordinary cooperative puzzle mechanics where they were more effective. It was not a strictly solo expedition.</p>
 
@@ -1172,7 +1386,7 @@
     </span>
     
 </h5>
-<p>This chamber introduced the basic movement and portal mechanics. It was also my first opportunity to test the spectral mechanism against an actual chamber rather than merely observing a changed value in the console. I reached the exit and progressed to the next level.</p>
+<p>This chamber introduced the basic movement and portal mechanics. It was also my first opportunity to test the spectral mechanism against an actual chamber rather than merely observing a changed value in the console. I reached the exit and progressed to the next level by just flyi by just flying</p>
 
 <h5 class="relative group">2. Long Way Down
     <div id="2-long-way-down" class="anchor"></div>
@@ -1183,25 +1397,43 @@
     </span>
     
 </h5>
-<p>The second chamber introduced a larger traversal problem. The flight capability made navigation easier. My notes do not preserve the precise route I took through these first two chambers, so I have not invented a sequence of portal placements for them.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Long Way Down"
+    src="/images/holiday-portal-17.png"
+    ></figure>
+</p>
+<p>The second chamber was basically the same as the first, but with a deeper gap between the platform. In order to solve this level I simply enabled flight mode, flew over the gap, landen, disabled fly mode and then entered the portal. Easy peasy.</p>
 
-<h5 class="relative group">3. Hold The Door
-    <div id="3-hold-the-door" class="anchor"></div>
+<h5 class="relative group">3. Hold The Door (Hoodoor?)
+    <div id="3-hold-the-door-hoodoor" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#3-hold-the-door" aria-label="Anchor">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#3-hold-the-door-hoodoor" aria-label="Anchor">#</a>
     </span>
     
 </h5>
-<p>The third chamber introduced a weighted cube and a floor switch. I retrieved the cube from its elevated position and brought it down to the main floor. Placing the cube on the switch held the door open, allowing me to proceed.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Hold The Door"
+    src="/images/holiday-portal-18.png"
+    ></figure>
+</p>
+<p>The third chamber introduced a weighted cube and a floor switch. I enabled flight mode, then flew up and retrieved the cube from its elevated position and brought it down to the main floor. Placing the cube on the switch held the door open, iallowing me to proceed.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="The retrieved cube and the floor switch in Hold The Door."
-    src="hold-the-door.png"
+    src="/images/holiday-portal-19.png"
     ></figure>
 </p>
 <p>The cube was not simply an obstacle to move out of the way. It provided persistent activation of a switch while the player was free to move elsewhere.</p>
@@ -1215,7 +1447,25 @@
     </span>
     
 </h5>
-<p>Moving Day introduced moving platforms and the distinction between portal-compatible ice platforms and stone platforms. A weighted cube and switch were part of the machinery controlling the chamber. I used the level&rsquo;s traversal mechanics to reach the exit; the exact sequence of platform transfers was not retained in my notes.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Moving day"
+    src="/images/holiday-portal-20.png"
+    ></figure>
+</p>
+<p>I placed the cube on the nearby switch. Then enabled fly mode, flied through the passage with the moving platform, took right at end of the passage and flew straight through the trap (blocks bobobbing up and down). From here I disabled flight mode and walked through the end portal.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Moving day at the portal"
+    src="/images/holiday-portal-21.png"
+    ></figure>
+</p>
 
 <h5 class="relative group">5. Leap Of Faith
     <div id="5-leap-of-faith" class="anchor"></div>
@@ -1237,6 +1487,16 @@
     ></figure>
 </p>
 <p>I initially attempted to fly while carrying a cube to the elevated switch. This did not work. The source explained the observation: flight bypasses the normal carried-object physics update. I abandoned that approach and used the second participant to operate the switches instead.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Player 2 joining the game"
+    src="/images/holiday-portal-22.png"
+    ></figure>
+</p>
+<p>I placed the kube on the switch near the door, this opened up a jumping portal. I steered player 2 onto this and jumped up on the ledge where the second switch was. I placed player 2 on this switch and let player 1 enter the newly opened door. On the inside I found another switch, which I placed myself upon. This let player 2 to safely enter the same door and we entered the portal together.</p>
 <p>Both participants needed to reach the exit before the room could advance. This was the first important practical lesson about multiplayer progression: reaching the exit with the host alone was not sufficient while the guest remained in the chamber.</p>
 
 <h5 class="relative group">6. Turret Trouble
@@ -1248,20 +1508,41 @@
     </span>
     
 </h5>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Turret Trouble start"
+    src="/images/holiday-portal-23.png"
+    ></figure>
+</p>
 <p>Turret Trouble required a different way of thinking about the portals. They were no longer simply a means of moving the player; they could also redirect projectiles.</p>
 <p>One sentry was protected behind glass, while another fired towards a portal-compatible surface around the corner. A further suitable surface was positioned above the protected sentry.</p>
+<p>In order to solve this I laid a plan to utilize the robot just around the corner to kill the robot behind the glass wall. I placed one entrance portal on the wall just in front of the first robot, and one exit portal on the stone that was just above the other robot. Just like this:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="The protected sentry, projectile path and portal-compatible surfaces."
-    src="turret-trouble.png"
+    src="/images/holiday-portal-24.png"
     ></figure>
 </p>
+<p>When the first robot shoots the snowball will enter the portal and ending up exiting through the other portal, thus killing the second robot. To deal with the first robot I simply enabled flight mode and collected the box above him and push it towards him.</p>
 <p>I placed a portal where the firing sentry&rsquo;s projectiles struck the wall and paired it with a portal above the protected sentry. This redirected the incoming projectiles towards the target. The second participant was useful for drawing attention away from the player placing portals.</p>
 <p>The sentry code also revealed that contact with a released weighted cube could damage a sentry. This became useful in later chambers. However, ordinary player portals were not a reliable means of transporting the cubes themselves.</p>
 <p>Once the first two sentries had been dealt with, I continued through the corridor and used the moving platform to progress through the remainder of the chamber.</p>
+<p>The second part of this level as simply to guide the second player using entrance and exit portal in order to travel to the last room. In the last room there&rsquo;s a third robot guarind the exit portal. Luckily, above the ledge theres a crate we can use to kille the last robot and thus exit safely. As seen here:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Last room before exit"
+    src="/images/holiday-portal-25.png"
+    ></figure>
+</p>
 
 <h5 class="relative group">7. Bouncing Crystals
     <div id="7-bouncing-crystals" class="anchor"></div>
@@ -1302,6 +1583,97 @@
 	</tbody>
 </table>
 <p>I redirected the first sphere into its receiver, activating the jump pad. The second receiver was situated in the elevated section near the exit door, rather than in the starting room. I completed the second part of the puzzle and brought both participants to the exit.</p>
+<p>In this level there are two rooms connected by a small hallway. In the second room there&rsquo;s a crystal going back and forth. The idea is to redirect the projectory of this crystal in order to activate the door lock mechanism.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Start of Bouncing Crystals"
+    src="/images/holiday-portal-26.png"
+    ></figure>
+</p>
+<p>First, as player 2, I entered the adjacent room and placed en entrance and exit portal on the ice walls. This successfully changes the projectory.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Entrance and exit portals on ice walls in adjacent room"
+    src="/images/holliday-portal-27.png"
+    ></figure>
+</p>
+<p>Now, if I take a step back in the hallway, just entering the adjacent room, my portals stops existing trapping the crystal bouncing like this:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Crystal trapped bouncing"
+    src="/images/holiday-portal-28.png"
+    ></figure>
+</p>
+<p>I can abuse this by placing an exit portal in the adjacent room:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Exit portal for crystal"
+    src="/images/holiday-portal-29.png"
+    ></figure>
+</p>
+<p>And an entrance portal here</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Entrance portal for crystal"
+    src="/images/holiday-portal-30.png"
+    ></figure>
+</p>
+<p>This will change the trajectory of the crystal forcing it to collide with lock mechanism in the main room:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Unlocking lock mechanism"
+    src="/images/holiday-portal-31.png"
+    ></figure>
+</p>
+<p>At this moment I chose to enable the fly mode and fly around to investigate my surroundinc. After some flying about, I found another crystal which I had to change the trajectory path for. I added en entrance portal just behind it:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Another crystal"
+    src="/images/holiday-portal-32.png"
+    ></figure>
+</p>
+<p>After this I continued investigating my surroundings. I found a lock just above, and I placed a portal on the nearby ice wall. This would make the crystal crash with the lock:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Making the crystal crash with the lock"
+    src="/images/holiday-portal-33.png"
+    ></figure>
+</p>
+<p>After making the crystal crash with the lock, I hurried back to the main room where the other player was and placed a portal for him to use travel to the lock:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Travelportal for player two"
+    src="/images/holiday-portal-34.png"
+    ></figure>
+</p>
+<p>And thus this level is complete after entering the exit portal.</p>
 
 <h5 class="relative group">8. The Gauntlet
     <div id="8-the-gauntlet" class="anchor"></div>
@@ -1312,29 +1684,47 @@
     </span>
     
 </h5>
-<p>The Gauntlet contained a particularly awkward section: two sentries on separate pillars over an expanse of ice water, moving platforms, jump pads and weighted cubes.</p>
+<p>The Gauntlet starts off solving yeat another crystal trajectory problem. This time we have to lead the crystal through a maze in order to make it crash into a lock. This involved placing portals like this on both ends of a corridor:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="The sentry pillars, moving platform and weighted cubes."
-    src="the-gauntlet.png"
+    alt="Corridor portals"
+    src="/images/holiday-portal-35.png"
     ></figure>
 </p>
-<p>My first attempts involved carrying a cube onto a jump pad. The cube was repeatedly taken out of my hands. This was not a timing problem. The player controller&rsquo;s <code>apply_jump_boost()</code> explicitly drops a carried object and returns before applying the boost.</p>
-<p>The solution was considerably simpler once I stopped trying to use the jump pads. I boarded the moving platform with a cube, waited until I passed a sentry and released the cube towards it. I repeated the manoeuvre with the second participant to deal with the other sentry.</p>
-<p>The final traversal section contained two platforms moving diagonally through a deep room. Riding a platform to its lower endpoint left me below the elevated exit, and my attempts to jump directly from the moving platforms did not provide sufficient reach.</p>
+<p>From here on we have to solve a simply door lock puzzle to advance. Basically we need to place each player on a door look to open a door. Nothing advanced. Then we progress further until we get to a gap. Here player one will have to enable fly mode to access a ledge, and then place a nearby block on a lock to enable a moving platform for player two to use.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="The last traversal section of The Gauntlet."
-    src="gauntlet-final.png"
+    alt="Enabling moving platform"
+    src="/images/holiday-portal-36.png"
     ></figure>
 </p>
-<p>Rather than spending more time on an unverified jumping strategy, I used the already established flight mechanism for both participants and reached the exit. This was also practical confirmation that flight was not exclusive to the registered host.</p>
+<p>In the adjacent room we find the last puzzle. Two robots are standing on two platforms. A moving platform is between them. We need to smash boxes into the robots by standing on the moving platform in order to disable them.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Robot obstacle"
+    src="/images/holiday-portal-37.png"
+    ></figure>
+</p>
+<p>At this point I decided to kill of player 2 and accidentaly found an easy way past the robots. I just needed to kill off one of them to come across. Once over I just walked over to the next room.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Last room"
+    src="/images/holiday-portal-38.png"
+    ></figure>
+</p>
+<p>In the last room I found the exit portal. I re-enabled fly mode and flew onto the plattform in the center and exited.</p>
 
 <h5 class="relative group">9. Boss Fight
     <div id="9-boss-fight" class="anchor"></div>
@@ -1352,20 +1742,119 @@
     decoding="async"
     fetchpriority="low"
     alt="The guardian and the central rocket launcher."
-    src="boss-fight.png"
+    src="/images/holiday-portal-39.png"
     ></figure>
 </p>
-<p>There were two separate visual effects to distinguish. The broad coloured beams emanating from the guardian were not the useful portal-placement markers. The thin laser guides, which terminated in small red marks on the walls, were the relevant ones.</p>
-<p>I positioned an exit portal at a laser guide&rsquo;s endpoint and arranged its paired entrance portal so that a rocket fired by a launcher would enter it. The rocket would then be redirected towards the guardian.</p>
+<p>There were two separate visual effects to distinguish. The broad coloured beams emanating from the guardian were not the useful portal-placement markers. The thin laser guides, which terminated in small red marks on the walls, were the relevant ones</p>
+<p>I positioned an exit portal at a laser guide&rsquo;s endpoint:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Exit portal at a lasers guide&rsquo;s endpoint"
+    src="/images/holiday-portal-40.png"
+    ></figure>
+</p>
+<p>Then arranged its paired entrance portal so that a rocket fired by a launcher would enter it. The rocket would then be redirected towards the guardian.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Paired portal for rocket"
+    src="/images/holiday-portal-41.png"
+    ></figure>
+</p>
 <p>There were three rocket launchers to locate:</p>
 <ul>
 <li>One on the central platform.</li>
 <li>One concealed inside the ice structure marked with door number 2.</li>
 <li>One at the top of a staircase.</li>
 </ul>
-<p>A successful rocket hit detached one of the guardian&rsquo;s eyes. I picked up the fallen eye, carried it to the incinerator and released it inside. This had to be repeated for all three eyes.</p>
-<p>The distinction between damaging the guardian and defeating it was important. The boss controller tracks the number of incinerated eyes and starts the final death sequence when that count reaches three. Simply knocking the eyes loose was not enough.</p>
-<p>Once the guardian was defeated, a shaft opened. I used flight to bring both participants up the shaft and into the final exit portal. The expedition was complete.</p>
+<p>A successful rocket hit detached one of the guardian&rsquo;s eyes.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Detached eye"
+    src="/images/holiday-portal-42.png"
+    ></figure>
+</p>
+<p>I picked up the fallen eye, carried it to the incinerator and released it inside. This had to be repeated for all three eyes.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Incinirating eye"
+    src="/images/holiday-portal-43.png"
+    ></figure>
+</p>
+<p>Moving on to the one at the top of the staircaise:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Staircase canon"
+    src="/images/holiday-portal-44.png"
+    ></figure>
+</p>
+<p>I enabled fly mode and established a portal right in front of it (as seen here) and one, of course, following the laser line for the guardian.</p>
+<p>![Portal for the cannon][/images/holiday-portal-45.png]</p>
+<p>Of course, I had to go back and incinerate the eye.</p>
+<p>Moving on, focusing on the canon concealed in the icestructure:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Location of concealed canon"
+    src="/images/holiday-portal-46.png"
+    ></figure>
+</p>
+<p>Placing the portal and luring the canon to shoot into it:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Location of portal for the concealed canon"
+    src="/images/holiday-portal-47.png"
+    ></figure>
+</p>
+<p>After this, the guardian is dead:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Dead guardian"
+    src="/images/holiday-portal-48.png"
+    ></figure>
+</p>
+<p>And a shaft opens:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Shaft open"
+    src="/images/holiday-portal-49.png"
+    ></figure>
+</p>
+<p>And the game has been completed:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Completed game"
+    src="/images/holiday-portal-50.png"
+    ></figure>
+</p>
 
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
