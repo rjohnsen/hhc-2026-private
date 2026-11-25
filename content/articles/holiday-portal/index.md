@@ -38,6 +38,9 @@ showReadingTime = true
 
 ## Solution
 
+![Game start menu](/images/holiday-portal-1.png)
+
+
 ### Initial observations
 
 There are two problems to solve in this challenge. The first is understanding the machinery in the portal chambers. The second is understanding the machinery behind the game itself.
@@ -105,7 +108,7 @@ fly - Direct fly control is visible, but disabled. Phase instability is required
 
 I opened the console in the game using the backtick key (the physical key or keyboard mapping may vary between layouts) and ran `help` and `ghost`. The latter reported a current value of zero and an approved range of zero to 0.35. An attempt to enter 0.75 was rejected.
 
-![The maintenance console rejects a spectral reading outside its approved range.](console-limits.png)
+![The maintenance console rejects a spectral reading outside its approved range.](/images/holiday-portal-2.png)
 
 This was useful evidence. The interface was doing exactly what Alabaster had described, and the presence of a disabled `fly` command suggested that flight was not merely an accidental side effect of a rendering parameter.
 
@@ -134,11 +137,11 @@ I located the WASM module in Vivaldi's Developer Tools. The binary started with 
 
 The binary itself was not a snapshot of the current game state. To inspect runtime state, I paused execution in the Sources panel and expanded the WebAssembly module scope. Under `Module → memories`, the debugger exposed a memory object containing 3,231 pages.
 
-![The debugger exposes the WebAssembly memory object.](wasm-scope.png)
+![The debugger exposes the WebAssembly memory object.](/images/holiday-portal-3.png)
 
 A WebAssembly page contains 64 KiB, so this represented approximately 202 MiB of linear memory. The Memory Inspector could display its contents as hexadecimal bytes and interpret those bytes as different numeric types.
 
-![Inspecting the linear memory with Chromium's Memory Inspector.](wasm-memory.png)
+![Inspecting the linear memory with Chromium's Memory Inspector.](/images/holiday-portal-4.png)
 
 The inspector was useful for establishing that the memory was accessible, but it was not a particularly efficient tool for locating an unknown value in such a large address space. Furthermore, an apparently matching number did not establish that the selected bytes belonged to the player controller. In one region I encountered readable shader source, despite the numeric interpretation displaying a value close to zero.
 
