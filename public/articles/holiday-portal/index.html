@@ -31,6 +31,8 @@
     
   
   
+    <meta name="description" content="From a restricted developer console to runtime memory analysis and a two-player expedition through the portal facility.">
+  
   
     <meta name="keywords" content="HHC2026,">
   
@@ -49,13 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/holiday-portal/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="Holiday Portal">
-	<meta property="og:description" content="Objective # Difficulty Description 4/5 Alabaster Snowball in the Passageway needs the rogue AI in the portal chambers put in its place. Clear the final chamber, with a friend or alone, to complete the expedition. NPC mission statement # Oh my! Alabaster Snowball here. I’ve found a portal facility tucked inside the ice pyramid, and its artificial intelligence has developed a very frosty attitude! I’ve been studying this nearby glyph. I think that shape is a mountain, and something about it is changing, but my reading is still only a hunch.
-It keeps trapping explorers in its chambers and sending that dreadful many-eyed guardian after them. Please help me get through and defeat the AI before it causes any more trouble.
-The easier expedition takes two: bring a friend, share the work, and turn its own machinery against it. The daring route is yours alone, if you can inspect the apparatus’s memory and loosen its spectral limits. Two pairs of boots, or one very unusual ghost!
-Whichever route you choose, follow the chambers to the guardian and put this menace in its place. I’ll keep the passageway clear for your return.
-Come back and tell me how the expedition went, and I’ll have that glyph worked out. Oh my, I can hardly wait!
-Still outsmarting the chambers? A partner makes the switches much friendlier. If you’re heading in alone, that maintenance panel has a rather interesting spectral regulator.
-Its approved readings only make you translucent. The warning about phase instability makes me wonder what the regulator remembers beyond those limits.">
+	<meta property="og:description" content="Reverse engineering a Godot WebAssembly game, investigating its spectral regulator and completing nine portal chambers.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -66,13 +62,7 @@ Its approved readings only make you translucent. The warning about phase instabi
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Holiday Portal">
-	<meta name="twitter:description" content="Objective # Difficulty Description 4/5 Alabaster Snowball in the Passageway needs the rogue AI in the portal chambers put in its place. Clear the final chamber, with a friend or alone, to complete the expedition. NPC mission statement # Oh my! Alabaster Snowball here. I’ve found a portal facility tucked inside the ice pyramid, and its artificial intelligence has developed a very frosty attitude! I’ve been studying this nearby glyph. I think that shape is a mountain, and something about it is changing, but my reading is still only a hunch.
-It keeps trapping explorers in its chambers and sending that dreadful many-eyed guardian after them. Please help me get through and defeat the AI before it causes any more trouble.
-The easier expedition takes two: bring a friend, share the work, and turn its own machinery against it. The daring route is yours alone, if you can inspect the apparatus’s memory and loosen its spectral limits. Two pairs of boots, or one very unusual ghost!
-Whichever route you choose, follow the chambers to the guardian and put this menace in its place. I’ll keep the passageway clear for your return.
-Come back and tell me how the expedition went, and I’ll have that glyph worked out. Oh my, I can hardly wait!
-Still outsmarting the chambers? A partner makes the switches much friendlier. If you’re heading in alone, that maintenance panel has a rather interesting spectral regulator.
-Its approved readings only make you translucent. The warning about phase instability makes me wonder what the regulator remembers beyond those limits.">
+	<meta name="twitter:description" content="Reverse engineering a Godot WebAssembly game, investigating its spectral regulator and completing nine portal chambers.">
 
   
   
@@ -377,7 +367,7 @@ Its approved readings only make you translucent. The warning about phase instabi
     "articleSection": "Articles",
     "name": "Holiday Portal",
     "headline": "Holiday Portal",
-    
+    "description": "Reverse engineering a Godot WebAssembly game, investigating its spectral regulator and completing nine portal chambers.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/holiday-portal/",
     "author" : {
@@ -393,7 +383,7 @@ Its approved readings only make you translucent. The warning about phase instabi
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/holiday-portal/",
-    "wordCount":  668 
+    "wordCount":  3629 
   }]
   </script>
 
@@ -708,7 +698,7 @@ Its approved readings only make you translucent. The warning about phase instabi
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>668 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">4 mins</span>
+      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3629 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span>
     
 
     
@@ -902,7 +892,6 @@ Its approved readings only make you translucent. The warning about phase instabi
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -913,6 +902,9 @@ Its approved readings only make you translucent. The warning about phase instabi
     </span>
     
 </h3>
+<p>There are two problems to solve in this challenge. The first is understanding the machinery in the portal chambers. The second is understanding the machinery behind the game itself.</p>
+<p>Alabaster&rsquo;s reference to memory and spectral limits caught my attention. It suggested that the game might contain functionality which was deliberately inaccessible through its normal interface. Rather than treating the challenge exclusively as a platform game, I decided to investigate the application first.</p>
+<p>My working hypothesis was that the spectral regulator was a client-side value, and that the restrictions imposed by its user interface might not apply to the underlying game state. At this point, I did not know whether this was true or what changing the value would accomplish.</p>
 
 <h3 class="relative group">Investigation
     <div id="investigation" class="anchor"></div>
@@ -924,6 +916,448 @@ Its approved readings only make you translucent. The warning about phase instabi
     
 </h3>
 
+<h4 class="relative group">Understanding the application architecture
+    <div id="understanding-the-application-architecture" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#understanding-the-application-architecture" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I started by inspecting the HTML document used to launch the game. The application uses Godot, with the engine running as WebAssembly in the browser. The HTML loader references <code>index.js</code>, and its configuration identifies two substantial resources:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#e6db74">&#34;fileSizes&#34;</span><span style="color:#f92672">:</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;index.pck&#34;</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">468939008</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;index.wasm&#34;</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">37685705</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The distinction between these files is important. The WASM module contains executable engine code, whereas the PCK contains the packaged game resources. If my objective is to understand how the game implements a particular feature, examining the game scripts is a sensible starting point before attempting to reverse engineer an entire engine binary.</p>
+<p>The loader retrieves <code>index.pck.manifest.json</code> and downloads the resource pack in chunks. The configured chunk origin is:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://storage.googleapis.com/holidayhack2026-holiday-portal-static</span></span></code></pre></div></div>
+<p>The manifest specifies the chunks, their offsets and their decoded sizes. The loader validates their layout, assembles the decoded content in a byte array and optionally verifies the SHA-256 digest of the reconstructed pack. Only then does it preload the pack into the engine.</p>
+<p>This explains why looking for a single PCK download in the browser&rsquo;s Network panel would not necessarily reveal the entire resource pack. The browser reconstructs it before starting the game.</p>
+
+<h4 class="relative group">Recovering the game resources
+    <div id="recovering-the-game-resources" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#recovering-the-game-resources" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I reconstructed and unpacked the resource pack and obtained a collection of GDScript files and Godot scene definitions. The recovered source archive provided a much more useful representation of the application than the WASM disassembly alone.</p>
+<p>The files I concentrated on were:</p>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>scripts/game/console_commands.gd</code></td>
+					<td>Developer console commands and validation</td>
+			</tr>
+			<tr>
+					<td><code>scripts/player/player_controller.gd</code></td>
+					<td>Player movement, collision and spectral state</td>
+			</tr>
+			<tr>
+					<td><code>scripts/game/main.gd</code></td>
+					<td>Level loading and progression</td>
+			</tr>
+			<tr>
+					<td><code>scripts/game/game_root.gd</code></td>
+					<td>Exit detection and completion requests</td>
+			</tr>
+			<tr>
+					<td><code>scripts/game/save_manager.gd</code></td>
+					<td>Saved progression</td>
+			</tr>
+			<tr>
+					<td><code>scripts/game/world_sync_manager.gd</code></td>
+					<td>Multiplayer world state</td>
+			</tr>
+			<tr>
+					<td><code>scripts/boss/boss_controller.gd</code></td>
+					<td>Guardian behaviour</td>
+			</tr>
+			<tr>
+					<td><code>scenes/game/</code></td>
+					<td>Chamber layouts and machinery</td>
+			</tr>
+	</tbody>
+</table>
+<p>I used the scripts to understand behaviour and the scene definitions to understand how individual objects were connected. This distinction became particularly useful later: knowing what a switch does in general is not the same as knowing which door it controls in a particular chamber.</p>
+<p>The recovered archive is the basis for the code excerpts in this article. I did not retain a complete command transcript of the original resource extraction, so I have not attempted to reconstruct one from memory.</p>
+
+<h4 class="relative group">Discovering the maintenance console
+    <div id="discovering-the-maintenance-console" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#discovering-the-maintenance-console" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The recovered project contained a developer console and a script registering game-specific commands. Among the available commands were <code>speed</code>, <code>jump</code>, <code>ghost</code>, <code>fly</code> and <code>toggle_char</code>.</p>
+<p>Two descriptions were particularly interesting:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ghost - View or set spectral transparency. Extreme ghost values may cause phase instability.
+</span></span><span style="display:flex;"><span>fly - Direct fly control is visible, but disabled. Phase instability is required.</span></span></code></pre></div></div>
+<p>I opened the console in the game using the backtick key (the physical key or keyboard mapping may vary between layouts) and ran <code>help</code> and <code>ghost</code>. The latter reported a current value of zero and an approved range of zero to 0.35. An attempt to enter 0.75 was rejected.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The maintenance console rejects a spectral reading outside its approved range."
+    src="console-limits.png"
+    ></figure>
+</p>
+<p>This was useful evidence. The interface was doing exactly what Alabaster had described, and the presence of a disabled <code>fly</code> command suggested that flight was not merely an accidental side effect of a rendering parameter.</p>
+
+<h4 class="relative group">Understanding the spectral regulator
+    <div id="understanding-the-spectral-regulator" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#understanding-the-spectral-regulator" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The console implementation in <code>console_commands.gd</code> defines the approved range:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript" data-lang="gdscript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> GHOST_MIN: <span style="color:#66d9ef">float</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.0</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> GHOST_MAX: <span style="color:#66d9ef">float</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.35</span></span></span></code></pre></div></div>
+<p>The <code>_cmd_ghost()</code> handler parses the supplied value, checks that it is within that range, assigns it to the local player&rsquo;s <code>ghost_value</code> and refreshes the spectral effects. The <code>fly</code> handler, meanwhile, simply returns a message explaining that direct flight control is disabled.</p>
+<p>The interesting question was whether the player controller shared the console&rsquo;s understanding of an acceptable value.</p>
+<p>In <code>player_controller.gd</code>, the spectral property is declared as a floating-point value. The same script defines a separate phase threshold. The player controller evaluates the spectral state and toggles flight when the phase condition changes. Its flight implementation disables collision layers and masks and replaces normal physics-based movement with free-flight movement.</p>
+<p>There is an important distinction here: the console restricts what can be entered through the console, but the player controller implements a different condition for activating a feature. The two pieces of logic do not enforce the same invariant.</p>
+<p>My initial hypothesis now had a basis in the source code. The remaining question was whether the recovered logic behaved the same way in the running game.</p>
+
+<h4 class="relative group">Inspecting WebAssembly memory
+    <div id="inspecting-webassembly-memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inspecting-webassembly-memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I located the WASM module in Vivaldi&rsquo;s Developer Tools. The binary started with the WebAssembly signature <code>00 61 73 6D</code> and was 37,685,705 bytes long, matching the loader configuration exactly.</p>
+<p>The binary itself was not a snapshot of the current game state. To inspect runtime state, I paused execution in the Sources panel and expanded the WebAssembly module scope. Under <code>Module → memories</code>, the debugger exposed a memory object containing 3,231 pages.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The debugger exposes the WebAssembly memory object."
+    src="wasm-scope.png"
+    ></figure>
+</p>
+<p>A WebAssembly page contains 64 KiB, so this represented approximately 202 MiB of linear memory. The Memory Inspector could display its contents as hexadecimal bytes and interpret those bytes as different numeric types.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Inspecting the linear memory with Chromium&rsquo;s Memory Inspector."
+    src="wasm-memory.png"
+    ></figure>
+</p>
+<p>The inspector was useful for establishing that the memory was accessible, but it was not a particularly efficient tool for locating an unknown value in such a large address space. Furthermore, an apparently matching number did not establish that the selected bytes belonged to the player controller. In one region I encountered readable shader source, despite the numeric interpretation displaying a value close to zero.</p>
+<p>I therefore changed tools. What I needed was a way to correlate changes in memory with controlled changes to a known game property.</p>
+
+<h4 class="relative group">Dynamic memory analysis
+    <div id="dynamic-memory-analysis" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dynamic-memory-analysis" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I used Cheat Engine to examine the renderer process associated with my own Holiday Portal tab. Chromium-based browsers use multiple processes, which makes selecting the relevant renderer important; the browser&rsquo;s main process is not necessarily where the game state resides.</p>
+<p>The experiment relied on a simple principle: a candidate memory location should follow changes made to the spectral regulator. A match against a single value is weak evidence, especially when the value is a common floating-point number. A match that follows several independent adjustments provides considerably stronger evidence.</p>
+<p>I used an eight-byte floating-point interpretation, corresponding to GDScript&rsquo;s double-precision float. My first attempt left too many candidates. I restarted the experiment with exactly representable binary fractions and without the alignment optimisation that could exclude potential candidates.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Observation</th>
+					<th style="text-align: right">Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Initial scan</td>
+					<td style="text-align: right">5,862 candidates</td>
+			</tr>
+			<tr>
+					<td>Subsequent scan after changing the regulator</td>
+					<td style="text-align: right">1 candidate</td>
+			</tr>
+			<tr>
+					<td>Independent verification using another approved reading</td>
+					<td style="text-align: right">Candidate followed the console value</td>
+			</tr>
+	</tbody>
+</table>
+<p>The third observation mattered more than the number of results. It established a relationship between the candidate location and the actual game property, rather than simply relying on the fact that only one result remained.</p>
+<p>I then tested the recovered phase mechanism in the challenge&rsquo;s own game environment. The maintenance console reported a runtime reading beyond the range that it would accept through its normal command interface.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The console reports a runtime spectral reading outside its approved range."
+    src="spectral-verification.png"
+    ></figure>
+</p>
+<p>Flight became available, confirming that the phase mechanism was functional. The controls were straightforward: WASD for movement, Space to ascend, Ctrl to descend, and Shift to move faster. Returning to the ordinary spectral state restored normal movement.</p>
+<p>This was the point at which the investigation moved from source-derived hypothesis to demonstrated runtime behaviour.</p>
+
+<h4 class="relative group">Why the address did not survive a chamber transition
+    <div id="why-the-address-did-not-survive-a-chamber-transition" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#why-the-address-did-not-survive-a-chamber-transition" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>After completing a chamber, I discovered that the memory location I had identified was no longer reliable. The source code explains why this is plausible. In <code>main.gd</code>, <code>_load_level()</code> frees the existing children of the game container, creates a new game root and spawns a local player for the new scene.</p>
+<p>The player is therefore not necessarily the same allocated object throughout the expedition. A previously observed address is not a durable identifier for a GDScript property.</p>
+<p>The practical consequence was that I had to repeat the identification process when required. I also avoided treating an old address as valid simply because the process itself had not changed.</p>
+
+<h4 class="relative group">Establishing a two-player environment
+    <div id="establishing-a-two-player-environment" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#establishing-a-two-player-environment" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Flight was useful, but it did not make every puzzle trivial. In particular, the flight branch of the player controller returns before the ordinary carried-object update is performed. I discovered that flying while carrying a cube could leave the cube behind.</p>
+<p>Rather than trying to force every chamber into a solo strategy, I explored the game&rsquo;s supported multiplayer functionality. The room code was visible in the browser console, where <code>network_client.gd</code> logs the creation of a room. I opened a second browser tab and joined my existing room as an unregistered guest using that code.</p>
+<p>I could now control both participants by switching between tabs. I also established that the guest had its own spectral state and that the same flight mechanism was available to it.</p>
+<p>This was a hybrid approach: I used the memory-based mechanism where it helped and ordinary cooperative puzzle mechanics where they were more effective. It was not a strictly solo expedition.</p>
+
+<h4 class="relative group">Completing the portal chambers
+    <div id="completing-the-portal-chambers" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#completing-the-portal-chambers" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The scene list in <code>scenes/Main.tscn</code> contains nine chambers. I used the recovered scripts and scene files as a reference when a particular mechanic was unclear, rather than assuming that every visually similar object behaved in the same way.</p>
+
+<h5 class="relative group">1. First Steps
+    <div id="1-first-steps" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#1-first-steps" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>This chamber introduced the basic movement and portal mechanics. It was also my first opportunity to test the spectral mechanism against an actual chamber rather than merely observing a changed value in the console. I reached the exit and progressed to the next level.</p>
+
+<h5 class="relative group">2. Long Way Down
+    <div id="2-long-way-down" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#2-long-way-down" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The second chamber introduced a larger traversal problem. The flight capability made navigation easier. My notes do not preserve the precise route I took through these first two chambers, so I have not invented a sequence of portal placements for them.</p>
+
+<h5 class="relative group">3. Hold The Door
+    <div id="3-hold-the-door" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#3-hold-the-door" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The third chamber introduced a weighted cube and a floor switch. I retrieved the cube from its elevated position and brought it down to the main floor. Placing the cube on the switch held the door open, allowing me to proceed.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The retrieved cube and the floor switch in Hold The Door."
+    src="hold-the-door.png"
+    ></figure>
+</p>
+<p>The cube was not simply an obstacle to move out of the way. It provided persistent activation of a switch while the player was free to move elsewhere.</p>
+
+<h5 class="relative group">4. Moving Day
+    <div id="4-moving-day" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#4-moving-day" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Moving Day introduced moving platforms and the distinction between portal-compatible ice platforms and stone platforms. A weighted cube and switch were part of the machinery controlling the chamber. I used the level&rsquo;s traversal mechanics to reach the exit; the exact sequence of platform transfers was not retained in my notes.</p>
+
+<h5 class="relative group">5. Leap Of Faith
+    <div id="5-leap-of-faith" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#5-leap-of-faith" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>This was where the two-player approach became particularly useful. One player could operate the machinery while the other moved into position. The scene defines a jump pad and multiple switches connected to the powered machinery.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The starting area, with a cube positioned on a switch."
+    src="leap-of-faith.png"
+    ></figure>
+</p>
+<p>I initially attempted to fly while carrying a cube to the elevated switch. This did not work. The source explained the observation: flight bypasses the normal carried-object physics update. I abandoned that approach and used the second participant to operate the switches instead.</p>
+<p>Both participants needed to reach the exit before the room could advance. This was the first important practical lesson about multiplayer progression: reaching the exit with the host alone was not sufficient while the guest remained in the chamber.</p>
+
+<h5 class="relative group">6. Turret Trouble
+    <div id="6-turret-trouble" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#6-turret-trouble" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Turret Trouble required a different way of thinking about the portals. They were no longer simply a means of moving the player; they could also redirect projectiles.</p>
+<p>One sentry was protected behind glass, while another fired towards a portal-compatible surface around the corner. A further suitable surface was positioned above the protected sentry.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The protected sentry, projectile path and portal-compatible surfaces."
+    src="turret-trouble.png"
+    ></figure>
+</p>
+<p>I placed a portal where the firing sentry&rsquo;s projectiles struck the wall and paired it with a portal above the protected sentry. This redirected the incoming projectiles towards the target. The second participant was useful for drawing attention away from the player placing portals.</p>
+<p>The sentry code also revealed that contact with a released weighted cube could damage a sentry. This became useful in later chambers. However, ordinary player portals were not a reliable means of transporting the cubes themselves.</p>
+<p>Once the first two sentries had been dealt with, I continued through the corridor and used the moving platform to progress through the remainder of the chamber.</p>
+
+<h5 class="relative group">7. Bouncing Crystals
+    <div id="7-bouncing-crystals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#7-bouncing-crystals" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The next chamber replaced sentry projectiles with moving ice spheres. The purpose was to redirect the spheres into their receivers using portals.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The first receiver and the jump pad in Bouncing Crystals."
+    src="bouncing-crystals.png"
+    ></figure>
+</p>
+<p>The scene file helped establish the relationship between the receivers and the objects they powered:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Receiver</th>
+					<th>Connected object</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>IceSphereCatcher</code></td>
+					<td><code>FloorPadJumper</code></td>
+			</tr>
+			<tr>
+					<td><code>IceSphereCatcher2</code></td>
+					<td><code>PoweredDoor</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>I redirected the first sphere into its receiver, activating the jump pad. The second receiver was situated in the elevated section near the exit door, rather than in the starting room. I completed the second part of the puzzle and brought both participants to the exit.</p>
+
+<h5 class="relative group">8. The Gauntlet
+    <div id="8-the-gauntlet" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#8-the-gauntlet" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The Gauntlet contained a particularly awkward section: two sentries on separate pillars over an expanse of ice water, moving platforms, jump pads and weighted cubes.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The sentry pillars, moving platform and weighted cubes."
+    src="the-gauntlet.png"
+    ></figure>
+</p>
+<p>My first attempts involved carrying a cube onto a jump pad. The cube was repeatedly taken out of my hands. This was not a timing problem. The player controller&rsquo;s <code>apply_jump_boost()</code> explicitly drops a carried object and returns before applying the boost.</p>
+<p>The solution was considerably simpler once I stopped trying to use the jump pads. I boarded the moving platform with a cube, waited until I passed a sentry and released the cube towards it. I repeated the manoeuvre with the second participant to deal with the other sentry.</p>
+<p>The final traversal section contained two platforms moving diagonally through a deep room. Riding a platform to its lower endpoint left me below the elevated exit, and my attempts to jump directly from the moving platforms did not provide sufficient reach.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The last traversal section of The Gauntlet."
+    src="gauntlet-final.png"
+    ></figure>
+</p>
+<p>Rather than spending more time on an unverified jumping strategy, I used the already established flight mechanism for both participants and reached the exit. This was also practical confirmation that flight was not exclusive to the registered host.</p>
+
+<h5 class="relative group">9. Boss Fight
+    <div id="9-boss-fight" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#9-boss-fight" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The final chamber contained a large guardian suspended over the arena. The objective was to turn its own machinery against it.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The guardian and the central rocket launcher."
+    src="boss-fight.png"
+    ></figure>
+</p>
+<p>There were two separate visual effects to distinguish. The broad coloured beams emanating from the guardian were not the useful portal-placement markers. The thin laser guides, which terminated in small red marks on the walls, were the relevant ones.</p>
+<p>I positioned an exit portal at a laser guide&rsquo;s endpoint and arranged its paired entrance portal so that a rocket fired by a launcher would enter it. The rocket would then be redirected towards the guardian.</p>
+<p>There were three rocket launchers to locate:</p>
+<ul>
+<li>One on the central platform.</li>
+<li>One concealed inside the ice structure marked with door number 2.</li>
+<li>One at the top of a staircase.</li>
+</ul>
+<p>A successful rocket hit detached one of the guardian&rsquo;s eyes. I picked up the fallen eye, carried it to the incinerator and released it inside. This had to be repeated for all three eyes.</p>
+<p>The distinction between damaging the guardian and defeating it was important. The boss controller tracks the number of incinerated eyes and starts the final death sequence when that count reaches three. Simply knocking the eyes loose was not enough.</p>
+<p>Once the guardian was defeated, a shaft opened. I used flight to bring both participants up the shaft and into the final exit portal. The expedition was complete.</p>
+
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
     
@@ -933,6 +1367,25 @@ Its approved readings only make you translucent. The warning about phase instabi
     </span>
     
 </h3>
+<p>I completed all nine chambers using a combination of ordinary portal mechanics, cooperation between two locally controlled participants and the spectral flight mechanism identified through reverse engineering and runtime memory analysis.</p>
+<p>The game advanced through its normal completion flow, and Alabaster acknowledged the defeat of the guardian. The glyph translation was recorded as:</p>
+<blockquote><p>The mountain rises from the ice and grows larger each day.</p>
+</blockquote><p>There is also a separate solo distinction described in the NPC dialogue. Because I retained the guest participant in the final chamber, I do not claim that this expedition qualified for that distinction.</p>
+
+<h4 class="relative group">Security considerations
+    <div id="security-considerations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#security-considerations" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Although this was a game, the investigation illustrates a familiar security principle: restrictions implemented in an untrusted client should not be mistaken for security boundaries.</p>
+<p>The maintenance console restricted the range of input, but that did not prevent the underlying runtime state from changing independently. Source analysis established the difference between the input boundary and the feature&rsquo;s actual activation condition; runtime analysis demonstrated the effect of that difference.</p>
+<p>It is equally important not to overstate the result. The recovered code shows a separate completion protocol. <code>game_root.gd</code> detects the local player entering the exit area and emits a completion request. <code>main.gd</code> submits the request through the network client and handles the server&rsquo;s completion result. Accepted results update saved progression and determine the next level.</p>
+<p>I did not bypass this protocol, forge progression proofs or investigate the leaderboard&rsquo;s timing mechanism. The server-side implementation was not available in the recovered archive. My evidence establishes a client-side restriction bypass and successful completion through the game&rsquo;s ordinary progression mechanism, not a compromise of the multiplayer server.</p>
+<p>That distinction is the most useful part of the investigation. Understanding where a control is enforced is just as important as understanding what the control claims to enforce.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
@@ -943,6 +1396,7 @@ Its approved readings only make you translucent. The warning about phase instabi
     </span>
     
 </h2>
+<p>The following dialogue was provided in the challenge material, including guidance for both expedition variants. It should not be read as evidence that both distinctions were awarded in this run.</p>
 <blockquote><p>Brilliant! You made it through the chambers and put that troublesome AI in its place. The passageway is already much quieter.</p>
 <p>A portal facility, a many-eyed guardian, and machinery built for perfectly coordinated crews. Someone spent a great deal of effort preparing all this, and I doubt it was for our benefit.</p>
 <p>Oh my, I think I have this glyph worked out now! It reads: &ldquo;The mountain rises from the ice and grows larger each day.&rdquo; I&rsquo;ve recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen&rsquo;s Chamber.</p>
