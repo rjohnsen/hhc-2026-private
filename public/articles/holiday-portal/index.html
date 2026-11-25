@@ -383,7 +383,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/holiday-portal/",
-    "wordCount":  4978 
+    "wordCount":  5005 
   }]
   </script>
 
@@ -698,7 +698,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>4978 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">24 mins</span>
+      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>5005 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">24 mins</span>
     
 
     
@@ -1100,7 +1100,15 @@
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> GHOST_MAX: <span style="color:#66d9ef">float</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.35</span></span></span></code></pre></div></div>
 <p>The <code>_cmd_ghost()</code> handler parses the supplied value, checks that it is within that range, assigns it to the local player&rsquo;s <code>ghost_value</code> and refreshes the spectral effects. The <code>fly</code> handler, meanwhile, simply returns a message explaining that direct flight control is disabled.</p>
 <p>The interesting question was whether the player controller shared the console&rsquo;s understanding of an acceptable value.</p>
-<p>In <code>player_controller.gd</code>, the spectral property is declared as a floating-point value. The same script defines a separate phase threshold. The player controller evaluates the spectral state and toggles flight when the phase condition changes. Its flight implementation disables collision layers and masks and replaces normal physics-based movement with free-flight movement.</p>
+<p>In <code>scripts/player/player_controller.gd</code>, the player controller defines a separate phase threshold:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript" data-lang="gdscript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> GHOST_PHASE_THRESHOLD: <span style="color:#66d9ef">float</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.72</span></span></span></code></pre></div></div>
+<p>The following function, recovered from the same script, explains why that threshold matters:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript" data-lang="gdscript"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">_update_ghost_phase</span>() <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">void</span> :
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">_apply_ghost_transparency</span>()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> should_phase: <span style="color:#f92672">=</span> ghost_value <span style="color:#f92672">&gt;</span> GHOST_PHASE_THRESHOLD
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> should_phase <span style="color:#f92672">!=</span> fly_mode:
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">set_fly_mode</span>(should_phase)</span></span></code></pre></div></div>
+<p>The console accepts values up to 0.35, whereas the player controller activates flight when the value exceeds 0.72. Its flight implementation disables collision layers and masks and replaces normal physics-based movement with free-flight movement. The gap between these two conditions was the basis for my runtime experiment.</p>
 <p>There is an important distinction here: the console restricts what can be entered through the console, but the player controller implements a different condition for activating a feature. The two pieces of logic do not enforce the same invariant.</p>
 <p>My initial hypothesis now had a basis in the source code. The remaining question was whether the recovered logic behaved the same way in the running game.</p>
 
@@ -1179,8 +1187,8 @@
     src="/images/holiday-portal-5.png"
     ></figure>
 </p>
-<p>Note: screenshots were taken on a replay of the game, thus values in screenshots may differ from the writup.</p>
-<p>The process list in Cheat Engine displayed identifiers in hexadecimal, whereas Vivaldi displayed them in decimal. Both representations refer to the same operating-system identifier. For example, the host process in my session had PID <code>26356</code>, which is <code>66F4</code> in hexadecimal. The guest process later had PID <code>47204</code>, or <code>B864</code> in hexadecimal.</p>
+<blockquote><p><strong>Note:</strong> The screenshots in this section were taken during a later replay. Process identifiers, memory addresses and scan results may therefore differ from those recorded during the original investigation.</p>
+</blockquote><p>The process list in Cheat Engine displayed identifiers in hexadecimal, whereas Vivaldi displayed them in decimal. Both representations refer to the same operating-system identifier. For example, the host process in my session had PID <code>26356</code>, which is <code>66F4</code> in hexadecimal. The guest process later had PID <code>47204</code>, or <code>B864</code> in hexadecimal.</p>
 <table>
 	<thead>
 			<tr>
@@ -1200,9 +1208,16 @@
 					<td style="text-align: right">47204</td>
 					<td><code>0000B864</code></td>
 			</tr>
+			<tr>
+					<td>Replay example</td>
+					<td style="text-align: right">5020</td>
+					<td><code>0000139C</code></td>
+			</tr>
 	</tbody>
 </table>
-<p>Windows Calculator in Programmer mode can perform this conversion, as can PowerShell using its hexadecimal numeric format (<code>X8</code>). The leading zeroes are display padding, not part of a different identifier.</p>
+<p>Windows Calculator in Programmer mode can perform this conversion, as can PowerShell using its hexadecimal numeric format (<code>X8</code>). The leading zeroes are display padding, not part of a different identifier. For example, the following PowerShell expression converts a decimal PID into the eight-digit hexadecimal representation:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#e6db74">&#39;{0:X8}&#39;</span> <span style="color:#f92672">-f</span> <span style="color:#ae81ff">5020</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 0000139C</span></span></span></code></pre></div></div>
 <p>In Cheat Engine, I used the process-selection window to match the hexadecimal PID against the corresponding <code>vivaldi.exe</code> entry. The PID identifies the process, not a location within its memory. The memory address of a particular game property is a separate matter, and neither the PID nor the address should be assumed to remain constant across sessions.</p>
 <p><figure><img
     class="my-0 rounded-md"
@@ -1225,7 +1240,8 @@
 </h5>
 <p>The experiment relied on a simple principle: a candidate memory location should follow changes made to the spectral regulator. A match against a single value is weak evidence, especially when the value is a common floating-point number. A match that follows several independent adjustments provides considerably stronger evidence.</p>
 <p>I used an eight-byte floating-point interpretation, corresponding to GDScript&rsquo;s double-precision float. My first attempt left too many candidates. I restarted the experiment with exactly representable binary fractions and without the alignment optimisation that could exclude potential candidates.</p>
-<p>Planting Ghost value 0.150 in game:</p>
+<p>During the later replay, I used 0.150 and 0.200 as the two reference readings. Unlike the binary fractions used in the original experiment, these decimal values are not exactly representable in binary floating-point. The screenshots below document that replay, while the table that follows records the original experiment.</p>
+<p>I first set the spectral regulator to 0.150:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1235,7 +1251,7 @@
     src="/images/holiday-portal-9.png"
     ></figure>
 </p>
-<p>Finding Ghost value 0.150 using Cheat Engine, selecting &ldquo;First Scan&rdquo;:</p>
+<p>The initial search used Cheat Engine’s First Scan function:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1245,7 +1261,7 @@
     src="/images/holiday-portal-8.png"
     ></figure>
 </p>
-<p>Bumping Ghost value to 0.200 in game:</p>
+<p>I then changed the regulator to 0.200:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1255,7 +1271,7 @@
     src="/images/holiday-portal-10.png"
     ></figure>
 </p>
-<p>Finding memory address that stores the Ghost value so we can manipulate it later:</p>
+<p>The subsequent scan narrowed the candidate memory locations:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1265,7 +1281,7 @@
     src="/images/holiday-portal-11.png"
     ></figure>
 </p>
-<p>Storing memory address for later abuse:</p>
+<p>I added the remaining candidate to the address list for observation:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1275,6 +1291,7 @@
     src="/images/holiday-portal-12.png"
     ></figure>
 </p>
+<p>The original experiment produced the following results:</p>
 <table>
 	<thead>
 			<tr>
@@ -1284,21 +1301,21 @@
 	</thead>
 	<tbody>
 			<tr>
-					<td>Initial scan</td>
+					<td>Initial scan (0.25)</td>
 					<td style="text-align: right">5,862 candidates</td>
 			</tr>
 			<tr>
-					<td>Subsequent scan after changing the regulator</td>
+					<td>Subsequent scan (0.125)</td>
 					<td style="text-align: right">1 candidate</td>
 			</tr>
 			<tr>
-					<td>Independent verification using another approved reading</td>
+					<td>Independent verification (0.3125)</td>
 					<td style="text-align: right">Candidate followed the console value</td>
 			</tr>
 	</tbody>
 </table>
 <p>The third observation mattered more than the number of results. It established a relationship between the candidate location and the actual game property, rather than simply relying on the fact that only one result remained.</p>
-<p>Setting the Ghost value to 0.8 in Cheat Engine:</p>
+<p>The following screenshot documents the runtime test at a spectral reading of 0.8:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1386,7 +1403,7 @@
     </span>
     
 </h5>
-<p>This chamber introduced the basic movement and portal mechanics. It was also my first opportunity to test the spectral mechanism against an actual chamber rather than merely observing a changed value in the console. I reached the exit and progressed to the next level by just flyi by just flying</p>
+<p>This chamber introduced the basic movement and portal mechanics. It was also my first opportunity to test the spectral mechanism against an actual chamber rather than merely observing a changed value in the console. I reached the exit and progressed to the next level by flying across the gap.</p>
 
 <h5 class="relative group">2. Long Way Down
     <div id="2-long-way-down" class="anchor"></div>
@@ -1406,7 +1423,7 @@
     src="/images/holiday-portal-17.png"
     ></figure>
 </p>
-<p>The second chamber was basically the same as the first, but with a deeper gap between the platform. In order to solve this level I simply enabled flight mode, flew over the gap, landen, disabled fly mode and then entered the portal. Easy peasy.</p>
+<p>The second chamber presented much the same problem as the first, but with a deeper gap between the platforms. I enabled flight mode, flew across the gap, landed, disabled flight mode and walked into the exit portal. Easy peasy.</p>
 
 <h5 class="relative group">3. Hold The Door (Hoodoor?)
     <div id="3-hold-the-door-hoodoor" class="anchor"></div>
@@ -1426,7 +1443,7 @@
     src="/images/holiday-portal-18.png"
     ></figure>
 </p>
-<p>The third chamber introduced a weighted cube and a floor switch. I enabled flight mode, then flew up and retrieved the cube from its elevated position and brought it down to the main floor. Placing the cube on the switch held the door open, iallowing me to proceed.</p>
+<p>The third chamber introduced a weighted cube and a floor switch. I enabled flight mode, then flew up and retrieved the cube from its elevated position and brought it down to the main floor. Placing the cube on the switch held the door open, allowing me to proceed.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1456,7 +1473,7 @@
     src="/images/holiday-portal-20.png"
     ></figure>
 </p>
-<p>I placed the cube on the nearby switch. Then enabled fly mode, flied through the passage with the moving platform, took right at end of the passage and flew straight through the trap (blocks bobobbing up and down). From here I disabled flight mode and walked through the end portal.</p>
+<p>I placed the cube on the nearby switch, enabled flight mode and flew through the passage containing the moving platform. At the end of the passage, I turned right and flew past the blocks moving up and down. Once clear of the trap, I disabled flight mode and walked through the exit portal.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1477,15 +1494,6 @@
     
 </h5>
 <p>This was where the two-player approach became particularly useful. One player could operate the machinery while the other moved into position. The scene defines a jump pad and multiple switches connected to the powered machinery.</p>
-<p><figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="low"
-    alt="The starting area, with a cube positioned on a switch."
-    src="leap-of-faith.png"
-    ></figure>
-</p>
 <p>I initially attempted to fly while carrying a cube to the elevated switch. This did not work. The source explained the observation: flight bypasses the normal carried-object physics update. I abandoned that approach and used the second participant to operate the switches instead.</p>
 <p><figure><img
     class="my-0 rounded-md"
@@ -1496,7 +1504,7 @@
     src="/images/holiday-portal-22.png"
     ></figure>
 </p>
-<p>I placed the kube on the switch near the door, this opened up a jumping portal. I steered player 2 onto this and jumped up on the ledge where the second switch was. I placed player 2 on this switch and let player 1 enter the newly opened door. On the inside I found another switch, which I placed myself upon. This let player 2 to safely enter the same door and we entered the portal together.</p>
+<p>I placed the cube on the switch near the door, activating the jump pad. I then switched to player 2, used the jump pad to reach the elevated ledge and stood on the switch. This allowed player 1 to enter the newly opened door. Inside, I found another switch and stood on it, keeping the door open for player 2. Both players could then reach the exit together.</p>
 <p>Both participants needed to reach the exit before the room could advance. This was the first important practical lesson about multiplayer progression: reaching the exit with the host alone was not sufficient while the guest remained in the chamber.</p>
 
 <h5 class="relative group">6. Turret Trouble
@@ -1519,7 +1527,7 @@
 </p>
 <p>Turret Trouble required a different way of thinking about the portals. They were no longer simply a means of moving the player; they could also redirect projectiles.</p>
 <p>One sentry was protected behind glass, while another fired towards a portal-compatible surface around the corner. A further suitable surface was positioned above the protected sentry.</p>
-<p>In order to solve this I laid a plan to utilize the robot just around the corner to kill the robot behind the glass wall. I placed one entrance portal on the wall just in front of the first robot, and one exit portal on the stone that was just above the other robot. Just like this:</p>
+<p>I decided to use the sentry around the corner against the one behind the glass. I placed an entrance portal on the wall where the first sentry’s snowballs struck and an exit portal on the surface above the protected sentry:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1529,11 +1537,11 @@
     src="/images/holiday-portal-24.png"
     ></figure>
 </p>
-<p>When the first robot shoots the snowball will enter the portal and ending up exiting through the other portal, thus killing the second robot. To deal with the first robot I simply enabled flight mode and collected the box above him and push it towards him.</p>
-<p>I placed a portal where the firing sentry&rsquo;s projectiles struck the wall and paired it with a portal above the protected sentry. This redirected the incoming projectiles towards the target. The second participant was useful for drawing attention away from the player placing portals.</p>
+<p>The snowballs entered the first portal and emerged above the protected sentry, destroying it. I then used flight mode to reach the cube above the first sentry and pushed the cube towards it.</p>
+<p>The second participant was useful for drawing attention away from the player placing the portals.</p>
 <p>The sentry code also revealed that contact with a released weighted cube could damage a sentry. This became useful in later chambers. However, ordinary player portals were not a reliable means of transporting the cubes themselves.</p>
 <p>Once the first two sentries had been dealt with, I continued through the corridor and used the moving platform to progress through the remainder of the chamber.</p>
-<p>The second part of this level as simply to guide the second player using entrance and exit portal in order to travel to the last room. In the last room there&rsquo;s a third robot guarind the exit portal. Luckily, above the ledge theres a crate we can use to kille the last robot and thus exit safely. As seen here:</p>
+<p>I used a pair of portals to guide the second player into the final room. A third sentry guarded the exit, but another cube was available on the ledge above it. I used the cube to disable the last sentry and reach the exit:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1554,15 +1562,6 @@
     
 </h5>
 <p>The next chamber replaced sentry projectiles with moving ice spheres. The purpose was to redirect the spheres into their receivers using portals.</p>
-<p><figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="low"
-    alt="The first receiver and the jump pad in Bouncing Crystals."
-    src="bouncing-crystals.png"
-    ></figure>
-</p>
 <p>The scene file helped establish the relationship between the receivers and the objects they powered:</p>
 <table>
 	<thead>
@@ -1582,8 +1581,8 @@
 			</tr>
 	</tbody>
 </table>
-<p>I redirected the first sphere into its receiver, activating the jump pad. The second receiver was situated in the elevated section near the exit door, rather than in the starting room. I completed the second part of the puzzle and brought both participants to the exit.</p>
-<p>In this level there are two rooms connected by a small hallway. In the second room there&rsquo;s a crystal going back and forth. The idea is to redirect the projectory of this crystal in order to activate the door lock mechanism.</p>
+<p>The first receiver activated the jump pad; the second was situated in the elevated section near the exit door. I dealt with them in that order.</p>
+<p>The starting area consisted of two rooms connected by a short hallway. An ice crystal travelled back and forth in the adjacent room. I needed to redirect its trajectory towards the receiver in the main room.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1593,17 +1592,17 @@
     src="/images/holiday-portal-26.png"
     ></figure>
 </p>
-<p>First, as player 2, I entered the adjacent room and placed en entrance and exit portal on the ice walls. This successfully changes the projectory.</p>
+<p>As player 2, I entered the adjacent room and placed a pair of portals on the ice walls, changing the crystal’s trajectory.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="Entrance and exit portals on ice walls in adjacent room"
-    src="/images/holliday-portal-27.png"
+    src="/images/holiday-portal-27.png"
     ></figure>
 </p>
-<p>Now, if I take a step back in the hallway, just entering the adjacent room, my portals stops existing trapping the crystal bouncing like this:</p>
+<p>When I stepped back into the hallway, my portals disappeared, leaving the crystal bouncing along a different path:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1613,7 +1612,7 @@
     src="/images/holiday-portal-28.png"
     ></figure>
 </p>
-<p>I can abuse this by placing an exit portal in the adjacent room:</p>
+<p>I used this observation to arrange another portal pair, starting with the exit portal in the adjacent room:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1623,7 +1622,7 @@
     src="/images/holiday-portal-29.png"
     ></figure>
 </p>
-<p>And an entrance portal here</p>
+<p>I positioned the corresponding entrance portal in the path of the crystal:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1633,7 +1632,7 @@
     src="/images/holiday-portal-30.png"
     ></figure>
 </p>
-<p>This will change the trajectory of the crystal forcing it to collide with lock mechanism in the main room:</p>
+<p>The redirected crystal reached the receiver in the main room:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1643,7 +1642,7 @@
     src="/images/holiday-portal-31.png"
     ></figure>
 </p>
-<p>At this moment I chose to enable the fly mode and fly around to investigate my surroundinc. After some flying about, I found another crystal which I had to change the trajectory path for. I added en entrance portal just behind it:</p>
+<p>I then enabled flight mode to explore the elevated section of the chamber. I found a second crystal and placed an entrance portal in its path:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1653,7 +1652,7 @@
     src="/images/holiday-portal-32.png"
     ></figure>
 </p>
-<p>After this I continued investigating my surroundings. I found a lock just above, and I placed a portal on the nearby ice wall. This would make the crystal crash with the lock:</p>
+<p>I located the second receiver above and placed the paired portal on the nearby ice wall, directing the crystal towards the receiver:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1663,7 +1662,7 @@
     src="/images/holiday-portal-33.png"
     ></figure>
 </p>
-<p>After making the crystal crash with the lock, I hurried back to the main room where the other player was and placed a portal for him to use travel to the lock:</p>
+<p>Once the second receiver was activated, I returned to the main room and placed a portal to transport the other player to the unlocked area:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1673,7 +1672,7 @@
     src="/images/holiday-portal-34.png"
     ></figure>
 </p>
-<p>And thus this level is complete after entering the exit portal.</p>
+<p>Both players could now enter the exit portal.</p>
 
 <h5 class="relative group">8. The Gauntlet
     <div id="8-the-gauntlet" class="anchor"></div>
@@ -1684,7 +1683,7 @@
     </span>
     
 </h5>
-<p>The Gauntlet starts off solving yeat another crystal trajectory problem. This time we have to lead the crystal through a maze in order to make it crash into a lock. This involved placing portals like this on both ends of a corridor:</p>
+<p>The Gauntlet began with another crystal-routing problem. This time I needed to guide the crystal through a maze towards its receiver. I placed portals at both ends of a corridor:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1694,7 +1693,7 @@
     src="/images/holiday-portal-35.png"
     ></figure>
 </p>
-<p>From here on we have to solve a simply door lock puzzle to advance. Basically we need to place each player on a door look to open a door. Nothing advanced. Then we progress further until we get to a gap. Here player one will have to enable fly mode to access a ledge, and then place a nearby block on a lock to enable a moving platform for player two to use.</p>
+<p>Next came a straightforward door puzzle: each player stood on a switch to open the door. Further along, I encountered a gap. I used flight mode with player 1 to reach a ledge, then placed a nearby cube on a switch to activate a moving platform for player 2.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1704,7 +1703,7 @@
     src="/images/holiday-portal-36.png"
     ></figure>
 </p>
-<p>In the adjacent room we find the last puzzle. Two robots are standing on two platforms. A moving platform is between them. We need to smash boxes into the robots by standing on the moving platform in order to disable them.</p>
+<p>In the adjacent room, two sentries stood on pillars above the ice water, with a moving platform travelling between them. I found that the platform could carry a player holding a cube, allowing the cube to be released towards a sentry as the platform passed.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1714,7 +1713,7 @@
     src="/images/holiday-portal-37.png"
     ></figure>
 </p>
-<p>At this point I decided to kill of player 2 and accidentaly found an easy way past the robots. I just needed to kill off one of them to come across. Once over I just walked over to the next room.</p>
+<p>During the original cooperative run, I repeated the cube manoeuvre with both players. During the later replay, I removed player 2 from the immediate puzzle and found that disabling just one sentry was sufficient for me to cross. I then walked into the next room.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1724,7 +1723,7 @@
     src="/images/holiday-portal-38.png"
     ></figure>
 </p>
-<p>In the last room I found the exit portal. I re-enabled fly mode and flew onto the plattform in the center and exited.</p>
+<p>In the last room, the exit portal stood on an elevated platform. Riding the diagonal moving platforms to their endpoints left me too low to reach it. I re-enabled flight mode and flew to the exit. In the original cooperative run, I used the same mechanism for both participants.</p>
 
 <h5 class="relative group">9. Boss Fight
     <div id="9-boss-fight" class="anchor"></div>
@@ -1745,18 +1744,18 @@
     src="/images/holiday-portal-39.png"
     ></figure>
 </p>
-<p>There were two separate visual effects to distinguish. The broad coloured beams emanating from the guardian were not the useful portal-placement markers. The thin laser guides, which terminated in small red marks on the walls, were the relevant ones</p>
+<p>There were two separate visual effects to distinguish. The broad coloured beams emanating from the guardian were not the useful portal-placement markers. The thin laser guides, which terminated in small red marks on the walls, were the relevant ones.</p>
 <p>I positioned an exit portal at a laser guide&rsquo;s endpoint:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Exit portal at a lasers guide&rsquo;s endpoint"
+    alt="Exit portal at a laser guide&rsquo;s endpoint"
     src="/images/holiday-portal-40.png"
     ></figure>
 </p>
-<p>Then arranged its paired entrance portal so that a rocket fired by a launcher would enter it. The rocket would then be redirected towards the guardian.</p>
+<p>I then arranged its paired entrance portal so that a rocket fired by a launcher would enter it. The rocket would then be redirected towards the guardian.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1788,44 +1787,56 @@
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Incinirating eye"
+    alt="Incinerating an eye"
     src="/images/holiday-portal-43.png"
     ></figure>
 </p>
-<p>Moving on to the one at the top of the staircaise:</p>
+<p>Next, I located the launcher at the top of the staircase:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Staircase canon"
+    alt="Staircase rocket launcher"
     src="/images/holiday-portal-44.png"
     ></figure>
 </p>
-<p>I enabled fly mode and established a portal right in front of it (as seen here) and one, of course, following the laser line for the guardian.</p>
-<p>![Portal for the cannon][/images/holiday-portal-45.png]</p>
-<p>Of course, I had to go back and incinerate the eye.</p>
-<p>Moving on, focusing on the canon concealed in the icestructure:</p>
+<p>I used flight mode to reach the launcher and positioned an entrance portal in its firing path, with the paired exit portal aligned to a laser guide.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Location of concealed canon"
+    alt="Portal for the rocket launcher"
+    src="/images/holiday-portal-45.png"
+    ></figure>
+</p>
+<p>After the hit, I returned to incinerate the fallen eye.</p>
+<p>Finally, I located the launcher concealed inside the ice structure:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Location of the concealed rocket launcher"
     src="/images/holiday-portal-46.png"
     ></figure>
 </p>
-<p>Placing the portal and luring the canon to shoot into it:</p>
+<p>I positioned the entrance portal and drew the launcher’s fire into it:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Location of portal for the concealed canon"
+    alt="Portal for the concealed rocket launcher"
     src="/images/holiday-portal-47.png"
     ></figure>
 </p>
-<p>After this, the guardian is dead:</p>
+<p>After incinerating the third eye, the guardian was defeated. The recovered boss controller confirms that destroying the eyes, rather than merely detaching them, triggers the death sequence:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript" data-lang="gdscript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> _eyes_incinerated <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">3</span>:
+</span></span><span style="display:flex;"><span>    _is_dead <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    _death_complete <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">_die_sequence</span>()</span></span></code></pre></div></div>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1835,7 +1846,7 @@
     src="/images/holiday-portal-48.png"
     ></figure>
 </p>
-<p>And a shaft opens:</p>
+<p>A shaft opened, providing access to the final exit:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -1845,7 +1856,7 @@
     src="/images/holiday-portal-49.png"
     ></figure>
 </p>
-<p>And the game has been completed:</p>
+<p>I used flight mode to reach the exit. In the original cooperative run, both players had to reach it. The game then displayed the completion screen:</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
