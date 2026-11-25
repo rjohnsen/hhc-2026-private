@@ -383,7 +383,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/holiday-portal/",
-    "wordCount":  5005 
+    "wordCount":  5220 
   }]
   </script>
 
@@ -698,7 +698,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>5005 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">24 mins</span>
+      <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>5220 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">25 mins</span>
     
 
     
@@ -999,6 +999,18 @@
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://storage.googleapis.com/holidayhack2026-holiday-portal-static</span></span></code></pre></div></div>
 <p>The manifest specifies the chunks, their offsets and their decoded sizes. The loader validates their layout, assembles the decoded content in a byte array and optionally verifies the SHA-256 digest of the reconstructed pack. Only then does it preload the pack into the engine.</p>
 <p>This explains why looking for a single PCK download in the browser&rsquo;s Network panel would not necessarily reveal the entire resource pack. The browser reconstructs it before starting the game.</p>
+<p>The manifest subsequently collected for this write-up contained 28 chunks (27 full 16 MiB chunks and one final chunk of 15,954,176 bytes). The compressed sizes total 185,078,843 bytes, compared with 468,939,008 bytes after decoding. The declared full-pack SHA-256 digest is:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>e775aaf477e91f310266d8d0e906e83d2ffbf8d84fd39e285666d9df1ca8fcc3</span></span></code></pre></div></div>
+<p>In addition to the fields identified in the loader, the actual manifest includes <code>chunkRawBytes</code>, <code>encodedBytes</code>, <code>encodedSha256</code> and a per-chunk <code>rawSha256</code>. These permit independent checks of the compressed data, decoded data and reconstructed pack. The browser loader does not necessarily perform all three checks: its full-pack hash verification is optional.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Architecture of the Godot resource loader"
+    src="/images/portal-architecture.svg"
+    ></figure>
+</p>
 
 <h4 class="relative group">Recovering the game resources
     <div id="recovering-the-game-resources" class="anchor"></div>
@@ -1011,6 +1023,9 @@
 </h4>
 <p>The resource recovery involved two distinct operations: reconstructing the binary PCK from its distributed chunks, and recovering readable project resources from that binary. The resulting archive contained GDScript files and Godot scene definitions, which provided a much more useful representation of the application than the WASM disassembly alone.</p>
 <p>The reconstruction approach developed during the investigation was to retrieve the manifest, process its chunks in index order, decode gzip content where necessary, validate each decoded length and offset, and concatenate the resulting bytes into <code>index.pck</code>. The final size and SHA-256 digest could then be compared against the manifest. The loader itself uses the same principles; HTTP clients may already decode gzip content when the server supplies the appropriate <code>Content-Encoding</code> header, so decompressing every response unconditionally would be incorrect.</p>
+<p>For reproducibility, I prepared a separate reference implementation, <a href="/articles/holiday-portal/holiday-portal/reconstruct_pck.py" >reconstruct_pck.py</a>, using the collected <a href="/articles/holiday-portal/holiday-portal/index.pck.manifest.json" >manifest</a>. This is a retrospective implementation, not the original extraction script. It works on locally downloaded fragments and uses only Python&rsquo;s standard library. The manifest identifies the fragment names relative to the configured storage origin; save those fragments in a directory named <code>chunks</code>, retaining their filenames.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>python reconstruct_pck.py index.pck.manifest.json chunks --output index.pck</span></span></code></pre></div></div>
+<p>The script checks chunk order and offsets, validates compressed bytes when available, checks every decoded chunk and verifies the complete pack before publishing the output file. If an HTTP client has already decoded the gzip response, the decoded hash remains the relevant check. The implementation was tested with synthetic fragments; I did not repeat the complete live download for this revision.</p>
 <p>For project recovery, <a href="https://github.com/GDRETools/gdsdecomp"  target="_blank" rel="noreferrer">Godot RE Tools (GDRE Tools)</a> was identified as a suitable utility. It can recover Godot project resources from PCK archives and decompile supported GDScript bytecode. It is available from its <a href="https://github.com/GDRETools/gdsdecomp/releases"  target="_blank" rel="noreferrer">GitHub releases page</a>. The documented command-line recovery syntax is:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>gdre_tools --headless --recover<span style="color:#f92672">=</span>index.pck</span></span></code></pre></div></div>
 <p>Alternatively, the graphical interface exposes <strong>RE Tools → Recover Project</strong>. These are reproducibility instructions based on the loader and the tool documentation, not a retained transcript of my original extraction. I did not preserve the exact downloader script or confirm which GDRE invocation was used. The recovered archive itself was available for inspection and contained <code>project.godot</code>, readable <code>.gd</code> scripts and <code>.tscn</code> scene definitions.</p>
@@ -1110,6 +1125,15 @@
 </span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">set_fly_mode</span>(should_phase)</span></span></code></pre></div></div>
 <p>The console accepts values up to 0.35, whereas the player controller activates flight when the value exceeds 0.72. Its flight implementation disables collision layers and masks and replaces normal physics-based movement with free-flight movement. The gap between these two conditions was the basis for my runtime experiment.</p>
 <p>There is an important distinction here: the console restricts what can be entered through the console, but the player controller implements a different condition for activating a feature. The two pieces of logic do not enforce the same invariant.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Relationship between the console, runtime state and phase evaluation"
+    src="/images/portal-spectral-regulator.svg"
+    ></figure>
+</p>
 <p>My initial hypothesis now had a basis in the source code. The remaining question was whether the recovered logic behaved the same way in the running game.</p>
 
 <h4 class="relative group">Inspecting WebAssembly memory
@@ -1238,6 +1262,15 @@
     </span>
     
 </h5>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Runtime memory investigation workflow"
+    src="/images/portal-memory-workflow.svg"
+    ></figure>
+</p>
 <p>The experiment relied on a simple principle: a candidate memory location should follow changes made to the spectral regulator. A match against a single value is weak evidence, especially when the value is a common floating-point number. A match that follows several independent adjustments provides considerably stronger evidence.</p>
 <p>I used an eight-byte floating-point interpretation, corresponding to GDScript&rsquo;s double-precision float. My first attempt left too many candidates. I restarted the experiment with exactly representable binary fractions and without the alignment optimisation that could exclude potential candidates.</p>
 <p>During the later replay, I used 0.150 and 0.200 as the two reference readings. Unlike the binary fractions used in the original experiment, these decimal values are not exactly representable in binary floating-point. The screenshots below document that replay, while the table that follows records the original experiment.</p>
@@ -1962,6 +1995,19 @@
           
         </span>
         <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/articles/holiday-portal/holiday-portal/">
+              <span class="leading-6">
+                Holiday Portal&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time>
+              </span>
+            
           
         </span>
       </div>

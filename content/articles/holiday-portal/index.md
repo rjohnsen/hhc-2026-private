@@ -104,11 +104,29 @@ The manifest specifies the chunks, their offsets and their decoded sizes. The lo
 
 This explains why looking for a single PCK download in the browser's Network panel would not necessarily reveal the entire resource pack. The browser reconstructs it before starting the game.
 
+The manifest subsequently collected for this write-up contained 28 chunks (27 full 16 MiB chunks and one final chunk of 15,954,176 bytes). The compressed sizes total 185,078,843 bytes, compared with 468,939,008 bytes after decoding. The declared full-pack SHA-256 digest is:
+
+```text
+e775aaf477e91f310266d8d0e906e83d2ffbf8d84fd39e285666d9df1ca8fcc3
+```
+
+In addition to the fields identified in the loader, the actual manifest includes `chunkRawBytes`, `encodedBytes`, `encodedSha256` and a per-chunk `rawSha256`. These permit independent checks of the compressed data, decoded data and reconstructed pack. The browser loader does not necessarily perform all three checks: its full-pack hash verification is optional.
+
+![Architecture of the Godot resource loader](/images/portal-architecture.svg)
+
 #### Recovering the game resources
 
 The resource recovery involved two distinct operations: reconstructing the binary PCK from its distributed chunks, and recovering readable project resources from that binary. The resulting archive contained GDScript files and Godot scene definitions, which provided a much more useful representation of the application than the WASM disassembly alone.
 
 The reconstruction approach developed during the investigation was to retrieve the manifest, process its chunks in index order, decode gzip content where necessary, validate each decoded length and offset, and concatenate the resulting bytes into `index.pck`. The final size and SHA-256 digest could then be compared against the manifest. The loader itself uses the same principles; HTTP clients may already decode gzip content when the server supplies the appropriate `Content-Encoding` header, so decompressing every response unconditionally would be incorrect.
+
+For reproducibility, I prepared a separate reference implementation, [reconstruct_pck.py](reconstruct_pck.py), using the collected [manifest](index.pck.manifest.json). This is a retrospective implementation, not the original extraction script. It works on locally downloaded fragments and uses only Python's standard library. The manifest identifies the fragment names relative to the configured storage origin; save those fragments in a directory named `chunks`, retaining their filenames.
+
+```shell
+python reconstruct_pck.py index.pck.manifest.json chunks --output index.pck
+```
+
+The script checks chunk order and offsets, validates compressed bytes when available, checks every decoded chunk and verifies the complete pack before publishing the output file. If an HTTP client has already decoded the gzip response, the decoded hash remains the relevant check. The implementation was tested with synthetic fragments; I did not repeat the complete live download for this revision.
 
 For project recovery, [Godot RE Tools (GDRE Tools)](https://github.com/GDRETools/gdsdecomp) was identified as a suitable utility. It can recover Godot project resources from PCK archives and decompile supported GDScript bytecode. It is available from its [GitHub releases page](https://github.com/GDRETools/gdsdecomp/releases). The documented command-line recovery syntax is:
 
@@ -187,6 +205,8 @@ The console accepts values up to 0.35, whereas the player controller activates f
 
 There is an important distinction here: the console restricts what can be entered through the console, but the player controller implements a different condition for activating a feature. The two pieces of logic do not enforce the same invariant.
 
+![Relationship between the console, runtime state and phase evaluation](/images/portal-spectral-regulator.svg)
+
 My initial hypothesis now had a basis in the source code. The remaining question was whether the recovered logic behaved the same way in the running game.
 
 #### Inspecting WebAssembly memory
@@ -245,6 +265,8 @@ In Cheat Engine, I used the process-selection window to match the hexadecimal PI
 ![Cheat Engine interface](/images/holiday-portal-7.png)
 
 ##### Correlating runtime values
+
+![Runtime memory investigation workflow](/images/portal-memory-workflow.svg)
 
 The experiment relied on a simple principle: a candidate memory location should follow changes made to the spectral regulator. A match against a single value is weak evidence, especially when the value is a common floating-point number. A match that follows several independent adjustments provides considerably stronger evidence.
 

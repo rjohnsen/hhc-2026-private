@@ -11,6 +11,16 @@
     
     <item>
       <title>Holiday Portal</title>
+      <link>http://localhost:1313/articles/holiday-portal/holiday-portal/</link>
+      <pubDate>Wed, 25 Nov 2026 10:14:55 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/holiday-portal/holiday-portal/</guid>
+      <description>From a restricted developer console to runtime memory analysis and a two-player expedition through the portal facility.</description>
+      
+    </item>
+    
+    <item>
+      <title>Holiday Portal</title>
       <link>http://localhost:1313/articles/holiday-portal/</link>
       <pubDate>Wed, 25 Nov 2026 10:14:55 +0100</pubDate>
       
