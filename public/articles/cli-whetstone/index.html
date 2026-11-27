@@ -393,7 +393,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/cli-whetstone/",
-    "wordCount":  3118 
+    "wordCount":  3223 
   }]
   </script>
 
@@ -708,7 +708,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-27T07:59:24&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3118 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">15 mins</span>
+      <time datetime="2026-11-27T07:59:24&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3223 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
     
 
     
@@ -885,6 +885,7 @@
     src="/characters/cli-whetstone-bubblelightington.png"
     ></figure>
 </p>
+<p>Rather than competing against the two predictors manually, I investigated the game&rsquo;s WebSocket protocol and client-side implementation. Using JavaScript runtime instrumentation and a Playwright-based solver, I collected the correct answers during one match and reused them in another. The automated solver answered all twelve questions correctly, scored 60 points and achieved a mean server-reported reaction time of 188.75 milliseconds.</p>
 
 <h2 class="relative group">Objective
     <div id="objective" class="anchor"></div>
@@ -1197,33 +1198,19 @@
 <p>The workflow can be expressed as follows:</p>
 <pre class="not-prose mermaid">
 flowchart TD
-    subgraph Learn["First match — learning"]
-        direction TB
-        L1["PROMPT: receive scenario and command"] --> L2["ANSWER: no submission"]
-        L2 --> L3["REVEAL: learn correct answer"]
-        L3 --> L4["Persist answer"]
-        L4 --> L5{"More questions?"}
-        L5 -->|Yes| L1
-        L5 -->|No| L6["FINAL: record learning result"]
+    subgraph Learn["Learning match"]
+        L1[Receive question] --> L2[Wait for REVEAL]
+        L2 --> L3[Extract correct answer]
     end
-    DB[(answers.json)]
-    L4 --> DB
-    subgraph Solve["Subsequent match — solving"]
-        direction TB
-        S1["PROMPT: receive scenario and command"] --> S2["ANSWER: look up answer text"]
-        S2 --> S3{"Answer in current options?"}
-        S3 -->|Yes| S4["Resolve current index"]
-        S4 --> S5["submitAnswer(index)"]
-        S3 -->|No| S6["Allow manual answer or skip"]
-        S5 --> S7["REVEAL: verify and learn"]
-        S6 --> S7
-        S7 --> S8{"More questions?"}
-        S8 -->|Yes| S1
-        S8 -->|No| S9["FINAL: record result"]
+    L3 --> DB[(answers.json)]
+    subgraph Solve["Solver match"]
+        S1[Receive question] --> S2[Look up answer]
+        S2 --> S3[Resolve answer index]
+        S3 --> S4[Submit answer]
+        S4 --> S5[Verify result]
     end
-    L6 --> S1
     DB --> S2
-    S7 --> DB
+    S5 --> E[Export evidence]
 </pre>
 
 
@@ -1439,6 +1426,19 @@ flowchart TD
 <p>The server-reported reaction times for the automated submissions were between 153 and 240 ms, with a mean of 188.75 ms and a median of 190.5 ms. The score margin over the highest-scoring bot was 33 points. This was a comparison of passive collection against automated submission, not a benchmark against manual human answering.</p>
 <p>What I find interesting about this challenge is that the scoring system did not have to be manipulated. The server graded the answers and returned the final result. The application disclosed enough information during normal operation to turn its feedback mechanism into a persistent knowledge base. Combining that knowledge with deterministic answer selection removed most of the human reaction time from the equation.</p>
 <p>This is not evidence of a broken authentication mechanism, a server-side validation bypass or a general-purpose CLI reasoning engine. It demonstrates that the question set was reused across the two observed matches and that the game accepted automated submissions through its existing client function. If the question bank changes, the solver needs to learn the new questions before it can answer them automatically.</p>
+
+<h4 class="relative group">Security implications
+    <div id="security-implications" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#security-implications" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>From a security perspective, this challenge illustrates the difference between enforcing the rules of an application and protecting the assumptions on which those rules depend. The server controlled the timing, evaluated the answers and calculated the scores. None of these mechanisms had to be bypassed.</p>
+<p>The assumption that a player would independently determine the answer during each match did not hold. By collecting the information disclosed through the application&rsquo;s normal feedback mechanism, I was able to replace manual answer selection with a deterministic lookup.</p>
+<p>The individual responses were not particularly interesting from a security perspective. It was their aggregation and reuse across multiple matches that made the automation effective.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>

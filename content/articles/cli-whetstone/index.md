@@ -14,6 +14,8 @@ showReadingTime = true
 
 ![Bubble Lightington](/characters/cli-whetstone-bubblelightington.png)
 
+Rather than competing against the two predictors manually, I investigated the game's WebSocket protocol and client-side implementation. Using JavaScript runtime instrumentation and a Playwright-based solver, I collected the correct answers during one match and reused them in another. The automated solver answered all twelve questions correctly, scored 60 points and achieved a mean server-reported reaction time of 188.75 milliseconds.
+
 ## Objective
 
 | Difficulty | Description |
@@ -311,33 +313,19 @@ The workflow can be expressed as follows:
 
 {{< mermaid >}}
 flowchart TD
-    subgraph Learn["First match — learning"]
-        direction TB
-        L1["PROMPT: receive scenario and command"] --> L2["ANSWER: no submission"]
-        L2 --> L3["REVEAL: learn correct answer"]
-        L3 --> L4["Persist answer"]
-        L4 --> L5{"More questions?"}
-        L5 -->|Yes| L1
-        L5 -->|No| L6["FINAL: record learning result"]
+    subgraph Learn["Learning match"]
+        L1[Receive question] --> L2[Wait for REVEAL]
+        L2 --> L3[Extract correct answer]
     end
-    DB[(answers.json)]
-    L4 --> DB
-    subgraph Solve["Subsequent match — solving"]
-        direction TB
-        S1["PROMPT: receive scenario and command"] --> S2["ANSWER: look up answer text"]
-        S2 --> S3{"Answer in current options?"}
-        S3 -->|Yes| S4["Resolve current index"]
-        S4 --> S5["submitAnswer(index)"]
-        S3 -->|No| S6["Allow manual answer or skip"]
-        S5 --> S7["REVEAL: verify and learn"]
-        S6 --> S7
-        S7 --> S8{"More questions?"}
-        S8 -->|Yes| S1
-        S8 -->|No| S9["FINAL: record result"]
+    L3 --> DB[(answers.json)]
+    subgraph Solve["Solver match"]
+        S1[Receive question] --> S2[Look up answer]
+        S2 --> S3[Resolve answer index]
+        S3 --> S4[Submit answer]
+        S4 --> S5[Verify result]
     end
-    L6 --> S1
     DB --> S2
-    S7 --> DB
+    S5 --> E[Export evidence]
 {{< /mermaid >}}
 
 #### First match: collecting the knowledge
@@ -426,14 +414,22 @@ What I find interesting about this challenge is that the scoring system did not 
 
 This is not evidence of a broken authentication mechanism, a server-side validation bypass or a general-purpose CLI reasoning engine. It demonstrates that the question set was reused across the two observed matches and that the game accepted automated submissions through its existing client function. If the question bank changes, the solver needs to learn the new questions before it can answer them automatically.
 
+#### Security implications
+
+From a security perspective, this challenge illustrates the difference between enforcing the rules of an application and protecting the assumptions on which those rules depend. The server controlled the timing, evaluated the answers and calculated the scores. None of these mechanisms had to be bypassed.
+
+The assumption that a player would independently determine the answer during each match did not hold. By collecting the information disclosed through the application's normal feedback mechanism, I was able to replace manual answer selection with a deterministic lookup.
+
+The individual responses were not particularly interesting from a security perspective. It was their aggregation and reuse across multiple matches that made the automation effective.
+
 ## NPC closing words
 
 > Hocus pocus, you did it! Sharp as a new icicle.
-> 
+>
 > Odd thing, though. Between rounds, the console kept printing little guesses about what I'd type next. It was right. Every time. Gave me the shivers.
 >
 > Right! While you tackled those drills, I finished working out this glyph. It reads: "Many watchers surround the Earth without end." I've recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen's Chamber.
-> 
+>
 > I've stopped typing near it. It's rude to be predicted before you've had your tea.
 
 ## Source code and supporting data
@@ -550,4 +546,3 @@ Find all regular files (not directories or links) under /var/log
 Completed command: `find /var/log -type f`
 
 ![Question 12 — correct answer](/images/cli-whetstone-question-12-reveal.png)
-
