@@ -31,6 +31,8 @@
     
   
   
+    <meta name="description" content="A practical exercise in secure code review and vulnerability remediation, covering hardcoded credentials, SQL injection and OS command injection.">
+  
   
     <meta name="keywords" content="HHC2026,">
   
@@ -49,8 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/sarif/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="Sarif">
-	<meta property="og:description" content="Objective # Difficulty Description 1/5 Help Wunorse Openslae on the Castle Approach clean up the gift registry’s security scan: every finding properly fixed, not just hidden. NPC mission statement # Stuck? Good. That’s where the learning happens. Slow down and go back to the evidence.
-The report already tells you where the trouble is. Trust it.">
+	<meta property="og:description" content="Investigating and remediating security findings in the North Pole Gift Registry using a SARIF report.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -61,8 +62,7 @@ The report already tells you where the trouble is. Trust it.">
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Sarif">
-	<meta name="twitter:description" content="Objective # Difficulty Description 1/5 Help Wunorse Openslae on the Castle Approach clean up the gift registry’s security scan: every finding properly fixed, not just hidden. NPC mission statement # Stuck? Good. That’s where the learning happens. Slow down and go back to the evidence.
-The report already tells you where the trouble is. Trust it.">
+	<meta name="twitter:description" content="Investigating and remediating security findings in the North Pole Gift Registry using a SARIF report.">
 
   
   
@@ -367,7 +367,7 @@ The report already tells you where the trouble is. Trust it.">
     "articleSection": "Articles",
     "name": "Sarif",
     "headline": "Sarif",
-    
+    "description": "Investigating and remediating security findings in the North Pole Gift Registry using a SARIF report.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/sarif/",
     "author" : {
@@ -383,7 +383,7 @@ The report already tells you where the trouble is. Trust it.">
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/sarif/",
-    "wordCount":  414 
+    "wordCount":  1801 
   }]
   </script>
 
@@ -698,7 +698,7 @@ The report already tells you where the trouble is. Trust it.">
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-27T13:55:04&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>414 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-11-27T13:55:04&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1801 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
     
 
     
@@ -887,7 +887,8 @@ The report already tells you where the trouble is. Trust it.">
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
+<p>Unlike many of the other challenges in the Holiday Hack Challenge, this objective is not about exploiting a vulnerability. It is about understanding why a vulnerability exists and how to properly remediate it.</p>
+<p>We have been provided with the source code of the North Pole Gift Registry and a security scan report identifying vulnerabilities in the application. Our task is to investigate each finding, understand the underlying security issue and modify the source code accordingly.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -898,7 +899,7 @@ The report already tells you where the trouble is. Trust it.">
     </span>
     
 </h3>
-<p>The overview tab contains an introduction on how to solve this objective</p>
+<p>The <em>Overview</em> tab provides an introduction to the objective and explains how to interact with the application.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -908,17 +909,46 @@ The report already tells you where the trouble is. Trust it.">
     src="/images/sarif-1.png"
     ></figure>
 </p>
-<p>The &ldquo;SARIF REPORT&rdquo; contains the SARIF REPORT itself, which lists vulnerabilites for the code:</p>
+<p>The next tab, <em>SARIF Report</em>, contains the results of the security scan.</p>
+<p>SARIF (Static Analysis Results Interchange Format) is a standardized, JSON-based format for representing the results of static analysis tools. It provides a common way of describing findings, including rule identifiers, affected source files, code locations and diagnostic information.</p>
+<p>Rather than manually reviewing the entire application in search of vulnerabilities, we can use the report as a starting point for our investigation.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="SARIF REPORT"
+    alt="SARIF Report"
     src="/images/sarif-2.png"
     ></figure>
 </p>
-<p>The code itself lives in tab &ldquo;Source Code&rdquo;, this is also the code editor where we have to propose the fixes:</p>
+<p>The report identifies three security findings:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Rule ID</th>
+					<th>Finding</th>
+					<th>CWE</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>CCC-001</td>
+					<td>Hardcoded Credentials</td>
+					<td>CWE-798</td>
+			</tr>
+			<tr>
+					<td>CCC-002</td>
+					<td>SQL Injection</td>
+					<td>CWE-89</td>
+			</tr>
+			<tr>
+					<td>CCC-003</td>
+					<td>OS Command Injection</td>
+					<td>CWE-78</td>
+			</tr>
+	</tbody>
+</table>
+<p>The <em>Source Code</em> tab contains the Python implementation of the gift registry. This tab also serves as the code editor, allowing us to modify the source code and submit our proposed changes for verification.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -928,6 +958,7 @@ The report already tells you where the trouble is. Trust it.">
     src="/images/sarif-3.png"
     ></figure>
 </p>
+<p>With the findings identified and the affected source code available, we can start investigating each vulnerability individually.</p>
 
 <h3 class="relative group">Investigation
     <div id="investigation" class="anchor"></div>
@@ -948,7 +979,8 @@ The report already tells you where the trouble is. Trust it.">
     </span>
     
 </h4>
-<p>Original code:</p>
+<p>The first finding relates to the configuration of the application, more specifically how the application obtains its secret key.</p>
+<p>The original source code contains the following:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># registry.py – North Pole Gift Registry System</span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># ElfScript Runtime v2.4  |  Property of S. Claus Enterprises</span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># Last security review: pending (ClausCode AI ran out of tokens)</span>
@@ -961,20 +993,28 @@ The report already tells you where the trouble is. Trust it.">
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># ── Configuration ───────────────────────────────────────────────────────────</span>
 </span></span><span style="display:flex;"><span>SECRET_KEY <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;santaIsReal2024!&#34;</span>
 </span></span><span style="display:flex;"><span>DATABASE   <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;gift_registry.db&#34;</span></span></span></code></pre></div></div>
-<p>Code Fix:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># registry.py – North Pole Gift Registry System
-</span></span><span style="display:flex;"><span># ElfScript Runtime v2.4  |  Property of S. Claus Enterprises
-</span></span><span style="display:flex;"><span># Last security review: pending (ClausCode AI ran out of tokens)
+<p>The problem here is that the secret key is embedded directly in the source code.</p>
+<p>Anyone with access to the source code would also have access to the secret. This includes developers, users with access to the source code repository and potentially anyone obtaining a copy of the application or its deployment artifacts.</p>
+<p>Looking further into the source code, we can see that <code>SECRET_KEY</code> is used by the <code>get_secret_list()</code> function when calculating the message authentication value of the secret gift manifest.</p>
+<p>Disclosure of the key would therefore allow someone to generate authentication values for modified manifests.</p>
+<p>The vulnerability is classified as <a href="https://cwe.mitre.org/data/definitions/798.html"  target="_blank" rel="noreferrer">CWE-798: Use of Hard-coded Credentials</a>.</p>
+<p><strong>Remediation</strong></p>
+<p>Rather than defining the secret within the source code, we can retrieve it from an environment variable at runtime.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># registry.py – North Pole Gift Registry System</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ElfScript Runtime v2.4  |  Property of S. Claus Enterprises</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Last security review: pending (ClausCode AI ran out of tokens)</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>import sqlite3
-</span></span><span style="display:flex;"><span>import os
-</span></span><span style="display:flex;"><span>import hashlib
-</span></span><span style="display:flex;"><span>import base64
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> sqlite3
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> os
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> hashlib
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> base64
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span># ── Configuration ───────────────────────────────────────────────────────────
-</span></span><span style="display:flex;"><span>SECRET_KEY = os.environ.get(&#39;SECRET_KEY&#39;)
-</span></span><span style="display:flex;"><span>DATABASE   = &#34;gift_registry.db&#34;</span></span></code></pre></div></div>
-<p>Clicking on &ldquo;Propose Changes&rdquo; confirms correct fix:</p>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ── Configuration ───────────────────────────────────────────────────────────</span>
+</span></span><span style="display:flex;"><span>SECRET_KEY <span style="color:#f92672">=</span> os<span style="color:#f92672">.</span>environ<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#39;SECRET_KEY&#39;</span>)
+</span></span><span style="display:flex;"><span>DATABASE   <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;gift_registry.db&#34;</span></span></span></code></pre></div></div>
+<p>This separates the secret from the application code and allows it to be supplied by the runtime environment.</p>
+<p>In a production environment, I would also ensure that the application fails explicitly if the required environment variable is missing. Furthermore, the previously exposed secret should be considered compromised and rotated. Removing a secret from the current version of the source code does not remove it from the repository&rsquo;s history.</p>
+<p>Clicking on <em>Propose Changes</em> confirms that the proposed remediation has been accepted.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
@@ -994,7 +1034,8 @@ The report already tells you where the trouble is. Trust it.">
     </span>
     
 </h4>
-<p>Original code:</p>
+<p>The second finding takes us to the <code>find_gifts_for()</code> function, which is responsible for retrieving gifts registered for a particular recipient.</p>
+<p>The original implementation looks like this:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">find_gifts_for</span>(recipient):
 </span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Return all gifts registered for a given recipient.&#34;&#34;&#34;</span>
 </span></span><span style="display:flex;"><span>    conn   <span style="color:#f92672">=</span> sqlite3<span style="color:#f92672">.</span>connect(DATABASE)
@@ -1004,24 +1045,55 @@ The report already tells you where the trouble is. Trust it.">
 </span></span><span style="display:flex;"><span>    )<span style="color:#f92672">.</span>fetchall()
 </span></span><span style="display:flex;"><span>    conn<span style="color:#f92672">.</span>close()
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> results</span></span></code></pre></div></div>
-<p>Code Fix:</p>
+<p>The interesting part is how the SQL statement is constructed.</p>
+<p>The <code>recipient</code> argument is inserted directly into the SQL statement using a Python formatted string. Consequently, user-controlled input becomes part of the SQL syntax interpreted by the database engine.</p>
+<p>For instance, consider the following value supplied as the recipient:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#e6db74">&#39; OR 1=1 --</span></span></span></code></pre></div></div>
+<p>The resulting SQL statement would become:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> gift_name, sender <span style="color:#66d9ef">FROM</span> gifts <span style="color:#66d9ef">WHERE</span> recipient <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;</span> <span style="color:#66d9ef">OR</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">=</span><span style="color:#ae81ff">1</span> <span style="color:#75715e">--&#39;</span></span></span></code></pre></div></div>
+<p>Since <code>1=1</code> always evaluates to true, the query would return all gift records rather than just those belonging to the requested recipient.</p>
+<p>The underlying problem is not necessarily the absence of input validation. It is the absence of separation between the SQL instruction and the data supplied to it.</p>
+<p>The vulnerability is classified as <a href="https://cwe.mitre.org/data/definitions/89.html"  target="_blank" rel="noreferrer">CWE-89: Improper Neutralization of Special Elements used in an SQL Command</a>.</p>
+<p><strong>Remediation</strong></p>
+<p>Python&rsquo;s <code>sqlite3</code> module supports parameterized queries. Instead of constructing the SQL statement dynamically, we can use a placeholder and supply the recipient as a separate parameter.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">find_gifts_for</span>(recipient):
 </span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Return all gifts registered for a given recipient.&#34;&#34;&#34;</span>
 </span></span><span style="display:flex;"><span>    conn   <span style="color:#f92672">=</span> sqlite3<span style="color:#f92672">.</span>connect(DATABASE)
 </span></span><span style="display:flex;"><span>    cursor <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
-</span></span><span style="display:flex;"><span>    results <span style="color:#f92672">=</span> cursor<span style="color:#f92672">.</span>execute(<span style="color:#e6db74">&#34;SELECT gift_name, sender FROM gifts WHERE recipient = ?&#34;</span>, (recipient,))
+</span></span><span style="display:flex;"><span>    results <span style="color:#f92672">=</span> cursor<span style="color:#f92672">.</span>execute(
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;SELECT gift_name, sender FROM gifts WHERE recipient = ?&#34;</span>,
+</span></span><span style="display:flex;"><span>        (recipient,)
+</span></span><span style="display:flex;"><span>    )
 </span></span><span style="display:flex;"><span>    conn<span style="color:#f92672">.</span>close()
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> results</span></span></code></pre></div></div>
-<p>Clicking on &ldquo;Propose Changes&rdquo; confirms correct fix:</p>
+<p>The question mark acts as a parameter placeholder. The database driver binds the supplied value to the statement, preventing it from being interpreted as part of the SQL syntax.</p>
+<p>Even if the recipient contains characters commonly associated with SQL injection, those characters are now treated as data rather than instructions.</p>
+<p>Clicking on <em>Propose Changes</em> confirms that the proposed remediation has been accepted.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="CCC-02 - Code fix"
+    alt="CCC-002 - Code fix"
     src="/images/sarif-5.png"
     ></figure>
 </p>
+<p><strong>A note on functional correctness</strong></p>
+<p>Although the challenge accepted the proposed change, there is an additional observation worth documenting.</p>
+<p>The original implementation used <code>.fetchall()</code> to retrieve the records before closing the database connection. The submitted remediation omitted this method, meaning that the function now returns a cursor associated with a closed connection rather than the actual query results.</p>
+<p>A more complete implementation would therefore look like this:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">find_gifts_for</span>(recipient):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Return all gifts registered for a given recipient.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    conn <span style="color:#f92672">=</span> sqlite3<span style="color:#f92672">.</span>connect(DATABASE)
+</span></span><span style="display:flex;"><span>    cursor <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex;"><span>    results <span style="color:#f92672">=</span> cursor<span style="color:#f92672">.</span>execute(
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;SELECT gift_name, sender FROM gifts WHERE recipient = ?&#34;</span>,
+</span></span><span style="display:flex;"><span>        (recipient,)
+</span></span><span style="display:flex;"><span>    )<span style="color:#f92672">.</span>fetchall()
+</span></span><span style="display:flex;"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> results</span></span></code></pre></div></div>
+<p>This retains the security improvement while preserving the original functionality.</p>
+<p>This is an interesting distinction. A security finding can be successfully remediated while introducing a functional regression in the process. A clean security scan should therefore never be considered a substitute for functional testing.</p>
 
 <h4 class="relative group">CCC-003 - OSCommandInjection
     <div id="ccc-003---oscommandinjection" class="anchor"></div>
@@ -1032,22 +1104,42 @@ The report already tells you where the trouble is. Trust it.">
     </span>
     
 </h4>
-<p>Original code:</p>
+<p>The third and final finding takes us to the <code>log_delivery()</code> function.</p>
+<p>This function is responsible for appending delivery locations to the sleigh&rsquo;s flight log.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">log_delivery</span>(location):
 </span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Append a delivery location to the sleigh flight log.&#34;&#34;&#34;</span>
 </span></span><span style="display:flex;"><span>    os<span style="color:#f92672">.</span>system(<span style="color:#e6db74">&#34;echo Delivered to: &#34;</span> <span style="color:#f92672">+</span> location <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34; &gt;&gt; /var/log/sleigh.log&#34;</span>)</span></span></code></pre></div></div>
-<p>Code Fix:</p>
+<p>We encounter a problem conceptually similar to the one identified in the previous finding.</p>
+<p>The <code>location</code> argument is concatenated directly into a command string, which is subsequently passed to <code>os.system()</code> for execution by the operating system&rsquo;s shell.</p>
+<p>The function does not distinguish between the data we intend to write to the log file and instructions interpreted by the shell.</p>
+<p>Consider the following delivery location:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Lapland; whoami; #</span></span></code></pre></div></div>
+<p>The resulting command would be:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo Delivered to: Lapland; whoami; <span style="color:#75715e"># &gt;&gt; /var/log/sleigh.log</span></span></span></code></pre></div></div>
+<p>The semicolon is interpreted by the shell as a command separator, while the hash character causes the remainder of the command to be treated as a comment.</p>
+<p>Instead of simply recording a delivery location, the application would execute an additional operating system command.</p>
+<p>The consequences of this vulnerability depend on the privileges under which the application is running. An attacker could potentially execute arbitrary commands with those same privileges.</p>
+<p>The vulnerability is classified as <a href="https://cwe.mitre.org/data/definitions/78.html"  target="_blank" rel="noreferrer">CWE-78: Improper Neutralization of Special Elements used in an OS Command</a>.</p>
+<p><strong>Remediation</strong></p>
+<p>When investigating vulnerabilities such as this one, I find it useful to consider whether the vulnerable functionality is actually necessary.</p>
+<p>What is the application trying to accomplish?</p>
+<p>It is appending a line of text to a file. There is no requirement to invoke an operating system command, launch a subprocess or interact with a shell.</p>
+<p>Python already provides the functionality required to accomplish this.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">log_delivery</span>(location):
 </span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Append a delivery location to the sleigh flight log.&#34;&#34;&#34;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> open(<span style="color:#e6db74">&#34;/var/log/sleigh.log&#34;</span>, <span style="color:#e6db74">&#34;a&#34;</span>) <span style="color:#66d9ef">as</span> f:
 </span></span><span style="display:flex;"><span>        f<span style="color:#f92672">.</span>write(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Delivered to: </span><span style="color:#e6db74">{</span>location<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>)</span></span></code></pre></div></div>
-<p>Clicking on &ldquo;Propose Changes&rdquo; confirms correct fix:</p>
+<p>The file is opened in append mode, preserving its existing contents. The supplied location is written directly to the file, and the context manager ensures that the file is closed when the operation completes.</p>
+<p>By removing the shell from the execution path, we eliminate the mechanism that made command injection possible in the first place.</p>
+<p>This is preferable to attempting to identify and escape every character that could have a special meaning to the shell.</p>
+<p>It is worth noting that the remediation does not necessarily prevent log injection through embedded newline characters. That would require additional consideration of how log entries are structured and how untrusted values are represented. It is, however, a separate security concern from the command injection vulnerability identified in the SARIF report.</p>
+<p>Clicking on <em>Propose Changes</em> confirms that the third and final remediation has been accepted.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="CCC-03 - Code Fix"
+    alt="CCC-003 - Code fix"
     src="/images/sarif-6.png"
     ></figure>
 </p>
@@ -1061,6 +1153,39 @@ The report already tells you where the trouble is. Trust it.">
     </span>
     
 </h3>
+<p>All three findings identified in the SARIF report have now been remediated and the proposed changes accepted by the challenge.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Rule ID</th>
+					<th>Remediation</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>CCC-001</td>
+					<td>Retrieved the secret key from an environment variable</td>
+					<td>Passed</td>
+			</tr>
+			<tr>
+					<td>CCC-002</td>
+					<td>Replaced dynamic SQL construction with a parameterized query</td>
+					<td>Passed</td>
+			</tr>
+			<tr>
+					<td>CCC-003</td>
+					<td>Replaced shell execution with native Python file I/O</td>
+					<td>Passed</td>
+			</tr>
+	</tbody>
+</table>
+<p>Returning to Wunorse Openslae confirms that the objective has been completed successfully.</p>
+<p>What I particularly like about this challenge is that the vulnerabilities are relatively straightforward, yet they illustrate some fundamental principles of secure software development.</p>
+<p>Two of the three findings share the same underlying problem: the application allows untrusted data to become executable instructions. In one instance, those instructions are interpreted by a database engine. In the other, they are interpreted by an operating system shell.</p>
+<p>In both cases, the solution is to establish a clear separation between instructions and data.</p>
+<p>There is also a lesson here regarding the use of automated security tools. The SARIF report was instrumental in identifying and locating the vulnerabilities, and the challenge&rsquo;s verification mechanism confirmed that the security issues had been addressed. However, as we observed with <code>find_gifts_for()</code>, passing the security checks does not necessarily mean that the application still behaves as intended.</p>
+<p>Security findings are starting points for investigation, not substitutes for understanding the code.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
