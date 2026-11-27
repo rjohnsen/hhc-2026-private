@@ -4,11 +4,31 @@
 
   <url>
     <loc>http://localhost:1313/articles/</loc>
-    <lastmod>2026-11-20T08:16:36+01:00</lastmod>
+    <lastmod>2026-11-27T07:59:24+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/cli-whetstone/</loc>
+    <lastmod>2026-11-27T07:59:24+01:00</lastmod>
   </url>
   <url>
     <loc>http://localhost:1313/</loc>
-    <lastmod>2026-11-20T08:16:36+01:00</lastmod>
+    <lastmod>2026-11-27T07:59:24+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/holiday-portal/</loc>
+    <lastmod>2026-11-25T10:14:55+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/holiday-hack-z/</loc>
+    <lastmod>2026-11-22T09:56:08+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/santas-game-of-ice/</loc>
+    <lastmod>2026-11-20T11:04:40+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/the-shared-responsibility-sorting-game/</loc>
+    <lastmod>2026-11-20T09:52:31+01:00</lastmod>
   </url>
   <url>
     <loc>http://localhost:1313/articles/holiday-hack-hero/</loc>

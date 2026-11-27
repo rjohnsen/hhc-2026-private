@@ -1023,7 +1023,7 @@
 </h4>
 <p>The resource recovery involved two distinct operations: reconstructing the binary PCK from its distributed chunks, and recovering readable project resources from that binary. The resulting archive contained GDScript files and Godot scene definitions, which provided a much more useful representation of the application than the WASM disassembly alone.</p>
 <p>The reconstruction approach developed during the investigation was to retrieve the manifest, process its chunks in index order, decode gzip content where necessary, validate each decoded length and offset, and concatenate the resulting bytes into <code>index.pck</code>. The final size and SHA-256 digest could then be compared against the manifest. The loader itself uses the same principles; HTTP clients may already decode gzip content when the server supplies the appropriate <code>Content-Encoding</code> header, so decompressing every response unconditionally would be incorrect.</p>
-<p>For reproducibility, I prepared a separate reference implementation, <a href="/articles/holiday-portal/holiday-portal/reconstruct_pck.py" >reconstruct_pck.py</a>, using the collected <a href="/articles/holiday-portal/holiday-portal/index.pck.manifest.json" >manifest</a>. This is a retrospective implementation, not the original extraction script. It works on locally downloaded fragments and uses only Python&rsquo;s standard library. The manifest identifies the fragment names relative to the configured storage origin; save those fragments in a directory named <code>chunks</code>, retaining their filenames.</p>
+<p>For reproducibility, I prepared a separate reference implementation, <a href="reconstruct_pck.py" >reconstruct_pck.py</a>, using the collected <a href="index.pck.manifest.json" >manifest</a>. This is a retrospective implementation, not the original extraction script. It works on locally downloaded fragments and uses only Python&rsquo;s standard library. The manifest identifies the fragment names relative to the configured storage origin; save those fragments in a directory named <code>chunks</code>, retaining their filenames.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>python reconstruct_pck.py index.pck.manifest.json chunks --output index.pck</span></span></code></pre></div></div>
 <p>The script checks chunk order and offsets, validates compressed bytes when available, checks every decoded chunk and verifies the complete pack before publishing the output file. If an HTTP client has already decoded the gzip response, the decoded hash remains the relevant check. The implementation was tested with synthetic fragments; I did not repeat the complete live download for this revision.</p>
 <p>For project recovery, <a href="https://github.com/GDRETools/gdsdecomp"  target="_blank" rel="noreferrer">Godot RE Tools (GDRE Tools)</a> was identified as a suitable utility. It can recover Godot project resources from PCK archives and decompile supported GDScript bytecode. It is available from its <a href="https://github.com/GDRETools/gdsdecomp/releases"  target="_blank" rel="noreferrer">GitHub releases page</a>. The documented command-line recovery syntax is:</p>
@@ -1998,14 +1998,14 @@
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/articles/holiday-portal/holiday-portal/">
+              href="/articles/cli-whetstone/">
               <span class="leading-6">
-                Holiday Portal&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                CLI Whetstone&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-25T10:14:55&#43;01:00">November 25, 2026</time>
+                <time datetime="2026-11-27T07:59:24&#43;01:00">November 27, 2026</time>
               </span>
             
           

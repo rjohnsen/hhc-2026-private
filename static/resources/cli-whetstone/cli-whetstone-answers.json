@@ -1,0 +1,14 @@
+{
+  "Search for files named exactly 'config.json' in /etc|find /etc [blank] 'config.json'": "-name",
+  "Show found files in ls -dils format with inode and blocks|find /tmp -type f [blank]": "-ls",
+  "Find all regular files (not directories or links) under /var/log|find /var/log -type [blank]": "f",
+  "Find all README files regardless of case (readme, README, Readme)|find . [blank] 'readme*'": "-iname",
+  "Delete all empty files from the temp directory|find /tmp -type f [blank] -delete": "-empty",
+  "Find all zero-length files in the directory|find . -type f [blank]": "-empty",
+  "Display the filename on stdout after each match (default behavior)|find . -name '*.txt' [blank]": "-print",
+  "Locate all Python source files in the current directory tree|find . [blank] '*.py'": "-name",
+  "Output found filenames separated by null characters for xargs -0|find . -name '*.tmp' [blank]": "-print0",
+  "Find only directories named 'src' in the project|find . -name 'src' -type [blank]": "d",
+  "Locate empty directories that could be cleaned up|find . -type d [blank]": "-empty",
+  "List all symbolic links in /usr/bin|find /usr/bin -type [blank]": "l"
+}

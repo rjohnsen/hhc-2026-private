@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="Holiday Portal | Resource loading">
+<rect width="1000" height="640" rx="20" fill="#101d30"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8eb9d6"/></marker></defs>
+<text x="40" y="48" font-family="sans-serif" font-size="30" font-weight="bold" fill="#f0f7ff">Holiday Portal | Resource loading</text>
+<text x="40" y="78" font-family="sans-serif" font-size="18" fill="#b7cbe0">Browser startup and reconstruction of the Godot resource pack</text>
+<rect x="40" y="100" width="920" height="76" rx="10" fill="#1c344e" stroke="#527c9e"/>
+<text x="64" y="130" font-family="sans-serif" font-size="22" font-weight="bold" fill="#e9f6ff">HTML loader and index.js</text>
+<text x="64" y="157" font-family="sans-serif" font-size="18" fill="#bcd8ee">Read configuration and initialise the Godot web runtime.</text>
+<path d="M500 176 V201" stroke="#8eb9d6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="204" width="920" height="76" rx="10" fill="#1c344e" stroke="#527c9e"/>
+<text x="64" y="234" font-family="sans-serif" font-size="22" font-weight="bold" fill="#e9f6ff">index.pck.manifest.json</text>
+<text x="64" y="261" font-family="sans-serif" font-size="18" fill="#bcd8ee">28 gzip chunks; offsets, sizes and SHA-256 digests.</text>
+<path d="M500 280 V305" stroke="#8eb9d6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="308" width="920" height="76" rx="10" fill="#1c344e" stroke="#527c9e"/>
+<text x="64" y="338" font-family="sans-serif" font-size="22" font-weight="bold" fill="#e9f6ff">Chunk storage</text>
+<text x="64" y="365" font-family="sans-serif" font-size="18" fill="#bcd8ee">Fetch resource fragments; decode gzip content.</text>
+<path d="M500 384 V409" stroke="#8eb9d6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="412" width="920" height="76" rx="10" fill="#1c344e" stroke="#527c9e"/>
+<text x="64" y="442" font-family="sans-serif" font-size="22" font-weight="bold" fill="#e9f6ff">index.pck</text>
+<text x="64" y="469" font-family="sans-serif" font-size="18" fill="#bcd8ee">Assemble decoded fragments at their declared offsets; optionally verify full hash.</text>
+<path d="M500 488 V513" stroke="#8eb9d6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="516" width="920" height="76" rx="10" fill="#1c344e" stroke="#527c9e"/>
+<text x="64" y="546" font-family="sans-serif" font-size="22" font-weight="bold" fill="#e9f6ff">Godot runtime</text>
+<text x="64" y="573" font-family="sans-serif" font-size="18" fill="#bcd8ee">Load index.wasm engine and preload the reconstructed PCK.</text>
+</svg>

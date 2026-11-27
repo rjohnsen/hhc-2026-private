@@ -1,0 +1,349 @@
+{
+  "1": {
+    "scenario": "Locate empty directories that could be cleaned up",
+    "commandTemplate": "find . -type d [blank]",
+    "index": 1,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:16:01.509286+00:00",
+      "ANSWER": "2026-11-27T08:16:11.563410+00:00",
+      "REVEAL": "2026-11-27T08:16:16.787723+00:00",
+      "SCORING": "2026-11-27T08:16:21.844011+00:00"
+    },
+    "options": [
+      "-empty",
+      "-size +0",
+      "-hollow",
+      "-vacant",
+      "-none"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-empty",
+    "answer": "-empty",
+    "explanation": "The -empty test with -type d finds directories containing no files.",
+    "yourAnswer": {
+      "choice": 0,
+      "answer": "-empty",
+      "correct": true,
+      "reactionTime": 206
+    }
+  },
+  "2": {
+    "scenario": "Find only directories named 'src' in the project",
+    "commandTemplate": "find . -name 'src' -type [blank]",
+    "index": 2,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:16:25.804736+00:00",
+      "ANSWER": "2026-11-27T08:16:35.822528+00:00",
+      "REVEAL": "2026-11-27T08:16:40.634258+00:00",
+      "SCORING": "2026-11-27T08:16:45.659637+00:00"
+    },
+    "options": [
+      "p",
+      "l",
+      "d",
+      "s",
+      "f"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "d",
+    "answer": "d",
+    "explanation": "The -type d test matches directories. Other types: f=file, l=symlink, p=pipe.",
+    "yourAnswer": {
+      "choice": 2,
+      "answer": "d",
+      "correct": true,
+      "reactionTime": 193
+    }
+  },
+  "3": {
+    "scenario": "Output found filenames separated by null characters for xargs -0",
+    "commandTemplate": "find . -name '*.tmp' [blank]",
+    "index": 3,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:16:49.635882+00:00",
+      "ANSWER": "2026-11-27T08:16:59.712618+00:00",
+      "REVEAL": "2026-11-27T08:17:02.510988+00:00",
+      "SCORING": "2026-11-27T08:17:07.528157+00:00"
+    },
+    "options": [
+      "-ls",
+      "-print0",
+      "-fprint",
+      "-printf",
+      "-print"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-print0",
+    "answer": "-print0",
+    "explanation": "The -print0 action outputs filenames terminated by null, safe for special characters.",
+    "yourAnswer": {
+      "choice": 1,
+      "answer": "-print0",
+      "correct": true,
+      "reactionTime": 240
+    }
+  },
+  "4": {
+    "scenario": "Show found files in ls -dils format with inode and blocks",
+    "commandTemplate": "find /tmp -type f [blank]",
+    "index": 4,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:17:11.535998+00:00",
+      "ANSWER": "2026-11-27T08:17:21.552717+00:00",
+      "REVEAL": "2026-11-27T08:17:25.941383+00:00",
+      "SCORING": "2026-11-27T08:17:30.932424+00:00"
+    },
+    "options": [
+      "-list",
+      "-print",
+      "-fls",
+      "-ls",
+      "-printf"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-ls",
+    "answer": "-ls",
+    "explanation": "The -ls action displays each file in long format similar to ls -dils.",
+    "yourAnswer": {
+      "choice": 3,
+      "answer": "-ls",
+      "correct": true,
+      "reactionTime": 188
+    }
+  },
+  "5": {
+    "scenario": "Display the filename on stdout after each match (default behavior)",
+    "commandTemplate": "find . -name '*.txt' [blank]",
+    "index": 5,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:17:34.924690+00:00",
+      "ANSWER": "2026-11-27T08:17:44.940814+00:00",
+      "REVEAL": "2026-11-27T08:17:49.496262+00:00",
+      "SCORING": "2026-11-27T08:17:54.549252+00:00"
+    },
+    "options": [
+      "-print",
+      "-display",
+      "-show",
+      "-output",
+      "-echo"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-print",
+    "answer": "-print",
+    "explanation": "The -print action outputs the full pathname. This is default if no action specified.",
+    "yourAnswer": {
+      "choice": 0,
+      "answer": "-print",
+      "correct": true,
+      "reactionTime": 164
+    }
+  },
+  "6": {
+    "scenario": "Find all README files regardless of case (readme, README, Readme)",
+    "commandTemplate": "find . [blank] 'readme*'",
+    "index": 6,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:17:58.504367+00:00",
+      "ANSWER": "2026-11-27T08:18:08.508722+00:00",
+      "REVEAL": "2026-11-27T08:18:14.262574+00:00",
+      "SCORING": "2026-11-27T08:18:19.218817+00:00"
+    },
+    "options": [
+      "-name",
+      "-lname",
+      "-iname",
+      "-path",
+      "-ipath"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-iname",
+    "answer": "-iname",
+    "explanation": "The -iname flag performs case-insensitive pattern matching on filenames.",
+    "yourAnswer": {
+      "choice": 2,
+      "answer": "-iname",
+      "correct": true,
+      "reactionTime": 159
+    }
+  },
+  "7": {
+    "scenario": "Find all zero-length files in the directory",
+    "commandTemplate": "find . -type f [blank]",
+    "index": 7,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:18:23.257849+00:00",
+      "ANSWER": "2026-11-27T08:18:33.228625+00:00",
+      "REVEAL": "2026-11-27T08:18:39.046924+00:00",
+      "SCORING": "2026-11-27T08:18:44.075818+00:00"
+    },
+    "options": [
+      "-empty",
+      "-null",
+      "-blank",
+      "-zero",
+      "-size +0"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-empty",
+    "answer": "-empty",
+    "explanation": "The -empty test matches regular files with zero size or empty directories.",
+    "yourAnswer": {
+      "choice": 0,
+      "answer": "-empty",
+      "correct": true,
+      "reactionTime": 169
+    }
+  },
+  "8": {
+    "scenario": "Search for files named exactly 'config.json' in /etc",
+    "commandTemplate": "find /etc [blank] 'config.json'",
+    "index": 8,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:18:48.074597+00:00",
+      "ANSWER": "2026-11-27T08:18:58.101390+00:00",
+      "REVEAL": "2026-11-27T08:19:03.427399+00:00",
+      "SCORING": "2026-11-27T08:19:08.417526+00:00"
+    },
+    "options": [
+      "-samefile",
+      "-name",
+      "-path",
+      "-wholename",
+      "-iname"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-name",
+    "answer": "-name",
+    "explanation": "Use -name with the exact filename pattern to match files by their base name.",
+    "yourAnswer": {
+      "choice": 1,
+      "answer": "-name",
+      "correct": true,
+      "reactionTime": 198
+    }
+  },
+  "9": {
+    "scenario": "Delete all empty files from the temp directory",
+    "commandTemplate": "find /tmp -type f [blank] -delete",
+    "index": 9,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:19:12.404270+00:00",
+      "ANSWER": "2026-11-27T08:19:22.379424+00:00",
+      "REVEAL": "2026-11-27T08:19:28.754964+00:00",
+      "SCORING": "2026-11-27T08:19:33.725641+00:00"
+    },
+    "options": [
+      "-empty",
+      "-zero",
+      "-null",
+      "-size +0c",
+      "-blank"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-empty",
+    "answer": "-empty",
+    "explanation": "Combine -empty with -delete to remove zero-length files.",
+    "yourAnswer": {
+      "choice": 0,
+      "answer": "-empty",
+      "correct": true,
+      "reactionTime": 153
+    }
+  },
+  "10": {
+    "scenario": "List all symbolic links in /usr/bin",
+    "commandTemplate": "find /usr/bin -type [blank]",
+    "index": 10,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:19:37.720616+00:00",
+      "ANSWER": "2026-11-27T08:19:47.749407+00:00",
+      "REVEAL": "2026-11-27T08:19:53.705345+00:00",
+      "SCORING": "2026-11-27T08:19:58.732690+00:00"
+    },
+    "options": [
+      "b",
+      "s",
+      "f",
+      "l",
+      "d"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "l",
+    "answer": "l",
+    "explanation": "The -type l test matches symbolic links.",
+    "yourAnswer": {
+      "choice": 3,
+      "answer": "l",
+      "correct": true,
+      "reactionTime": 183
+    }
+  },
+  "11": {
+    "scenario": "Locate all Python source files in the current directory tree",
+    "commandTemplate": "find . [blank] '*.py'",
+    "index": 11,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:20:02.705837+00:00",
+      "ANSWER": "2026-11-27T08:20:12.742638+00:00",
+      "REVEAL": "2026-11-27T08:20:17.178294+00:00",
+      "SCORING": "2026-11-27T08:20:22.130773+00:00"
+    },
+    "options": [
+      "-lname",
+      "-samefile",
+      "-regex",
+      "-name",
+      "-type"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "-name",
+    "answer": "-name",
+    "explanation": "The -name test matches the file's base name against a shell glob pattern.",
+    "yourAnswer": {
+      "choice": 3,
+      "answer": "-name",
+      "correct": true,
+      "reactionTime": 203
+    }
+  },
+  "12": {
+    "scenario": "Find all regular files (not directories or links) under /var/log",
+    "commandTemplate": "find /var/log -type [blank]",
+    "index": 12,
+    "total": 12,
+    "timestamps": {
+      "PROMPT": "2026-11-27T08:20:26.147798+00:00",
+      "ANSWER": "2026-11-27T08:20:36.168095+00:00",
+      "REVEAL": "2026-11-27T08:20:41.854551+00:00"
+    },
+    "options": [
+      "f",
+      "c",
+      "d",
+      "b",
+      "l"
+    ],
+    "source": "knowledge database",
+    "attemptedAnswer": "f",
+    "answer": "f",
+    "explanation": "The -type f test matches regular files only.",
+    "yourAnswer": {
+      "choice": 0,
+      "answer": "f",
+      "correct": true,
+      "reactionTime": 209
+    }
+  }
+}

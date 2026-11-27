@@ -7,7 +7,57 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Fri, 20 Nov 2026 08:16:36 +0100</lastBuildDate><atom:link href="http://localhost:1313/articles/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 27 Nov 2026 07:59:24 +0100</lastBuildDate><atom:link href="http://localhost:1313/articles/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Cli Whetstone</title>
+      <link>http://localhost:1313/articles/cli-whetstone/</link>
+      <pubDate>Fri, 27 Nov 2026 07:59:24 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/cli-whetstone/</guid>
+      <description>I used the game’s own feedback loop to build a persistent answer database and defeat both predictors with 12 correct answers and 60 points.</description>
+      
+    </item>
+    
+    <item>
+      <title>Holiday Portal</title>
+      <link>http://localhost:1313/articles/holiday-portal/</link>
+      <pubDate>Wed, 25 Nov 2026 10:14:55 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/holiday-portal/</guid>
+      <description>From a restricted developer console to runtime memory analysis and a two-player expedition through the portal facility.</description>
+      
+    </item>
+    
+    <item>
+      <title>Holiday Hack Z: Freezer Dream Tournament</title>
+      <link>http://localhost:1313/articles/holiday-hack-z/</link>
+      <pubDate>Sun, 22 Nov 2026 09:56:08 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/holiday-hack-z/</guid>
+      <description>A reproducible walkthrough of Godot PCK extraction, HHZ save-file decoding, HMAC-SHA256 re-signing, and server-verified combat-stat manipulation on the path to Jack Frost.</description>
+      
+    </item>
+    
+    <item>
+      <title>Santas Game of Ice</title>
+      <link>http://localhost:1313/articles/santas-game-of-ice/</link>
+      <pubDate>Fri, 20 Nov 2026 11:04:40 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/santas-game-of-ice/</guid>
+      <description>A signed Gold proof was accepted for a different attempt that had earned Silver. I used three JavaScript scripts to reproduce the performances and demonstrate the mismatch in Official Records.</description>
+      
+    </item>
+    
+    <item>
+      <title>The Shared Responsibility Sorting Game</title>
+      <link>http://localhost:1313/articles/the-shared-responsibility-sorting-game/</link>
+      <pubDate>Fri, 20 Nov 2026 09:52:31 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/the-shared-responsibility-sorting-game/</guid>
+      <description>An investigation of Cloud Trail, its React application and REST API, culminating in an automated solver that successfully completes the challenge.</description>
+      
+    </item>
     
     <item>
       <title>Holiday Hack Hero</title>

@@ -7,7 +7,17 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Fri, 20 Nov 2026 08:16:36 +0100</lastBuildDate><atom:link href="http://localhost:1313/tags/javascript/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 20 Nov 2026 11:04:40 +0100</lastBuildDate><atom:link href="http://localhost:1313/tags/javascript/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Santas Game of Ice</title>
+      <link>http://localhost:1313/articles/santas-game-of-ice/</link>
+      <pubDate>Fri, 20 Nov 2026 11:04:40 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/santas-game-of-ice/</guid>
+      <description>A signed Gold proof was accepted for a different attempt that had earned Silver. I used three JavaScript scripts to reproduce the performances and demonstrate the mismatch in Official Records.</description>
+      
+    </item>
     
     <item>
       <title>Holiday Hack Hero</title>
