@@ -15,8 +15,8 @@
 
   
   
-    <title>Dtmf &middot; Holiday Hack Challenge 2026</title>
-    <meta name="title" content="Dtmf &middot; Holiday Hack Challenge 2026">
+    <title>DTMF &middot; Holiday Hack Challenge 2026</title>
+    <meta name="title" content="DTMF &middot; Holiday Hack Challenge 2026">
   
 
   
@@ -30,6 +30,8 @@
   
     
   
+  
+    <meta name="description" content="An investigation into how ChatGPT can be used to identify and decode DTMF tones embedded in a noisy train station recording.">
   
   
     <meta name="keywords" content="HHC2026,">
@@ -48,13 +50,8 @@
   
   <meta property="og:url" content="http://localhost:1313/articles/dtmf/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
-	<meta property="og:title" content="Dtmf">
-	<meta property="og:description" content="Objective # Difficulty Description 1/5 Shifty McShuffles on the Castle Approach has a noisy train station recording and a hunch there’s a PIN hiding in it. Find the eight digits and enter them in your badge. NPC mission statement # Step right up, step right up! Shifty McShuffles, and have I got a game for you.
-The pot: one recording from the train station, platform noise and all. I’ve slipped a copy into your badge, no charge. This time. Somewhere under the racket, our dear Angel Candysalt dialed her bank.
-Eight little beeps, friend. Too quiet for any ear to catch. Bring me those eight digits, strictly as a… security demonstration.
-Luck’s on your side, I can feel it. Mine’s on my side too, but that’s a separate arrangement.
-Oh, and a trade secret for that recording, friend, on the house: stop listening.
-Ears lie. Pictures don’t.">
+	<meta property="og:title" content="DTMF">
+	<meta property="og:description" content="Recovering DTMF tones from a noisy audio recording using ChatGPT and spectral analysis.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -64,13 +61,8 @@ Ears lie. Pictures don’t.">
 
   
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Dtmf">
-	<meta name="twitter:description" content="Objective # Difficulty Description 1/5 Shifty McShuffles on the Castle Approach has a noisy train station recording and a hunch there’s a PIN hiding in it. Find the eight digits and enter them in your badge. NPC mission statement # Step right up, step right up! Shifty McShuffles, and have I got a game for you.
-The pot: one recording from the train station, platform noise and all. I’ve slipped a copy into your badge, no charge. This time. Somewhere under the racket, our dear Angel Candysalt dialed her bank.
-Eight little beeps, friend. Too quiet for any ear to catch. Bring me those eight digits, strictly as a… security demonstration.
-Luck’s on your side, I can feel it. Mine’s on my side too, but that’s a separate arrangement.
-Oh, and a trade secret for that recording, friend, on the house: stop listening.
-Ears lie. Pictures don’t.">
+	<meta name="twitter:title" content="DTMF">
+	<meta name="twitter:description" content="Recovering DTMF tones from a noisy audio recording using ChatGPT and spectral analysis.">
 
   
   
@@ -373,9 +365,9 @@ Ears lie. Pictures don’t.">
     "@context": "https://schema.org",
     "@type": "Article",
     "articleSection": "Articles",
-    "name": "Dtmf",
-    "headline": "Dtmf",
-    
+    "name": "DTMF",
+    "headline": "DTMF",
+    "description": "Recovering DTMF tones from a noisy audio recording using ChatGPT and spectral analysis.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/dtmf/",
     "author" : {
@@ -391,7 +383,7 @@ Ears lie. Pictures don’t.">
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/dtmf/",
-    "wordCount":  222 
+    "wordCount":  1325 
   }]
   </script>
 
@@ -654,7 +646,7 @@ Ears lie. Pictures don’t.">
     <header id="single_header" class="mt-5 max-w-prose">
       
       <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        Dtmf
+        DTMF
       </h1>
       <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
         
@@ -706,7 +698,7 @@ Ears lie. Pictures don’t.">
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-27T13:39:30&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>222 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-11-27T13:39:30&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1325 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
     
 
     
@@ -899,7 +891,6 @@ Ears lie. Pictures don’t.">
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -910,6 +901,10 @@ Ears lie. Pictures don’t.">
     </span>
     
 </h3>
+<p>For this particular challenge, I decided to take a slightly different approach. Rather than firing up Audacity or writing my own Python script to analyze the recording, I wanted to see whether ChatGPT could solve the challenge on my behalf.</p>
+<p>The file provided by Shifty McShuffles was a WAV audio recording named <a href="https://www.holidayhackchallenge.com/2026/assets/train_station.wav"  target="_blank" rel="noreferrer">train_station.wav</a>.</p>
+<p>Based on the mission statement, I suspected that we were dealing with Dual-Tone Multi-Frequency (DTMF) signaling. DTMF is the signaling mechanism traditionally used by telephone keypads, where pressing a key generates two simultaneous tones at predefined frequencies.</p>
+<p>The interesting aspect of this challenge is that the tones are concealed within the ambient noise of a train station. However, just because we cannot distinguish a signal from its surrounding noise by listening to it does not necessarily mean that the signal cannot be recovered.</p>
 
 <h3 class="relative group">Investigation
     <div id="investigation" class="anchor"></div>
@@ -921,6 +916,228 @@ Ears lie. Pictures don’t.">
     
 </h3>
 
+<h4 class="relative group">Understanding DTMF
+    <div id="understanding-dtmf" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#understanding-dtmf" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Each DTMF character is represented by a combination of two frequencies. One frequency is selected from a low-frequency group, while the other is selected from a high-frequency group.</p>
+<p>The relationship between the frequencies and their corresponding characters is illustrated in the following table.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Frequency</th>
+					<th>1209 Hz</th>
+					<th>1336 Hz</th>
+					<th>1477 Hz</th>
+					<th>1633 Hz</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>697 Hz</td>
+					<td>1</td>
+					<td>2</td>
+					<td>3</td>
+					<td>A</td>
+			</tr>
+			<tr>
+					<td>770 Hz</td>
+					<td>4</td>
+					<td>5</td>
+					<td>6</td>
+					<td>B</td>
+			</tr>
+			<tr>
+					<td>852 Hz</td>
+					<td>7</td>
+					<td>8</td>
+					<td>9</td>
+					<td>C</td>
+			</tr>
+			<tr>
+					<td>941 Hz</td>
+					<td>*</td>
+					<td>0</td>
+					<td>#</td>
+					<td>D</td>
+			</tr>
+	</tbody>
+</table>
+<p>For instance, if we observe two simultaneous tones at 770 Hz and 1209 Hz, we can deduce that the corresponding character is <code>4</code>.</p>
+<p>Consequently, we do not need to be able to hear the individual tones. We merely need to establish which frequencies are present at any given point in time.</p>
+
+<h4 class="relative group">Using ChatGPT to analyze the recording
+    <div id="using-chatgpt-to-analyze-the-recording" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#using-chatgpt-to-analyze-the-recording" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I uploaded the WAV file to ChatGPT and asked the following rather straightforward question (translated from Norwegian):</p>
+<blockquote><p>There are some DTMF tones in this file. Can you find them for me?</p>
+</blockquote><p>I deliberately kept the prompt simple. I did not provide ChatGPT with a script, the expected frequency combinations, the location of the tones within the recording or the solution to the challenge.</p>
+<p>ChatGPT returned an eight-digit sequence and reported that the recording had a duration of approximately 98.4 seconds, with the relevant DTMF tones located between approximately 62 and 66 seconds.</p>
+<p>It also provided the following breakdown of the identified frequency combinations.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Sequence</th>
+					<th>Low frequency</th>
+					<th>High frequency</th>
+					<th>Digit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>770 Hz</td>
+					<td>1209 Hz</td>
+					<td>4</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>697 Hz</td>
+					<td>1209 Hz</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>770 Hz</td>
+					<td>1477 Hz</td>
+					<td>6</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>770 Hz</td>
+					<td>1477 Hz</td>
+					<td>6</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>697 Hz</td>
+					<td>1336 Hz</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>852 Hz</td>
+					<td>1336 Hz</td>
+					<td>8</td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>852 Hz</td>
+					<td>1477 Hz</td>
+					<td>9</td>
+			</tr>
+			<tr>
+					<td>8</td>
+					<td>941 Hz</td>
+					<td>1336 Hz</td>
+					<td>0</td>
+			</tr>
+	</tbody>
+</table>
+<p>So far, so good. However, being presented with an answer by an AI does not necessarily constitute evidence that the answer is correct. I wanted to see the underlying signal.</p>
+
+<h4 class="relative group">Visualizing the recording
+    <div id="visualizing-the-recording" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#visualizing-the-recording" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>There was also something interesting about the last part of Shifty McShuffles&rsquo; mission statement.</p>
+<blockquote><p>Stop listening.</p>
+<p>Ears lie. Pictures don&rsquo;t.</p>
+</blockquote><p>This got me thinking about whether there was something within the recording that was intended to be visualized. I therefore asked ChatGPT to investigate this aspect of the challenge as well.</p>
+<p>As it turns out, the hint points towards the use of a spectrogram.</p>
+<p>A spectrogram is a visual representation of the frequency content of a signal over time. Unlike a traditional audio waveform, which illustrates the amplitude of a signal over time, a spectrogram allows us to investigate which frequencies are present and when they occur.</p>
+<p>This is particularly useful when investigating DTMF signaling, as each character should manifest itself as two horizontal lines appearing simultaneously in the spectrogram.</p>
+<p>ChatGPT generated the following spectrogram of the recording.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Spectrogram of the train station recording"
+    src="/images/dtmf-spec.png"
+    ></figure>
+</p>
+<p>Having already identified the approximate location of the DTMF tones, ChatGPT proceeded to generate another spectrogram, this time focusing on the interval between 60 and 69 seconds and enhancing the visibility of the frequency components relative to the surrounding noise.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Spectrogram highlighting the eight DTMF frequency pairs"
+    src="/images/dtmf-spectrogram.png"
+    ></figure>
+</p>
+<p>Now, this is rather interesting.</p>
+<p>Despite the considerable amount of noise in the recording, we can clearly distinguish eight pairs of horizontal lines. Notice how each pair consists of one frequency from the low-frequency group and another from the high-frequency group.</p>
+<p>By reading the spectrogram from left to right and correlating the observed frequencies with the DTMF table presented earlier, we arrive at the same sequence of digits that ChatGPT initially provided.</p>
+<p>Also worth noting is the occurrence of two consecutive pairs at 770 Hz and 1477 Hz. These are two distinct tones representing the digit <code>6</code>, rather than a single prolonged tone.</p>
+
+<h4 class="relative group">A closer look at the analysis technique
+    <div id="a-closer-look-at-the-analysis-technique" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#a-closer-look-at-the-analysis-technique" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The analysis technique described by ChatGPT was based on the Short-Time Fourier Transform (STFT), implemented using Python and SciPy.</p>
+<p>The underlying principle of STFT is to divide a signal into smaller, typically overlapping segments and calculate the frequency content of each segment independently. This allows us to determine not only which frequencies are present in a recording, but also when they occur.</p>
+<p>This distinction is important. Performing a Fourier Transform on the entire recording could reveal the presence of DTMF frequencies, but it would not necessarily tell us in which order the corresponding digits were entered.</p>
+<p>The reported analysis parameters included:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Analysis technique</td>
+					<td>Short-Time Fourier Transform (STFT)</td>
+			</tr>
+			<tr>
+					<td>Programming language</td>
+					<td>Python</td>
+			</tr>
+			<tr>
+					<td>Library</td>
+					<td>SciPy</td>
+			</tr>
+			<tr>
+					<td>FFT window size</td>
+					<td>8192 samples</td>
+			</tr>
+			<tr>
+					<td>Region of interest</td>
+					<td>60–69 seconds</td>
+			</tr>
+			<tr>
+					<td>Enhancement technique</td>
+					<td>Local spectral normalization</td>
+			</tr>
+	</tbody>
+</table>
+<p>Local spectral normalization helps emphasize frequency components that stand out relative to their surrounding spectral background. In this particular case, it makes the DTMF tones easier to distinguish from the ambient noise of the train station.</p>
+<p>It is worth mentioning that I did not write or execute any Python code myself. Nor did I use Audacity, a dedicated DTMF decoder or any other external analysis tool. The entire investigation, including the generation of the spectrograms, was conducted through ChatGPT.</p>
+
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
     
@@ -930,7 +1147,13 @@ Ears lie. Pictures don’t.">
     </span>
     
 </h3>
-<p>The DTMF code is: 41662890</p>
+<p>The DTMF code is:</p>
+<p><strong>41662890</strong></p>
+<p>The recovered digits were entered into the badge and accepted as the correct solution.</p>
+<p>What I find particularly interesting about this challenge is not necessarily the recovery of the DTMF tones themselves, but rather the fact that the challenge could be solved through two relatively simple interactions with ChatGPT.</p>
+<p>The first interaction produced the answer, while the second produced the visual evidence supporting it.</p>
+<p>There is an important distinction between the two. An AI-generated answer should not be confused with an independently established fact. In this case, the spectrogram provided inspectable evidence that could be correlated with the known DTMF frequency combinations, while the challenge itself ultimately confirmed that the recovered sequence was correct.</p>
+<p>From a security perspective, this challenge also serves as a reminder that information concealed by ambient noise is not necessarily protected from disclosure. A signal that is difficult to distinguish by ear may still be readily identifiable through spectral analysis.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
