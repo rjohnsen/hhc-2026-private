@@ -31,6 +31,8 @@
     
   
   
+    <meta name="description" content="A crumpled ticket leads to a Morse-transmitted service flag. A vulnerable configuration merge then turns guest access into a Badge Vault bypass and reveals the final vend code.">
+  
   
     <meta name="keywords" content="HHC2026,">
   
@@ -49,11 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/5n4ck3y/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="5n4ck3y">
-	<meta property="og:description" content="Objective # Difficulty Description 2/5 Help Fitzy Shortstack in the Grand Gallery get a snack out of 5n4ck3y, a vending machine with opinions. Someone dropped a vend ticket nearby. That’s a start. NPC mission statement # Fitzy Shortstack. “It’s just a vending machine,” they said. “It’ll be fine,” they said. I’ve been studying this nearby glyph during my snack stakeout. I think something is hidden underneath something else. Vague, I know; I’m still working on it.
-This is 5n4ck3y. DEF CON regulars may know it. It has a name, a reputation, and a strong opinion about dispensing snacks: it’d rather not.
-Funny story. An elf came through earlier, proudly waving a 5n4ck3y ticket, then sneezed. The draft from that doorway past the machine took it right out of their mitten. Last I saw, it was fluttering off toward the next room like it had somewhere to be. Find it, punch the code in, and watch what the machine does next. It won’t answer in words.
-I’ve been on this stakeout since lunch. Let’s close the case before my donuts go stale.
-Close the case and come back. I’ll have the glyph figured out by then. Probably.">
+	<meta property="og:description" content="Solving SN4CK3Y through Morse-code analysis, JavaScript inspection, and a prototype pollution vulnerability in its maintenance console.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -64,11 +62,7 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="5n4ck3y">
-	<meta name="twitter:description" content="Objective # Difficulty Description 2/5 Help Fitzy Shortstack in the Grand Gallery get a snack out of 5n4ck3y, a vending machine with opinions. Someone dropped a vend ticket nearby. That’s a start. NPC mission statement # Fitzy Shortstack. “It’s just a vending machine,” they said. “It’ll be fine,” they said. I’ve been studying this nearby glyph during my snack stakeout. I think something is hidden underneath something else. Vague, I know; I’m still working on it.
-This is 5n4ck3y. DEF CON regulars may know it. It has a name, a reputation, and a strong opinion about dispensing snacks: it’d rather not.
-Funny story. An elf came through earlier, proudly waving a 5n4ck3y ticket, then sneezed. The draft from that doorway past the machine took it right out of their mitten. Last I saw, it was fluttering off toward the next room like it had somewhere to be. Find it, punch the code in, and watch what the machine does next. It won’t answer in words.
-I’ve been on this stakeout since lunch. Let’s close the case before my donuts go stale.
-Close the case and come back. I’ll have the glyph figured out by then. Probably.">
+	<meta name="twitter:description" content="Solving SN4CK3Y through Morse-code analysis, JavaScript inspection, and a prototype pollution vulnerability in its maintenance console.">
 
   
   
@@ -373,7 +367,7 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
     "articleSection": "Articles",
     "name": "5n4ck3y",
     "headline": "5n4ck3y",
-    
+    "description": "Solving SN4CK3Y through Morse-code analysis, JavaScript inspection, and a prototype pollution vulnerability in its maintenance console.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/5n4ck3y/",
     "author" : {
@@ -389,7 +383,7 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/5n4ck3y/",
-    "wordCount":  306 
+    "wordCount":  2721 
   }]
   </script>
 
@@ -704,7 +698,7 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-27T14:43:36&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>306 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-11-27T14:43:36&#43;01:00">November 27, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2721 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span>
     
 
     
@@ -896,7 +890,8 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
+<p>The description suggested a straightforward task: find a ticket, enter a code, and persuade a rather uncooperative vending machine to dispense something. That was only the beginning. The challenge turned out to have two connected components: a vending-machine front panel and a separate maintenance console.</p>
+<p>My approach was to follow the evidence in the order it appeared. I first tested the ticket as intended, then used Vivaldi Developer Tools and the application&rsquo;s JavaScript to understand the machine&rsquo;s response. The resulting service flag opened the maintenance console, where an authorization weakness exposed the final vend code.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -908,6 +903,50 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
     
 </h3>
 
+<h4 class="relative group">A ticket and a vending machine
+    <div id="a-ticket-and-a-vending-machine" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#a-ticket-and-a-vending-machine" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Fitzy&rsquo;s story pointed toward the next room, where I found a <strong>Crumpled 5N4CK3Y Ticket</strong>. It offered <em>ADMIT ONE (1) FREE VEND</em> and had <code>1337</code> handwritten in blue marker. This was the first input worth testing; there was no reason to start guessing codes.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The crumpled SN4CK3Y ticket with the handwritten code 1337"
+    src="/images/5n4ck3y-1.png"
+    ></figure>
+</p>
+<p>The vending machine itself was available at <a href="https://snackey.2026.holidayhackchallenge.com/"  target="_blank" rel="noreferrer">snackey.2026.holidayhackchallenge.com</a>. Initially, its display read <code>INSERT SNACKS</code>. The front panel had a keypad, a red indicator lamp, and a green indicator lamp.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The SN4CK3Y front panel before entering the ticket code"
+    src="/images/5n4ck3y-2.png"
+    ></figure>
+</p>
+<p>I entered <code>1337</code> and pressed Enter. Instead of dispensing a badge, the machine changed its display to:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CQ CQ DE 5N4CK3Y</span></span></code></pre></div></div>
+<p>The indicator lamps became active, and the machine started emitting a repeating signal. The ticket was valid, but it had not completed the challenge.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The machine displaying CQ CQ DE 5N4CK3Y after the first code"
+    src="/images/5n4ck3y-3.png"
+    ></figure>
+</p>
+<p>This was the first useful pivot. The NPC had warned that the machine would not answer <em>in words</em>. I now had a radio-style message on the display and a signal to investigate.</p>
+<p><strong>A small radio detour:</strong> <code>CQ</code> is a general call to any station listening, while <code>DE</code> identifies the station making the call. <code>CQ CQ DE 5N4CK3Y</code> is essentially <em>&ldquo;Calling all stations, this is 5N4CK3Y.&rdquo;</em> For anyone familiar with amateur radio or CW (continuous-wave Morse), the display is a clue to the communication method—not the message itself.</p>
+
 <h3 class="relative group">Investigation
     <div id="investigation" class="anchor"></div>
     
@@ -918,6 +957,478 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
     
 </h3>
 
+<h4 class="relative group">Inspecting the JavaScript
+    <div id="inspecting-the-javascript" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inspecting-the-javascript" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Rather than trying to transcribe a rapid flashing light by eye, I inspected the application in Vivaldi Developer Tools. I started by enumerating the JavaScript resources already loaded by the browser:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">scripts</span> <span style="color:#f92672">=</span> [...<span style="color:#66d9ef">new</span> <span style="color:#a6e22e">Set</span>([
+</span></span><span style="display:flex;"><span>  ...Array.<span style="color:#a6e22e">from</span>(document.<span style="color:#a6e22e">scripts</span>, <span style="color:#a6e22e">s</span> =&gt; <span style="color:#a6e22e">s</span>.<span style="color:#a6e22e">src</span>),
+</span></span><span style="display:flex;"><span>  ...<span style="color:#a6e22e">performance</span>.<span style="color:#a6e22e">getEntriesByType</span>(<span style="color:#e6db74">&#39;resource&#39;</span>)
+</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">map</span>(<span style="color:#a6e22e">r</span> =&gt; <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">name</span>)
+</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">filter</span>(<span style="color:#a6e22e">url</span> =&gt; <span style="color:#f92672">/</span><span style="color:#960050;background-color:#1e0010">\</span>.<span style="color:#a6e22e">m</span><span style="color:#f92672">?</span><span style="color:#a6e22e">js</span>(<span style="color:#f92672">?:</span>[<span style="color:#f92672">?</span><span style="color:#960050;background-color:#1e0010">#</span>]<span style="color:#f92672">|</span><span style="color:#a6e22e">$</span>)<span style="color:#f92672">/</span><span style="color:#a6e22e">i</span>.<span style="color:#a6e22e">test</span>(<span style="color:#a6e22e">url</span>))
+</span></span><span style="display:flex;"><span>].<span style="color:#a6e22e">filter</span>(Boolean))];
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">table</span>(<span style="color:#a6e22e">scripts</span>);</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="JavaScript resources listed in Vivaldi Developer Tools"
+    src="/images/5n4ck3y-4.png"
+    ></figure>
+</p>
+<p>The browser had loaded nine JavaScript modules. They separated the application&rsquo;s core logic from the code drawing the front panel:</p>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Relevant responsibility</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>boot.js</code></td>
+					<td>Starts the application, creates the machine object, and mounts the panel.</td>
+			</tr>
+			<tr>
+					<td><code>core/api.js</code></td>
+					<td>Sends codes to the server and obtains initial panel state.</td>
+			</tr>
+			<tr>
+					<td><code>core/machine.js</code></td>
+					<td>Handles input, state transitions, Morse transmission, and vending.</td>
+			</tr>
+			<tr>
+					<td><code>core/morse.js</code></td>
+					<td>Converts text into timed Morse key-down/key-up spans.</td>
+			</tr>
+			<tr>
+					<td><code>core/audio.js</code></td>
+					<td>Produces the 620 Hz Morse sidetone and other synthesized sounds.</td>
+			</tr>
+			<tr>
+					<td><code>core/led.js</code></td>
+					<td>Controls the scrolling text on the front-panel display.</td>
+			</tr>
+			<tr>
+					<td><code>core/keys.js</code></td>
+					<td>Defines the keypad layout and input mapping.</td>
+			</tr>
+			<tr>
+					<td><code>core/hhc.js</code></td>
+					<td>Handles integration with the Holiday Hack Challenge world.</td>
+			</tr>
+			<tr>
+					<td><code>render-css/index.js</code></td>
+					<td>Renders the buttons, lamps, display, and badge animation.</td>
+			</tr>
+	</tbody>
+</table>
+<p>For a reproducible copy of the relevant source, I used the same-origin <code>fetch()</code> interface in the Console to collect the modules into one text file:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">paths</span> <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;/boot.js&#39;</span>, <span style="color:#e6db74">&#39;/core/api.js&#39;</span>, <span style="color:#e6db74">&#39;/render-css/index.js&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;/core/hhc.js&#39;</span>, <span style="color:#e6db74">&#39;/core/machine.js&#39;</span>, <span style="color:#e6db74">&#39;/core/keys.js&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;/core/led.js&#39;</span>, <span style="color:#e6db74">&#39;/core/morse.js&#39;</span>, <span style="color:#e6db74">&#39;/core/audio.js&#39;</span>
+</span></span><span style="display:flex;"><span>];
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">files</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> Promise.<span style="color:#a6e22e">all</span>(<span style="color:#a6e22e">paths</span>.<span style="color:#a6e22e">map</span>(<span style="color:#66d9ef">async</span> <span style="color:#a6e22e">path</span> =&gt; ({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">path</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">source</span><span style="color:#f92672">:</span> <span style="color:#66d9ef">await</span> (<span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(<span style="color:#a6e22e">path</span>)).<span style="color:#a6e22e">text</span>()
+</span></span><span style="display:flex;"><span>})));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">content</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">files</span>.<span style="color:#a6e22e">map</span>(<span style="color:#a6e22e">f</span> =&gt;
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">`===== </span><span style="color:#e6db74">${</span><span style="color:#a6e22e">f</span>.<span style="color:#a6e22e">path</span><span style="color:#e6db74">}</span><span style="color:#e6db74"> =====\n</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">f</span>.<span style="color:#a6e22e">source</span><span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>).<span style="color:#a6e22e">join</span>(<span style="color:#e6db74">&#39;\n\n&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">url</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">URL</span>.<span style="color:#a6e22e">createObjectURL</span>(<span style="color:#66d9ef">new</span> <span style="color:#a6e22e">Blob</span>([<span style="color:#a6e22e">content</span>], {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">type</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;text/plain&#39;</span>
+</span></span><span style="display:flex;"><span>}));
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">a</span> <span style="color:#f92672">=</span> document.<span style="color:#a6e22e">createElement</span>(<span style="color:#e6db74">&#39;a&#39;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">a</span>.<span style="color:#a6e22e">href</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">url</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">a</span>.<span style="color:#a6e22e">download</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;sn4ck3y-sources.txt&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">a</span>.<span style="color:#a6e22e">click</span>();
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">setTimeout</span>(() =&gt; <span style="color:#a6e22e">URL</span>.<span style="color:#a6e22e">revokeObjectURL</span>(<span style="color:#a6e22e">url</span>), <span style="color:#ae81ff">1000</span>);</span></span></code></pre></div></div>
+<p>Two findings mattered immediately. First, <code>boot.js</code> explicitly separated the machine&rsquo;s logic from the renderer. Second, it left the machine object reachable from the browser Console:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>window.<span style="color:#a6e22e">__snackey</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">machine</span>;</span></span></code></pre></div></div>
+<p>That debugging reference would become useful later. For now, I wanted to understand how the submitted code was processed.</p>
+
+<h4 class="relative group">Following <code>1337</code> through the application
+    <div id="following-1337-through-the-application" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#following-1337-through-the-application" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>In <code>core/api.js</code>, <code>submitCode()</code> sends a JSON request to the server:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">submitCode</span>(<span style="color:#a6e22e">code</span>, <span style="color:#a6e22e">rid</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">post</span>(<span style="color:#e6db74">&#39;/api/panel/code&#39;</span>, { <span style="color:#a6e22e">code</span>, <span style="color:#a6e22e">rid</span> });
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The <code>rid</code> value is the Holiday Hack world&rsquo;s resource identifier when the application is launched from the game; it can be absent when the panel is opened directly. The important boundary is that the client <strong>submits</strong> the entered code, while the server determines the result.</p>
+<p>The <code>PanelMachine</code> class in <code>core/machine.js</code> defines six states:</p>
+<table>
+	<thead>
+			<tr>
+					<th>State</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>idle</code></td>
+					<td>Waiting for input, with the normal scrolling message.</td>
+			</tr>
+			<tr>
+					<td><code>entry</code></td>
+					<td>Collecting keypad input.</td>
+			</tr>
+			<tr>
+					<td><code>checking</code></td>
+					<td>Waiting for the server&rsquo;s response.</td>
+			</tr>
+			<tr>
+					<td><code>deny</code></td>
+					<td>Displaying a rejection.</td>
+			</tr>
+			<tr>
+					<td><code>flag</code></td>
+					<td>First code accepted; transmitting a service flag in Morse.</td>
+			</tr>
+			<tr>
+					<td><code>vending</code></td>
+					<td>Final vend code accepted; dispensing the badge.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The response handling shows the distinction between discovering the service flag and actually vending a badge:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">res</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">api</span>.<span style="color:#a6e22e">submitCode</span>(<span style="color:#a6e22e">code</span>, <span style="color:#a6e22e">hhc</span>.<span style="color:#a6e22e">context</span>.<span style="color:#a6e22e">resourceId</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">action</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;flag&#39;</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">flag</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">_grantFlag</span>(<span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">flag</span>, <span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">message</span>, <span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">token</span>);
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">action</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#39;vend&#39;</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">_vend</span>(<span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">message</span>, <span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">token</span>);
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">_deny</span>(<span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">message</span> <span style="color:#f92672">||</span> <span style="color:#e6db74">&#39;INVALID CODE&#39;</span>);
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The first valid code activates <code>_grantFlag()</code>. It stores the value received from the server and starts the Morse transmitter:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">_grantFlag</span>(<span style="color:#a6e22e">flag</span>, <span style="color:#a6e22e">message</span>, <span style="color:#a6e22e">token</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">flag</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">flag</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">token</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">token</span> <span style="color:#f92672">||</span> <span style="color:#66d9ef">null</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">_setState</span>(<span style="color:#e6db74">&#39;flag&#39;</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// LED and acceptance-sound handling omitted.
+</span></span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">startMorse</span>(<span style="color:#a6e22e">flag</span>);
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>This explained the first screen: <code>1337</code> does not itself dispense the badge. It causes the server to return a <strong>service flag</strong>, and the front panel communicates that flag using light and sound.</p>
+
+<h4 class="relative group">How the Morse transmitter works
+    <div id="how-the-morse-transmitter-works" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#how-the-morse-transmitter-works" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The transmitter is split across three modules:</p>
+<ul>
+<li><code>core/morse.js</code> constructs a sequence of <code>{ on, ms }</code> spans from the text.</li>
+<li><code>core/machine.js</code> advances through those spans and raises <code>morse</code> events for the red lamp.</li>
+<li><code>core/audio.js</code> schedules an audible sidetone using the same spans.</li>
+</ul>
+<p>The encoder uses the standard PARIS timing convention at <strong>13 words per minute (WPM)</strong>:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Morse element</th>
+					<th style="text-align: right">Duration</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>One timing unit</td>
+					<td style="text-align: right"><code>round(1200 / 13)</code> = <strong>92 ms</strong></td>
+			</tr>
+			<tr>
+					<td>Dot (<code>.</code>)</td>
+					<td style="text-align: right">92 ms</td>
+			</tr>
+			<tr>
+					<td>Dash (<code>-</code>)</td>
+					<td style="text-align: right">276 ms</td>
+			</tr>
+			<tr>
+					<td>Gap between elements in a character</td>
+					<td style="text-align: right">92 ms</td>
+			</tr>
+			<tr>
+					<td>Gap between characters</td>
+					<td style="text-align: right">276 ms</td>
+			</tr>
+			<tr>
+					<td>Sidetone frequency</td>
+					<td style="text-align: right">620 Hz</td>
+			</tr>
+			<tr>
+					<td>Delay before repeating the transmission</td>
+					<td style="text-align: right">2,600 ms</td>
+			</tr>
+	</tbody>
+</table>
+<p>In <code>render-css/index.js</code>, the <code>morse</code> event changes the red lamp&rsquo;s <code>is-keyed</code> class. The comment in that file even points out that the lamp must switch without a visual fade: at 92 ms per dot, a transition would obscure the signal. The audio code schedules the 620 Hz tones separately, so the timing is not dependent on the display&rsquo;s frame rate.</p>
+<p>The Morse text itself is <strong>not hardcoded</strong> in the nine JavaScript modules. It is the <code>flag</code> value returned by the server after a successful first-code submission.</p>
+
+<h4 class="relative group">Decoding the transmission in Vivaldi
+    <div id="decoding-the-transmission-in-vivaldi" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#decoding-the-transmission-in-vivaldi" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>One way to solve this would be to record and decode the audible Morse signal, or to time the lamp flashes. Since the JavaScript showed exactly how the signal was produced, I chose a more deterministic approach: decode the already-generated Morse timeline.</p>
+<p>After entering <code>1337</code>, <code>window.__snackey._morse.spans</code> contains the sequence the machine uses to flash the lamp and play the sidetone. I could interpret each key-down span as a dot or dash based on its duration, and each longer key-up span as a character boundary.</p>
+<p>I ran the following code in the Vivaldi Console while the transmission was active:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">morse</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#66d9ef">import</span>(<span style="color:#e6db74">&#39;/core/morse.js&#39;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">unit</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">morse</span>.<span style="color:#a6e22e">UNIT_MS</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">spans</span> <span style="color:#f92672">=</span> window.<span style="color:#a6e22e">__snackey</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">_morse</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">spans</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">spans</span>) <span style="color:#66d9ef">throw</span> <span style="color:#66d9ef">new</span> Error(<span style="color:#e6db74">&#39;No Morse transmission active&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// The encoder contains the alphabet, but does not export its map.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// Build a reverse lookup using its public timeline() function.
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">alphabet</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">lookup</span> <span style="color:#f92672">=</span> Object.<span style="color:#a6e22e">fromEntries</span>(
+</span></span><span style="display:flex;"><span>  [...<span style="color:#a6e22e">alphabet</span>].<span style="color:#a6e22e">map</span>(<span style="color:#66d9ef">char</span> =&gt; [
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">morse</span>.<span style="color:#a6e22e">timeline</span>(<span style="color:#66d9ef">char</span>)
+</span></span><span style="display:flex;"><span>      .<span style="color:#a6e22e">filter</span>(<span style="color:#a6e22e">span</span> =&gt; <span style="color:#a6e22e">span</span>.<span style="color:#a6e22e">on</span>)
+</span></span><span style="display:flex;"><span>      .<span style="color:#a6e22e">map</span>(<span style="color:#a6e22e">span</span> =&gt; <span style="color:#a6e22e">span</span>.<span style="color:#a6e22e">ms</span> <span style="color:#f92672">&gt;=</span> <span style="color:#a6e22e">unit</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">2</span> <span style="color:#f92672">?</span> <span style="color:#e6db74">&#39;-&#39;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;.&#39;</span>)
+</span></span><span style="display:flex;"><span>      .<span style="color:#a6e22e">join</span>(<span style="color:#e6db74">&#39;&#39;</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">char</span>
+</span></span><span style="display:flex;"><span>  ])
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">symbols</span> <span style="color:#f92672">=</span> [];
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">current</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">const</span> <span style="color:#a6e22e">span</span> <span style="color:#66d9ef">of</span> <span style="color:#a6e22e">spans</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">span</span>.<span style="color:#a6e22e">on</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">current</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">span</span>.<span style="color:#a6e22e">ms</span> <span style="color:#f92672">&gt;=</span> <span style="color:#a6e22e">unit</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">2</span> <span style="color:#f92672">?</span> <span style="color:#e6db74">&#39;-&#39;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;.&#39;</span>;
+</span></span><span style="display:flex;"><span>  } <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">span</span>.<span style="color:#a6e22e">ms</span> <span style="color:#f92672">&gt;=</span> <span style="color:#a6e22e">unit</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">3</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">current</span>) <span style="color:#a6e22e">symbols</span>.<span style="color:#a6e22e">push</span>(<span style="color:#a6e22e">current</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">current</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">current</span>) <span style="color:#a6e22e">symbols</span>.<span style="color:#a6e22e">push</span>(<span style="color:#a6e22e">current</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">decoded</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">symbols</span>.<span style="color:#a6e22e">map</span>(<span style="color:#a6e22e">symbol</span> =&gt; <span style="color:#a6e22e">lookup</span>[<span style="color:#a6e22e">symbol</span>] <span style="color:#f92672">||</span> <span style="color:#e6db74">&#39;?&#39;</span>).<span style="color:#a6e22e">join</span>(<span style="color:#e6db74">&#39;&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">table</span>(<span style="color:#a6e22e">symbols</span>.<span style="color:#a6e22e">map</span>((<span style="color:#a6e22e">symbol</span>, <span style="color:#a6e22e">i</span>) =&gt; ({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">position</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">morse</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">symbol</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">character</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">lookup</span>[<span style="color:#a6e22e">symbol</span>] <span style="color:#f92672">||</span> <span style="color:#e6db74">&#39;?&#39;</span>
+</span></span><span style="display:flex;"><span>})));
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#e6db74">&#39;Decoded Morse:&#39;</span>, <span style="color:#a6e22e">decoded</span>);</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The decoded Morse symbols and recovered service flag in the Console"
+    src="/images/5n4ck3y-5.png"
+    ></figure>
+</p>
+<p>The result was:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Y0UR4H4CK3RH4RRY</span></span></code></pre></div></div>
+<p>For clarity, the 16 transmitted characters correspond to this sequence:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>-.-- ----- ..- .-. ....- .... ....- -.-. -.- ...-- .-. .... ....- .-. .-. -.--
+</span></span><span style="display:flex;"><span>  Y    0    U   R    4    H    4    C    K    3   R    H    4   R   R    Y</span></span></code></pre></div></div>
+<p>This approach decodes the <strong>generated Morse signal</strong>, rather than relying on recognizing the sounds by ear. It also gives us an auditable explanation for every character. The code shown is intended for this continuous alphanumeric service flag; it does not attempt to preserve word spacing for arbitrary messages.</p>
+
+<h4 class="relative group">An alternative: read the service flag directly
+    <div id="an-alternative-read-the-service-flag-directly" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#an-alternative-read-the-service-flag-directly" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>While reviewing <code>boot.js</code>, I had noticed the global debugging reference <code>window.__snackey</code>. Combined with <code>_grantFlag()</code> assigning <code>this.flag = flag</code>, it offers a much shorter way to read the same value:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>window.<span style="color:#a6e22e">__snackey</span>.<span style="color:#a6e22e">flag</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// &#39;Y0UR4H4CK3RH4RRY&#39;
+</span></span></span></code></pre></div></div>
+<p>This is a useful alternative method for the writeup, but the distinction matters: <strong>it does not bypass the server&rsquo;s code validation</strong>. The value is only present after the server accepts the first code and sends the service flag to the browser. Both methods recover information that the application has already delivered to the client.</p>
+<p>It also illustrates a general security property: a value given to browser-side JavaScript is observable, even when the user interface chooses to reveal it only through an unusual channel such as Morse code.</p>
+
+<h4 class="relative group">Part II: Finding the maintenance console
+    <div id="part-ii-finding-the-maintenance-console" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#part-ii-finding-the-maintenance-console" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>At this point I had a service flag, not a vended badge. The next component was located back in the Holiday Hack world, beside Fitzy Shortstack: <strong>5n4ck3y Maintenance</strong>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The maintenance terminal in the Holiday Hack world"
+    src="/images/5n4ck3y-6.png"
+    ></figure>
+</p>
+<p>The console is also directly accessible at <a href="https://snackey-console.2026.holidayhackchallenge.com/"  target="_blank" rel="noreferrer">snackey-console.2026.holidayhackchallenge.com</a>. Its powered-down screen specifically asks for the <strong>service flag displayed by the machine&rsquo;s front panel</strong>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The powered-down maintenance console requesting the service flag"
+    src="/images/5n4ck3y-7.png"
+    ></figure>
+</p>
+<p>I entered <code>Y0UR4H4CK3RH4RRY</code> and clicked <strong>Power on</strong>. The console authenticated the session, but identified its role as <strong><code>guest</code></strong>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The authenticated guest session and the maintenance console&rsquo;s controls"
+    src="/images/5n4ck3y-8.png"
+    ></figure>
+</p>
+<p>Three details were particularly relevant:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Console component</th>
+					<th>What it told me</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Your session</strong></td>
+					<td>The console issues a session identifier and sends it in the <code>X-Session-Id</code> header on requests.</td>
+			</tr>
+			<tr>
+					<td><strong>Badge Vault</strong></td>
+					<td>The final vend code is held behind an <strong>ADMIN ONLY</strong> authorization check.</td>
+			</tr>
+			<tr>
+					<td><strong>Machine Preferences</strong></td>
+					<td>User-supplied JSON is <strong>deep-merged</strong> into the live configuration via <code>POST /api/config</code>.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The console also offered a remarkably direct hint: the vault checks an <code>isAdmin</code> property missing from the guest session, and asks where JavaScript might obtain a property that an object does not define itself.</p>
+<p>The likely answer was the object&rsquo;s <strong>prototype chain</strong>. That gave me a testable hypothesis: an unsafe recursive merge might let user-controlled configuration data influence the property lookup used by the authorization check.</p>
+
+<h4 class="relative group">Establishing the authorization boundary
+    <div id="establishing-the-authorization-boundary" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#establishing-the-authorization-boundary" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Before changing any preferences, I checked whether the vault was actually protected. Clicking <strong>Open Vault</strong> as a guest produced:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ACCESS DENIED for role=&#34;guest&#34;.
+</span></span><span style="display:flex;"><span>Vault requires an admin session.</span></span></code></pre></div></div>
+<p>This established a baseline: the maintenance service flag was enough to <strong>authenticate</strong>, but not enough to <strong>authorize</strong> access to the vault.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The guest-session access denial, with the prototype pollution payload prepared"
+    src="/images/5n4ck3y-9.png"
+    ></figure>
+</p>
+<p>That distinction is central to the exploit. Authentication answers <em>who has a session?</em> Authorization answers <em>what may that session do?</em> The failure we were looking for was in the second decision.</p>
+
+<h4 class="relative group">Testing for prototype pollution
+    <div id="testing-for-prototype-pollution" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#testing-for-prototype-pollution" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>JavaScript object property lookup does not stop at an object&rsquo;s own properties. If a property is absent, the runtime can continue searching through the object&rsquo;s prototype chain. For example:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">guest</span> <span style="color:#f92672">=</span> { <span style="color:#a6e22e">role</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;guest&#39;</span> };
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">guest</span>.<span style="color:#a6e22e">isAdmin</span>); <span style="color:#75715e">// undefined
+</span></span></span></code></pre></div></div>
+<p>A poorly implemented authorization check can therefore become vulnerable if untrusted input is able to add an inherited <code>isAdmin</code> property. The maintenance console&rsquo;s explicit reference to <em>deep-merging</em> JSON suggested a route for doing exactly that.</p>
+<p>I replaced the ordinary display preferences with this payload:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;__proto__&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;isAdmin&#34;</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The intention was not to change the visible <code>role</code> field. It was to see whether the server-side merge would treat the special <code>__proto__</code> key as a path into an object&rsquo;s prototype, resulting in an inherited <code>isAdmin: true</code> value.</p>
+<p>An important technical distinction: <strong>parsing this JSON is not, by itself, prototype pollution</strong>. The dangerous step is an unsafe merge or assignment operation that follows special property names rather than treating them as untrusted data.</p>
+<p>I clicked <strong>Save preferences</strong>. The console reported that the preferences were saved. I then checked the vault again.</p>
+<p>The result changed from access denied to:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>VAULT OPEN - administrative override accepted.
+</span></span><span style="display:flex;"><span>VEND CODE: 8675309</span></span></code></pre></div></div>
+<p>The modal confirmed <strong>VAULT CRACKED</strong> and identified the method as a <code>__proto__</code> prototype-pollution payload.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Badge Vault unlocked, revealing the vend code 8675309"
+    src="/images/5n4ck3y-10.png"
+    ></figure>
+</p>
+<p>The session display still identified the user as <code>guest</code>. That is the important observation. The experiment did not demonstrate a normal role change. It demonstrated an <strong>authorization bypass</strong>: a guest session gained access to an operation reserved for administrators after untrusted configuration was merged.</p>
+<p>The interface and its success message support prototype pollution as the mechanism. We did not have the maintenance server&rsquo;s implementation, so the exact merge routine and the precise object whose prototype was modified were not independently inspected. Neither detail needs to be invented to explain the observed access-control failure.</p>
+
+<h4 class="relative group">Returning to the vending machine
+    <div id="returning-to-the-vending-machine" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#returning-to-the-vending-machine" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The Badge Vault supplied the final code, <code>8675309</code>, and instructed us to use it on SN4CK3Y&rsquo;s keypad. I returned to the <a href="https://snackey.2026.holidayhackchallenge.com/"  target="_blank" rel="noreferrer">vending machine</a> and entered that value.</p>
+<p>This time, the machine entered its <code>vending</code> state. The display read <code>VENDING</code>, the green indicator was active, and a badge began to fall out of the middle slot on the second shelf.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The badge being dispensed after entering the recovered vend code"
+    src="/images/5n4ck3y-11.png"
+    ></figure>
+</p>
+<p>Shortly afterwards, the slot was empty and the display changed to <code>TAKE YOUR BADGE</code>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The empty vend slot and the TAKE YOUR BADGE success message"
+    src="/images/5n4ck3y-12.png"
+    ></figure>
+</p>
+<p>This matches <code>core/machine.js</code>: the successful <code>vend</code> action stops the Morse transmission, moves the machine into <code>vending</code>, triggers the dispense animation, and eventually displays the closing message. The client implementation also indicates that the completion token is handled on the server side rather than being manufactured in the browser.</p>
+
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
     
@@ -927,6 +1438,32 @@ Close the case and come back. I’ll have the glyph figured out by then. Probabl
     </span>
     
 </h3>
+<p><strong>The challenge was completed and the badge was dispensed.</strong> The three values encountered along the way had different purposes:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Value</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>1337</code></td>
+					<td>Ticket code that triggers the Morse transmission.</td>
+			</tr>
+			<tr>
+					<td><code>Y0UR4H4CK3RH4RRY</code></td>
+					<td>Service flag transmitted by SN4CK3Y and accepted by the maintenance console.</td>
+			</tr>
+			<tr>
+					<td><code>8675309</code></td>
+					<td>Final vend code recovered from the Badge Vault after the authorization bypass.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The interesting part of this challenge was not guessing the codes. It was following a chain of trust boundaries: ticket to front panel, front panel to server, server to browser, service flag to maintenance console, guest configuration to authorization logic, and finally the authorized vend operation.</p>
+<p>The Morse signal provided the intended path to the maintenance console. JavaScript analysis made that path reproducible and exposed an alternative way of reading the service flag. The second half then demonstrated a much more consequential mistake: <strong>using data affected by a prototype-pollutable merge in an authorization decision</strong>.</p>
+<p>For an application handling untrusted JSON, the defensive lesson is to validate configuration against an explicit schema, reject dangerous property names such as <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code>, avoid unsafe recursive merges, and evaluate administrative privileges from explicit server-controlled session properties—not from inherited object properties. Configuration and authorization should be separate trust domains.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
