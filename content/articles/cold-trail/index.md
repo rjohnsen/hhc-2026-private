@@ -31,6 +31,10 @@ showReadingTime = true
 > Five completed challenges before this console opens, and hear the whole case before touching an alert. That's my safety bell. Yes, I ring it myself. Frequently.
 > 
 > Sort the real alerts from the noise, piece the timeline together, and tell me who did what, and when. No pressure! Except all the pressure.
+>
+> Still in the belfry? Don't try to answer every bell at once. Find the first one that rang.
+> 
+> Then follow whoever it was ringing about. Every alert after that is just an echo. Ding-dong. Sorry. Nervous chime.
 
 ## Solution
 
