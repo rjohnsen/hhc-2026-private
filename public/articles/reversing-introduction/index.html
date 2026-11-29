@@ -31,6 +31,8 @@
     
   
   
+    <meta name="description" content="A nine-step reverse engineering investigation: from compiler strings and control flow to a hidden modulo-42 debug menu and an unsafe strcpy.">
+  
   
     <meta name="keywords" content="HHC2026,">
   
@@ -49,10 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/reversing-introduction/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="Reversing Introduction">
-	<meta property="og:description" content="Objective # Difficulty Description 2/5 Poinsettia McMittens in the Grand Gallery is guarding a diagnostic program the dig crew pulled off a console. Find out what it’s really checking, and what it’s hiding. NPC mission statement # Careful, darling, you’re standing in my light. Poinsettia McMittens. Yes, that one. They’ve put me in charge of this stretch of the dig, which is only fair.
-I’ve been studying this glyph between poses. Something here is rising upward. Naturally, I related to it at once. The rest is taking a little longer.
-The crew pulled a program off a console down here. It calls itself a “Hardware diagnostic program,” and its whole job is verifying blocks. The pyramid is made of blocks, and it grows every day. Something inspects each new one before it goes on. Like a stylist: nothing leaves without approval.
-Work through it step by step, it’ll show you the way. Then come back and tell me all about it. I’ll point you to your next stop. I’m very good at pointing.">
+	<meta property="og:description" content="Tracing a hidden debug path in a Linux binary and identifying a stack-based buffer overflow with Ghidra.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -63,10 +62,7 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Reversing Introduction">
-	<meta name="twitter:description" content="Objective # Difficulty Description 2/5 Poinsettia McMittens in the Grand Gallery is guarding a diagnostic program the dig crew pulled off a console. Find out what it’s really checking, and what it’s hiding. NPC mission statement # Careful, darling, you’re standing in my light. Poinsettia McMittens. Yes, that one. They’ve put me in charge of this stretch of the dig, which is only fair.
-I’ve been studying this glyph between poses. Something here is rising upward. Naturally, I related to it at once. The rest is taking a little longer.
-The crew pulled a program off a console down here. It calls itself a “Hardware diagnostic program,” and its whole job is verifying blocks. The pyramid is made of blocks, and it grows every day. Something inspects each new one before it goes on. Like a stylist: nothing leaves without approval.
-Work through it step by step, it’ll show you the way. Then come back and tell me all about it. I’ll point you to your next stop. I’m very good at pointing.">
+	<meta name="twitter:description" content="Tracing a hidden debug path in a Linux binary and identifying a stack-based buffer overflow with Ghidra.">
 
   
   
@@ -371,7 +367,7 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
     "articleSection": "Articles",
     "name": "Reversing Introduction",
     "headline": "Reversing Introduction",
-    
+    "description": "Tracing a hidden debug path in a Linux binary and identifying a stack-based buffer overflow with Ghidra.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/reversing-introduction/",
     "author" : {
@@ -387,7 +383,7 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/reversing-introduction/",
-    "wordCount":  329 
+    "wordCount":  2084 
   }]
   </script>
 
@@ -702,7 +698,7 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-29T13:49:58&#43;01:00">November 29, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>329 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-11-29T13:49:58&#43;01:00">November 29, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2084 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
     
 
     
@@ -795,6 +791,7 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
+    <li><a href="#references">References</a></li>
   </ul>
 </nav>
   </div>
@@ -818,6 +815,7 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
+    <li><a href="#references">References</a></li>
   </ul>
 </nav>
   </div>
@@ -893,7 +891,9 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
+<p>The diagnostic program looked ordinary enough. Its visible menu offered system information, a hardware scan, and an exit option. Poinsettia&rsquo;s description, however, suggested that the program was inspecting something more than hardware.</p>
+<p>The task was to work through nine guided questions in the <strong>Ghidra Binary Analysis Learning Platform</strong>. The objective was not to exploit the program, but to reconstruct its control flow and identify the vulnerability hidden behind an undocumented menu path.</p>
+<p>I used the platform&rsquo;s <strong>Strings</strong> and <strong>Decompilation</strong> views for the guided investigation. I also downloaded the executable and provided it to ChatGPT for a separate static-analysis cross-check. That early analysis suggested a hidden debug branch and an unsafe copy, but those were leads to validate against the binary and Ghidra output, not conclusions to accept on trust.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -905,6 +905,39 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
     
 </h3>
 
+<h4 class="relative group">Step 1 — Identify the compiler and target platform
+    <div id="step-1--identify-the-compiler-and-target-platform" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-1--identify-the-compiler-and-target-platform" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I started with the <strong>Strings</strong> tab. Alongside menu text and standard C library functions, one string identified the compiler build:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Strings tab showing the GCC build string and other embedded strings"
+    src="/images/reversing-introduction-2.png"
+    ></figure>
+</p>
+<p>The string points to <strong>GCC 9.4.0</strong>, packaged for Ubuntu 20.04. It is useful build evidence, although a compiler string alone is not proof of the environment where a binary was executed.</p>
+<p>The downloaded executable provides an independent way to identify its format. I examined it statically with <code>file</code> and <code>readelf</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>file challenge_binary
+</span></span><span style="display:flex;"><span>readelf -h challenge_binary
+</span></span><span style="display:flex;"><span>strings -a challenge_binary | grep <span style="color:#e6db74">&#39;GCC:&#39;</span></span></span></code></pre></div></div>
+<p>The relevant results were:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ELF 32-bit LSB executable, Intel i386, dynamically linked, not stripped
+</span></span><span style="display:flex;"><span>Type:       EXEC (Executable file)
+</span></span><span style="display:flex;"><span>Machine:    Intel 80386
+</span></span><span style="display:flex;"><span>Entry point address: 0x08049120</span></span></code></pre></div></div>
+<p>So we were dealing with a <strong>32-bit Linux ELF executable</strong>, with symbols still present. That last detail made navigation considerably easier: the function names were already available instead of requiring us to assign them manually.</p>
+<p><strong>Step 1 answer:</strong> <code>GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0</code></p>
+
 <h3 class="relative group">Investigation
     <div id="investigation" class="anchor"></div>
     
@@ -915,6 +948,323 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
     
 </h3>
 
+<h4 class="relative group">Step 2 — Follow user input from <code>main</code>
+    <div id="step-2--follow-user-input-from-main" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-2--follow-user-input-from-main" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The second question asked which function processes the user&rsquo;s menu selection. I selected <code>main</code> in the Decompilation tab and focused on the input-handling sequence:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#a6e22e">fgets</span>(local_24, <span style="color:#ae81ff">0x10</span>, stdin);
+</span></span><span style="display:flex;"><span>local_14 <span style="color:#f92672">=</span> <span style="color:#a6e22e">atoi</span>(local_24);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">func_choice</span>(local_14);</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Ghidra decompilation of main and the corresponding assembly"
+    src="/images/reversing-introduction-4.png"
+    ></figure>
+</p>
+<p>The sequence is straightforward:</p>
+<ol>
+<li><code>fgets</code> reads a line of text from standard input.</li>
+<li><code>atoi</code> interprets that text as an integer.</li>
+<li><code>func_choice</code> receives the integer and decides what to do with it.</li>
+</ol>
+<p>In other words:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>stdin → fgets() → atoi() → func_choice()</span></span></code></pre></div></div>
+<p>There is a useful technical distinction here. The exercise refers to <code>main</code> as the entry point, but the ELF header gives the executable&rsquo;s actual entry address as <code>0x08049120</code> (the startup routine, <code>_start</code>). <code>main</code> is the application-level entry point invoked through the C runtime. They are not the same thing.</p>
+<p><strong>Step 2 answer:</strong> <code>func_choice</code></p>
+
+<h4 class="relative group">Step 3 — Trace the control flow
+    <div id="step-3--trace-the-control-flow" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-3--trace-the-control-flow" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I then opened <code>func_choice</code>. This was the first indication that the displayed menu did not tell the whole story.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Ghidra decompilation of func_choice"
+    src="/images/reversing-introduction-5.png"
+    ></figure>
+</p>
+<p>The relevant part of the function can be reduced to:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (param_1 <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>    iVar1 <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>    iVar1 <span style="color:#f92672">=</span> <span style="color:#a6e22e">func_math_operation</span>(param_1);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (iVar1 <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">func_debug</span>();
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (iVar1 <span style="color:#f92672">==</span> <span style="color:#ae81ff">1</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">func_information</span>();
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (iVar1 <span style="color:#f92672">==</span> <span style="color:#ae81ff">2</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">func_scan_hw_changes</span>();
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">puts</span>(<span style="color:#e6db74">&#34;Invalid choice. Terminating.&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>Rather than comparing the supplied menu number directly, the program first calls <code>func_math_operation</code>. The return value, not the original input, controls which branch is taken.</p>
+<p>That meant the next step was to inspect the helper function itself.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">func_math_operation</span>(<span style="color:#66d9ef">int</span> param_1)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> param_1 <span style="color:#f92672">%</span> <span style="color:#ae81ff">0x2a</span>;
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Ghidra decompilation of func_math_operation and optimized assembly"
+    src="/images/reversing-introduction-7.png"
+    ></figure>
+</p>
+<p>The <code>%</code> operator is <strong>modulo</strong>: it returns the remainder after integer division. In decimal, <code>0x2a</code> is <code>42</code>, so the function is equivalent to:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">func_math_operation</span>(<span style="color:#66d9ef">int</span> value)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> value <span style="color:#f92672">%</span> <span style="color:#ae81ff">42</span>;
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The assembly is more elaborate than the C code. It includes an <code>imul</code> with the constant <code>0x30c30c31</code>, followed by arithmetic shifts and subtraction. This is a compiler optimization for division by a constant, sometimes called <em>division by an invariant integer</em>. Ghidra reconstructs those instructions as the much simpler <code>% 0x2a</code> expression.</p>
+<p><strong>Step 3 answer:</strong> <code>modulo</code></p>
+
+<h4 class="relative group">Step 4 — Recover the secret number
+    <div id="step-4--recover-the-secret-number" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-4--recover-the-secret-number" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The previous function also answers the next question. The divisor is <code>0x2a</code>, or <strong>42</strong> in decimal.</p>
+<p>What matters is not whether the entered number equals 42, but whether the remainder is zero:</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: right">Input</th>
+					<th style="text-align: right"><code>input % 42</code></th>
+					<th>Observed branch in <code>func_choice</code></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right"><code>1</code></td>
+					<td style="text-align: right"><code>1</code></td>
+					<td><code>func_information</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><code>2</code></td>
+					<td style="text-align: right"><code>2</code></td>
+					<td><code>func_scan_hw_changes</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><code>42</code></td>
+					<td style="text-align: right"><code>0</code></td>
+					<td><code>func_debug</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><code>43</code></td>
+					<td style="text-align: right"><code>1</code></td>
+					<td><code>func_information</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><code>84</code></td>
+					<td style="text-align: right"><code>0</code></td>
+					<td><code>func_debug</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The zero input is a special case: <code>func_choice</code> handles <code>0</code> <strong>before</strong> calling the helper, so the ordinary exit option does not activate debug mode. Other non-zero multiples of 42 satisfy the condition.</p>
+<p>This is obscurity, not authentication. The path is absent from the menu, but its trigger is plainly recoverable from the executable.</p>
+<p><strong>Step 4 answer:</strong> <code>42</code></p>
+
+<h4 class="relative group">Step 5 — Discover the undocumented debug path
+    <div id="step-5--discover-the-undocumented-debug-path" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-5--discover-the-undocumented-debug-path" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The branch for a zero remainder contains the function call:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (iVar1 <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">func_debug</span>();
+</span></span><span style="display:flex;"><span>    iVar1 <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The corresponding assembly makes the decision explicit:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">08049522:</span> <span style="color:#a6e22e">cmp</span>  <span style="color:#66d9ef">DWORD</span> <span style="color:#66d9ef">PTR</span> [<span style="color:#66d9ef">ebp-0xc</span>],<span style="color:#ae81ff">0x0</span>
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">08049526:</span> <span style="color:#a6e22e">jne</span>  <span style="color:#ae81ff">08049534</span>
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">08049528:</span> <span style="color:#a6e22e">call</span> <span style="color:#ae81ff">080493af</span> &lt;<span style="color:#66d9ef">func_debug</span>&gt;</span></span></code></pre></div></div>
+<p>The comparison checks for a zero return value. If the result is not zero, execution jumps past the call. Otherwise, <code>func_debug</code> is invoked.</p>
+<p><strong>Step 5 answer:</strong> <code>func_debug</code></p>
+
+<h4 class="relative group">Step 6 — Follow the debug menu to block verification
+    <div id="step-6--follow-the-debug-menu-to-block-verification" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-6--follow-the-debug-menu-to-block-verification" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Opening <code>func_debug</code> exposed a second menu that was not advertised by the original program:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Debug mode activated.
+</span></span><span style="display:flex;"><span>1. Information
+</span></span><span style="display:flex;"><span>2. Block Verification
+</span></span><span style="display:flex;"><span>0. Exit</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Decompiled debug menu with the call to func_block_verification"
+    src="/images/reversing-introduction-10.png"
+    ></figure>
+</p>
+<p>The decompiled branch for option 2 is:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (local_10 <span style="color:#f92672">==</span> <span style="color:#ae81ff">1</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">func_information</span>();
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (local_10 <span style="color:#f92672">==</span> <span style="color:#ae81ff">2</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">func_block_verification</span>();
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (local_10 <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">puts</span>(<span style="color:#e6db74">&#34;Exiting debug mode.&#34;</span>);
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">puts</span>(<span style="color:#e6db74">&#34;Invalid choice. Exiting debug mode.&#34;</span>);
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The assembly confirms the call target at <code>0x08049482</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">08049482:</span> <span style="color:#a6e22e">call</span> <span style="color:#ae81ff">08049309</span> &lt;<span style="color:#66d9ef">func_block_verification</span>&gt;</span></span></code></pre></div></div>
+<p>We now had a complete, evidence-backed route from the normal menu to an otherwise hidden operation:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>main()
+</span></span><span style="display:flex;"><span>  └── func_choice(input)
+</span></span><span style="display:flex;"><span>        └── func_math_operation(input)  →  input % 42
+</span></span><span style="display:flex;"><span>              └── remainder == 0, input != 0
+</span></span><span style="display:flex;"><span>                    └── func_debug()
+</span></span><span style="display:flex;"><span>                          └── option 2
+</span></span><span style="display:flex;"><span>                                └── func_block_verification()</span></span></code></pre></div></div>
+<p>The important finding was not just the function&rsquo;s name. We had established <strong>reachability</strong>: an ordinary user could select a non-zero multiple of 42 in the visible menu, enter debug mode, and then select block verification.</p>
+<p><strong>Step 6 answer:</strong> <code>func_block_verification</code></p>
+
+<h4 class="relative group">Step 7 — Compare the buffers
+    <div id="step-7--compare-the-buffers" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-7--compare-the-buffers" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>I opened <code>func_block_verification</code>, where Ghidra revealed two local character arrays:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">char</span> local_28c[<span style="color:#ae81ff">512</span>];
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">char</span> local_8c[<span style="color:#ae81ff">132</span>];</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Ghidra decompilation of func_block_verification showing both buffer sizes"
+    src="/images/reversing-introduction-12.png"
+    ></figure>
+</p>
+<p>The larger buffer has capacity for <strong>512 bytes</strong>; the smaller one has capacity for <strong>132 bytes</strong>.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#a6e22e">fgets</span>(local_28c, <span style="color:#ae81ff">0x200</span>, stdin);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">strcpy</span>(local_8c, local_28c);</span></span></code></pre></div></div>
+<p>The <code>0x200</code> passed to <code>fgets</code> is 512 in decimal. With a valid 512-byte source buffer, <code>fgets</code> stores at most <strong>511 data bytes plus a terminating NUL byte</strong>. So the input read is bounded by the source buffer&rsquo;s size.</p>
+<p>However, the next line moves the data to a much smaller destination. The input limit applies to the source buffer; it does not automatically make subsequent copies safe.</p>
+<p><strong>Step 7 answer:</strong> <code>512</code></p>
+
+<h4 class="relative group">Step 8 — Identify the unsafe operation
+    <div id="step-8--identify-the-unsafe-operation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-8--identify-the-unsafe-operation" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The unsafe function is <code>strcpy</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#a6e22e">strcpy</span>(local_8c, local_28c);</span></span></code></pre></div></div>
+<p>Its job is to copy bytes, including the terminating NUL, until the source string ends. It has <strong>no destination-length parameter</strong>. Nothing in this code prevents a string of several hundred bytes from being copied into the 132-byte destination.</p>
+<p>The two calls are visible in the disassembly:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">0804934</span>c: <span style="color:#a6e22e">call</span> <span style="color:#ae81ff">080490c0</span> &lt;<span style="color:#66d9ef">fgets@plt</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">...</span>
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">08049365:</span> <span style="color:#a6e22e">call</span> <span style="color:#ae81ff">080490e0</span> &lt;<span style="color:#66d9ef">strcpy@plt</span>&gt;</span></span></code></pre></div></div>
+<p>The exact PLT addresses are useful when cross-checking the static analysis, but the security issue is apparent even without assembly: the amount copied is controlled by the source string&rsquo;s length, not the destination buffer&rsquo;s capacity.</p>
+<p><strong>Step 8 answer:</strong> <code>strcpy</code></p>
+
+<h4 class="relative group">Step 9 — Understand the overflow
+    <div id="step-9--understand-the-overflow" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#step-9--understand-the-overflow" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The final question asked for the destination buffer&rsquo;s size. Ghidra showed <code>char local_8c[132]</code>, so the answer was <strong>132</strong>.</p>
+<p>The vulnerable operation is a <strong>stack-based buffer overflow (CWE-121)</strong>, caused by a copy without adequate bounds checking (CWE-120).</p>
+<p>A destination of 132 bytes can safely store a C string containing at most <strong>131 non-NUL bytes</strong>, because the terminating <code>\0</code> also needs space. A source string of 132 data bytes already overflows the destination by at least one byte when <code>strcpy</code> writes the terminator.</p>
+<p>This is easy to miss if we compare buffer declarations alone. The issue is not simply that 512 is greater than 132. It is that the program <strong>accepts strings longer than the destination can hold and performs the copy without checking their length</strong>.</p>
+<p>For additional verification, I examined the function&rsquo;s stack-relative addresses in the assembly. The destination starts at <code>[ebp-0x88]</code>. The function also saves <code>EBX</code> and uses a conventional 32-bit stack frame. This yields the following layout for this particular build:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Offset from local_8c     Stack content
+</span></span><span style="display:flex;"><span>--------------------     ---------------------------------
+</span></span><span style="display:flex;"><span>0–131                    local_8c[132]  (destination)
+</span></span><span style="display:flex;"><span>132–135                  saved EBX
+</span></span><span style="display:flex;"><span>136–139                  saved EBP
+</span></span><span style="display:flex;"><span>140–143                  saved return address (EIP)</span></span></code></pre></div></div>
+<p>This is a <strong>static stack-layout calculation</strong>, not a demonstrated exploit. It indicates where a sufficiently long copy could write, but whether control-flow hijacking succeeds depends on the runtime environment and applicable mitigations.</p>
+<p>A quick static protection check also showed:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Property</th>
+					<th>Evidence from the binary</th>
+					<th>Relevance</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>32-bit executable</td>
+					<td>ELF <code>EXEC</code>, i386</td>
+					<td>4-byte saved return address</td>
+			</tr>
+			<tr>
+					<td>Non-PIE executable</td>
+					<td>ELF type <code>EXEC</code></td>
+					<td>Main executable has fixed link-time virtual addresses</td>
+			</tr>
+			<tr>
+					<td>No observed stack canary</td>
+					<td>No <code>__stack_chk_fail</code> import</td>
+					<td>No evidence of compiler-inserted canary protection in this binary</td>
+			</tr>
+			<tr>
+					<td>Executable stack request</td>
+					<td><code>GNU_STACK</code> is <code>RWE</code></td>
+					<td>Stack is marked executable in the ELF program headers</td>
+			</tr>
+			<tr>
+					<td>Partial RELRO</td>
+					<td><code>GNU_RELRO</code> present, no <code>BIND_NOW</code></td>
+					<td>Dynamic linking is not fully RELRO-protected</td>
+			</tr>
+	</tbody>
+</table>
+<p>These observations make the binary interesting for a subsequent exploitation exercise, but <strong>none of them alone proves a working exploit</strong>. This introductory challenge only required identification of the vulnerable code path.</p>
+<p><strong>Step 9 answer:</strong> <code>132</code></p>
+
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
     
@@ -924,6 +1274,75 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
     </span>
     
 </h3>
+<p>All nine questions were accepted by the Ghidra learning platform, which displayed <strong>Challenge Complete — 9/9 steps completed</strong>. The challenge also indicated that completion had been submitted to the player&rsquo;s badge.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Challenge Complete screen showing all nine steps completed"
+    src="/images/reversing-introduction-17.png"
+    ></figure>
+</p>
+<p>For reference, the accepted answers were:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Step</th>
+					<th>Question focus</th>
+					<th>Answer</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>Compiler build string</td>
+					<td><code>GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0</code></td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>Function handling the user&rsquo;s choice</td>
+					<td><code>func_choice</code></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>Mathematical operation</td>
+					<td><code>modulo</code></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Secret number</td>
+					<td><code>42</code></td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>Hidden debug function</td>
+					<td><code>func_debug</code></td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>Function reached through debug option 2</td>
+					<td><code>func_block_verification</code></td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>Largest buffer</td>
+					<td><code>512</code></td>
+			</tr>
+			<tr>
+					<td>8</td>
+					<td>Unsafe copying function</td>
+					<td><code>strcpy</code></td>
+			</tr>
+			<tr>
+					<td>9</td>
+					<td>Destination buffer</td>
+					<td><code>132</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The analysis established two separate problems. First, a debug feature was reachable through an undocumented, predictable menu condition. Second, that feature exposed a function that copied attacker-controlled input into an undersized stack buffer. The first problem made the second reachable; the second created the memory-safety vulnerability.</p>
+<p>One additional finding deserves a note: the binary contains a function named <code>func_trampoline</code> with a <code>jmp esp</code> instruction at <code>0x08049298</code>. This was <strong>not required to complete Reversing Introduction</strong>, and I did not execute an exploit against the binary here. Its presence is nevertheless worth recording for the follow-on <strong>Buffer Overflow</strong> challenge mentioned by Poinsettia.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
@@ -939,6 +1358,21 @@ Work through it step by step, it’ll show you the way. Then come back and tell 
 <p>And because you&rsquo;ve been so useful, I&rsquo;ve finished reading our glyph. It says: &ldquo;The vessel is released from the frozen ground and launched into the heavens.&rdquo; A grand exit. I approve. I&rsquo;ve recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen&rsquo;s Chamber.</p>
 <p>The diagnostic&rsquo;s still sulking on my bench, verifying blocks. It isn&rsquo;t used to being outshone. Ginger&rsquo;s waiting for you, darling. Off you go!</p>
 </blockquote>
+<h2 class="relative group">References
+    <div id="references" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#references" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/121.html"  target="_blank" rel="noreferrer">MITRE CWE-121: Stack-based Buffer Overflow</a></li>
+<li><a href="https://cwe.mitre.org/data/definitions/120.html"  target="_blank" rel="noreferrer">MITRE CWE-120: Buffer Copy without Checking Size of Input</a></li>
+<li><a href="https://github.com/NationalSecurityAgency/ghidra"  target="_blank" rel="noreferrer">Ghidra — NSA&rsquo;s software reverse engineering framework</a></li>
+</ul>
+
           
           
           
