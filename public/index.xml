@@ -7,7 +7,17 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Fri, 27 Nov 2026 14:43:36 +0100</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Nov 2026 11:16:11 +0100</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Cold Trail</title>
+      <link>http://localhost:1313/articles/cold-trail/</link>
+      <pubDate>Sun, 29 Nov 2026 11:16:11 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/cold-trail/</guid>
+      <description>&lt;p&gt;&lt;figure&gt;&lt;img&#xA;    class=&#34;my-0 rounded-md&#34;&#xA;    loading=&#34;lazy&#34;&#xA;    decoding=&#34;async&#34;&#xA;    fetchpriority=&#34;low&#34;&#xA;    alt=&#34;Bow Ninecandy&#34;&#xA;    src=&#34;http://localhost:1313/characters/cold-trail-bowninecandle.png&#34;&#xA;    &gt;&lt;/figure&gt;&#xA;&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Objective&#xA;    &lt;div id=&#34;objective&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#objective&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Difficulty&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Description&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;2/5&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Bow Ninecandle in the Antechamber has a security console full of red alerts. Sort the real ones from the noise, piece together who did what, and enter your answer in your badge. The console opens after five completed challenges and a full chat with Bow.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;NPC mission statement&#xA;    &lt;div id=&#34;npc-mission-statement&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#npc-mission-statement&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;blockquote&gt;&lt;p&gt;Bow Ninecandle here, and this security console has me seeing red. Literally. It&amp;rsquo;s all red alerts.&lt;/p&gt;&#xA;&lt;p&gt;Every alert is a little alarm bell, and together they&amp;rsquo;re a whole belfry. I&amp;rsquo;m be-ringing my wits&amp;rsquo; end.&lt;/p&gt;&#xA;&lt;p&gt;Somebody&amp;rsquo;s been poking around the systems behind this console: storage, services, accounts. Somebody who didn&amp;rsquo;t wipe their boots.&lt;/p&gt;&#xA;&lt;p&gt;Five completed challenges before this console opens, and hear the whole case before touching an alert. That&amp;rsquo;s my safety bell. Yes, I ring it myself. Frequently.&lt;/p&gt;&#xA;&lt;p&gt;Sort the real alerts from the noise, piece the timeline together, and tell me who did what, and when. No pressure! Except all the pressure.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
     
     <item>
       <title>5n4ck3y</title>
