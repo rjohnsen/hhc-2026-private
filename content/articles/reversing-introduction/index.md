@@ -44,11 +44,19 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 ### Final result
 
+
 <!-- Explain the answer and how it was verified -->
 
 ## NPC closing words
 
-> Insert the NPC's closing dialogue after completing the challenge.
+> Oh, well done! You found the secret debug mode and the spot where block verification copies input without checking its size. I'd have found it too, of course. Between appointments.
+> 
+> Your next stop is Ginger Breddie in the Subterranean Chamber. Same program, one step further. Bring your notes, and do mention you met me.
+> 
+> And because you've been so useful, I've finished reading our glyph. It says: "The vessel is released from the frozen ground and launched into the heavens." A grand exit. I approve. I've recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen's Chamber.
+> 
+> The diagnostic's still sulking on my bench, verifying blocks. It isn't used to being outshone. Ginger's waiting for you, darling. Off you go!
+>
 
 <!-- Optional: ## Hints -->
 <!-- Optional: ## Extras -->
