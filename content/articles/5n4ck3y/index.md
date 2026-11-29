@@ -50,7 +50,13 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 ## NPC closing words
 
-> Insert the NPC's closing dialogue after completing the challenge.
+> Well, look at that. A successful vend. Curiosity, confusion, Morse code, and a polluted prototype, all for a snack.
+> 
+> Case closed. Productive afternoon.
+> 
+> Snack secured. And while you worked, I finally cracked the glyph. It reads: "Beneath the mountain, the winter vessel is locked away." I've recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen's Chamber.
+> 
+> The machine's behaving. I'm keeping the maintenance key in my pocket. Trust is earned, especially by appliances.
 
 <!-- Optional: ## Hints -->
 <!-- Optional: ## Extras -->
