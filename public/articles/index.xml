@@ -7,7 +7,17 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Sun, 29 Nov 2026 13:49:58 +0100</lastBuildDate><atom:link href="http://localhost:1313/articles/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Nov 2026 14:38:26 +0100</lastBuildDate><atom:link href="http://localhost:1313/articles/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Race Condition</title>
+      <link>http://localhost:1313/articles/race-condition/</link>
+      <pubDate>Sun, 29 Nov 2026 14:38:26 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/race-condition/</guid>
+      <description>&lt;p&gt;&lt;figure&gt;&lt;img&#xA;    class=&#34;my-0 rounded-md&#34;&#xA;    loading=&#34;lazy&#34;&#xA;    decoding=&#34;async&#34;&#xA;    fetchpriority=&#34;low&#34;&#xA;    alt=&#34;Rose Mold&#34;&#xA;    src=&#34;http://localhost:1313/characters/race-condition-rosemold.png&#34;&#xA;    &gt;&lt;/figure&gt;&#xA;&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Objective&#xA;    &lt;div id=&#34;objective&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#objective&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Difficulty&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Description&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;2/5&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Rose Mold in the King&amp;rsquo;s Chamber found a decryptor that opens four files and refuses the fifth. Make it open the fifth, and enter the secret word inside in your badge.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;NPC mission statement&#xA;    &lt;div id=&#34;npc-mission-statement&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#npc-mission-statement&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;blockquote&gt;&lt;p&gt;Ugh. Rose Mold. Don&amp;rsquo;t make it weird. I&amp;rsquo;ve been studying this nearby glyph. Stars, somebody getting a big head, maybe. That&amp;rsquo;s my vague idea. Don&amp;rsquo;t quote me yet.&#xA;&#xA;Found a &amp;ldquo;Santa Secure Decryptor&amp;rdquo; down here. Four files it&amp;rsquo;ll open. A fifth one it swears it&amp;rsquo;s never heard of. Suuuure.&lt;/p&gt;&#xA;&lt;p&gt;Figure out why it&amp;rsquo;s lying, and bring me the word it&amp;rsquo;s hiding. You&amp;rsquo;ve got that n00b-who-might-not-be-a-n00b energy. Prove it, bub.&lt;/p&gt;&#xA;&lt;p&gt;Come back when you&amp;rsquo;ve got it. Then maybe I&amp;rsquo;ll tell you what the glyph says. Maybe.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
     
     <item>
       <title>Reversing Introduction</title>
