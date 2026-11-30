@@ -15,8 +15,8 @@
 
   
   
-    <title>3d Jigsaw Pyramid &middot; Holiday Hack Challenge 2026</title>
-    <meta name="title" content="3d Jigsaw Pyramid &middot; Holiday Hack Challenge 2026">
+    <title>3D Jigsaw Pyramid &middot; Holiday Hack Challenge 2026</title>
+    <meta name="title" content="3D Jigsaw Pyramid &middot; Holiday Hack Challenge 2026">
   
 
   
@@ -30,6 +30,8 @@
   
     
   
+  
+    <meta name="description" content="The ninth pyramid cannot be solved within the timer by hand. The client, however, contains both an automatic builder and everything needed to sign a result the server will accept.">
   
   
     <meta name="keywords" content="HHC2026,">
@@ -48,12 +50,8 @@
   
   <meta property="og:url" content="http://localhost:1313/articles/3d-jigsaw-pyramid/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
-	<meta property="og:title" content="3d Jigsaw Pyramid">
-	<meta property="og:description" content="Objective # Difficulty Description 2/5 Eve Snowshoes in the Subterranean Chamber is building the pyramid’s scale model, all nine layers of it. The last layer’s timer isn’t fair. Help finish it anyway. NPC mission statement # Greetings, fellow adventurer! Eve Snowshoes here, expedition lead of this chamber! I’ve been studying this nearby glyph, comrade. There may be an artifact and an opening in it, but I haven’t quite cracked the inscription yet.
-Look here, chief: a scale model of the pyramid, block by block, with a puzzle for every size up to nine layers.
-The small ones are a jolly jaunt. Level nine has a timer so tight that no explorer alive could stack it in time.
-Yet the model does accept a winning result, if you can convince it one arrived honestly. I simply must see the finished model. Onward!
-Report back when it’s done, comrade, and I’ll crack this inscription for the expedition log!">
+	<meta property="og:title" content="3D Jigsaw Pyramid">
+	<meta property="og:description" content="Completing the impossible ninth pyramid by tracing a hidden client-side builder, recovering an exposed HMAC key, and forging a plausible signed result.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -63,12 +61,8 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
 
   
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="3d Jigsaw Pyramid">
-	<meta name="twitter:description" content="Objective # Difficulty Description 2/5 Eve Snowshoes in the Subterranean Chamber is building the pyramid’s scale model, all nine layers of it. The last layer’s timer isn’t fair. Help finish it anyway. NPC mission statement # Greetings, fellow adventurer! Eve Snowshoes here, expedition lead of this chamber! I’ve been studying this nearby glyph, comrade. There may be an artifact and an opening in it, but I haven’t quite cracked the inscription yet.
-Look here, chief: a scale model of the pyramid, block by block, with a puzzle for every size up to nine layers.
-The small ones are a jolly jaunt. Level nine has a timer so tight that no explorer alive could stack it in time.
-Yet the model does accept a winning result, if you can convince it one arrived honestly. I simply must see the finished model. Onward!
-Report back when it’s done, comrade, and I’ll crack this inscription for the expedition log!">
+	<meta name="twitter:title" content="3D Jigsaw Pyramid">
+	<meta name="twitter:description" content="Completing the impossible ninth pyramid by tracing a hidden client-side builder, recovering an exposed HMAC key, and forging a plausible signed result.">
 
   
   
@@ -371,9 +365,9 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     "@context": "https://schema.org",
     "@type": "Article",
     "articleSection": "Articles",
-    "name": "3d Jigsaw Pyramid",
-    "headline": "3d Jigsaw Pyramid",
-    
+    "name": "3D Jigsaw Pyramid",
+    "headline": "3D Jigsaw Pyramid",
+    "description": "Completing the impossible ninth pyramid by tracing a hidden client-side builder, recovering an exposed HMAC key, and forging a plausible signed result.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/3d-jigsaw-pyramid/",
     "author" : {
@@ -389,7 +383,7 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/3d-jigsaw-pyramid/",
-    "wordCount":  286 
+    "wordCount":  1256 
   }]
   </script>
 
@@ -652,7 +646,7 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     <header id="single_header" class="mt-5 max-w-prose">
       
       <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        3d Jigsaw Pyramid
+        3D Jigsaw Pyramid
       </h1>
       <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
         
@@ -704,7 +698,7 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-30T09:25:03&#43;01:00">November 30, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>286 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-11-30T09:25:03&#43;01:00">November 30, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1256 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">6 mins</span>
     
 
     
@@ -792,7 +786,11 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     <li><a href="#solution">Solution</a>
       <ul>
         <li><a href="#initial-observations">Initial observations</a></li>
-        <li><a href="#investigation">Investigation</a></li>
+        <li><a href="#recovering-the-original-client-source">Recovering the original client source</a></li>
+        <li><a href="#finding-the-hidden-builder">Finding the hidden builder</a></li>
+        <li><a href="#tracing-the-result-submission">Tracing the result submission</a></li>
+        <li><a href="#establishing-the-accepted-time-window">Establishing the accepted time window</a></li>
+        <li><a href="#creating-a-plausible-signed-result">Creating a plausible signed result</a></li>
         <li><a href="#final-result">Final result</a></li>
       </ul>
     </li>
@@ -815,7 +813,11 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     <li><a href="#solution">Solution</a>
       <ul>
         <li><a href="#initial-observations">Initial observations</a></li>
-        <li><a href="#investigation">Investigation</a></li>
+        <li><a href="#recovering-the-original-client-source">Recovering the original client source</a></li>
+        <li><a href="#finding-the-hidden-builder">Finding the hidden builder</a></li>
+        <li><a href="#tracing-the-result-submission">Tracing the result submission</a></li>
+        <li><a href="#establishing-the-accepted-time-window">Establishing the accepted time window</a></li>
+        <li><a href="#creating-a-plausible-signed-result">Creating a plausible signed result</a></li>
         <li><a href="#final-result">Final result</a></li>
       </ul>
     </li>
@@ -843,7 +845,7 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Eve Snowshows"
+    alt="Eve Snowshoes"
     src="/characters/3d-jigsaw-pyramid-evesnowshoes.png"
     ></figure>
 </p>
@@ -896,7 +898,8 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
+<p>The game looks like a spatial puzzle, but Eve&rsquo;s wording points elsewhere. The important part is not only to finish the pyramid. The result must also arrive in a form the application considers honest.</p>
+<p>That distinction shaped the investigation. I treated the rendered model, the elapsed time, and the submitted result as separate claims and traced how each one was produced.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -907,16 +910,223 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     </span>
     
 </h3>
+<p>The game scatters numbered cubes around a translucent pyramid. A cube marked <code>1</code> belongs on the bottom floor, <code>2</code> belongs on the next floor, and so on. The controls allow a selected cube to be moved horizontally, raised, lowered, or returned outside the pyramid.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The initial four-floor puzzle with numbered cubes and an active timer."
+    src="/images/3d-jigsaw-puzzle-1.png"
+    ></figure>
+</p>
+<p>The interface says that there are ten seconds per block, but the implementation is more restrictive. The timer is calculated as five seconds per cube:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">blockCount</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">pieceMeshes</span>.<span style="color:#a6e22e">length</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">timeoutSeconds</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">blockCount</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">5</span>;</span></span></code></pre></div></div>
+<p>A nine-floor pyramid contains the sum of the square floor sizes:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><msup><mi>n</mi><mn>2</mn></msup><mo>=</mo><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mo>⋯</mo><mo>+</mo><msup><mn>9</mn><mn>2</mn></msup><mo>=</mo><mn>285</mn></mrow><annotation encoding="application/x-tex">
+\sum_{n=1}^{9} n^2 = 1^2 + 2^2 + \cdots + 9^2 = 285
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.0682em;vertical-align:-1.2671em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord">9</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">285</span></span></span></span></span>
+<p>The resulting limit is therefore:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>285</mn><mo>×</mo><mn>5</mn><mtext> seconds</mtext><mo>=</mo><mn>1425</mn><mtext> seconds</mtext></mrow><annotation encoding="application/x-tex">
+285 \times 5\text{ seconds} = 1425\text{ seconds}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">285</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">5</span><span class="mord text"><span class="mord"> seconds</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">1425</span><span class="mord text"><span class="mord"> seconds</span></span></span></span></span></span>
+<p>That is 23 minutes and 45 seconds for 285 individually positioned cubes. The timer is not merely inconvenient. It is the constraint the challenge expects us to bypass.</p>
 
-<h3 class="relative group">Investigation
-    <div id="investigation" class="anchor"></div>
+<h3 class="relative group">Recovering the original client source
+    <div id="recovering-the-original-client-source" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#investigation" aria-label="Anchor">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#recovering-the-original-client-source" aria-label="Anchor">#</a>
     </span>
     
 </h3>
+<p>The page loads one main JavaScript bundle:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>/dist/game.bundle.js</span></span></code></pre></div></div>
+<p>The final line of that bundle references a source map:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">//# sourceMappingURL=game.bundle.js.map
+</span></span></span></code></pre></div></div>
+<p>The source map contains four original sources, including the application itself:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>webpack://pyramid/./node_modules/three/build/three.core.js
+</span></span><span style="display:flex;"><span>webpack://pyramid/./node_modules/three/build/three.module.js
+</span></span><span style="display:flex;"><span>webpack://pyramid/./node_modules/three/examples/jsm/controls/OrbitControls.js
+</span></span><span style="display:flex;"><span>webpack://pyramid/./game.js</span></span></code></pre></div></div>
+<p>This removed most of the ambiguity introduced by the minified bundle. Instead of guessing from runtime behaviour, I could inspect the original <code>game.js</code> and follow the complete result path.</p>
+
+<h3 class="relative group">Finding the hidden builder
+    <div id="finding-the-hidden-builder" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#finding-the-hidden-builder" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The first useful discovery was an undocumented window event:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>window.<span style="color:#a6e22e">addEventListener</span>(<span style="color:#e6db74">&#34;pyramid-speedrun&#34;</span>, (<span style="color:#a6e22e">event</span>) =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">runSpeedrun</span>(<span style="color:#a6e22e">event</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">detail</span><span style="color:#f92672">?</span>.<span style="color:#a6e22e">levels</span>);
+</span></span><span style="display:flex;"><span>});</span></span></code></pre></div></div>
+<p>Its handler constrains the requested level to the normal range, starts a new game, and schedules an automatic builder:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">runSpeedrun</span>(<span style="color:#a6e22e">levels</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">parsedLevels</span> <span style="color:#f92672">=</span> Number.parseInt(<span style="color:#a6e22e">levels</span>, <span style="color:#ae81ff">10</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">safeLevels</span> <span style="color:#f92672">=</span> Math.<span style="color:#a6e22e">min</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">9</span>,
+</span></span><span style="display:flex;"><span>    Math.<span style="color:#a6e22e">max</span>(<span style="color:#ae81ff">2</span>, Number.isFinite(<span style="color:#a6e22e">parsedLevels</span>) <span style="color:#f92672">?</span> <span style="color:#a6e22e">parsedLevels</span> <span style="color:#f92672">:</span> <span style="color:#ae81ff">4</span>)
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">levelsInput</span>.<span style="color:#a6e22e">value</span> <span style="color:#f92672">=</span> String(<span style="color:#a6e22e">safeLevels</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">startGame</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">requestAnimationFrame</span>(() =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">autoBuildCurrentPyramid</span>();
+</span></span><span style="display:flex;"><span>  });
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p><code>autoBuildCurrentPyramid()</code> does not just change a completion flag. It releases every piece, sorts the cubes by required floor, finds a free slot on the matching floor, places each cube, and finally calls the normal <code>checkWin()</code> function. The rendered model is genuinely complete according to the client&rsquo;s own rules.</p>
+<p>I triggered it from the developer console:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>window.<span style="color:#a6e22e">dispatchEvent</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">CustomEvent</span>(<span style="color:#e6db74">&#34;pyramid-speedrun&#34;</span>, {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">detail</span><span style="color:#f92672">:</span> { <span style="color:#a6e22e">levels</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">9</span> },
+</span></span><span style="display:flex;"><span>  })
+</span></span><span style="display:flex;"><span>);</span></span></code></pre></div></div>
+<p>The result was immediate: all 285 cubes moved into place, the level changed to <code>9</code>, and the timer changed to <code>Done</code>.</p>
+<p>The server still rejected the result:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>cheating is not allowed</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The hidden builder completes level nine, but the server rejects the near-zero elapsed time."
+    src="/images/3d-jigsaw-puzzle-2.png"
+    ></figure>
+</p>
+<p>This was an important boundary. The model was complete, but its completion time was implausibly short. The hidden builder solved the geometry, not the validation.</p>
+
+<h3 class="relative group">Tracing the result submission
+    <div id="tracing-the-result-submission" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tracing-the-result-submission" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The normal win path calculates the elapsed time and posts it to <code>/api/level-result</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">elapsedMs</span> <span style="color:#f92672">=</span> Math.<span style="color:#a6e22e">max</span>(<span style="color:#ae81ff">0</span>, Date.<span style="color:#a6e22e">now</span>() <span style="color:#f92672">-</span> <span style="color:#a6e22e">gameStartMs</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">postLevelResult</span>(<span style="color:#a6e22e">currentLevels</span>, <span style="color:#a6e22e">elapsedMs</span>);</span></span></code></pre></div></div>
+<p>The request contains three client-controlled values:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;level&#34;</span>: <span style="color:#ae81ff">9</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;elapsedMs&#34;</span>: <span style="color:#ae81ff">600000</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;signature&#34;</span>: <span style="color:#e6db74">&#34;&lt;hex-encoded HMAC&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The signature initially looks like the control that should prevent tampering. The client creates an HMAC-SHA256 over the level and elapsed time:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">payload</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">encoder</span>.<span style="color:#a6e22e">encode</span>(<span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">level</span><span style="color:#e6db74">}</span><span style="color:#e6db74">:</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">elapsedMs</span><span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">signatureBuffer</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">crypto</span>.<span style="color:#a6e22e">subtle</span>.<span style="color:#a6e22e">sign</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;HMAC&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">cryptoKey</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">payload</span>
+</span></span><span style="display:flex;"><span>);</span></span></code></pre></div></div>
+<p>The key, however, is embedded in the same public client source:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">RESULT_SIGNING_KEY</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Pr377ySur37hisIsS3cur3&#34;</span>;</span></span></code></pre></div></div>
+<p>An HMAC proves knowledge of a secret. It does not prove where a result came from when the verifier gives that secret to every browser. Once the key is present in client code, any player can sign an arbitrary level and elapsed time.</p>
+
+<h3 class="relative group">Establishing the accepted time window
+    <div id="establishing-the-accepted-time-window" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#establishing-the-accepted-time-window" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>I tested correctly signed level-nine submissions while varying only <code>elapsedMs</code>. Invalid times were rejected before the endpoint checked for the HHC player context. Valid times reached the next validation stage.</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: right"><code>elapsedMs</code></th>
+					<th>Server result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right"><code>569999</code></td>
+					<td><code>cheating is not allowed</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><code>570000</code></td>
+					<td>Passed time validation</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><code>1425000</code></td>
+					<td>Passed time validation</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><code>1425001</code></td>
+					<td><code>time limit exceeded</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The minimum is exactly two seconds per cube:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>285</mn><mo>×</mo><mn>2</mn><mtext> seconds</mtext><mo>=</mo><mn>570000</mn><mtext> ms</mtext></mrow><annotation encoding="application/x-tex">
+285 \times 2\text{ seconds} = 570000\text{ ms}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">285</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">2</span><span class="mord text"><span class="mord"> seconds</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">570000</span><span class="mord text"><span class="mord"> ms</span></span></span></span></span></span>
+<p>The maximum is the game&rsquo;s five-second timer:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>285</mn><mo>×</mo><mn>5</mn><mtext> seconds</mtext><mo>=</mo><mn>1425000</mn><mtext> ms</mtext></mrow><annotation encoding="application/x-tex">
+285 \times 5\text{ seconds} = 1425000\text{ ms}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">285</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">5</span><span class="mord text"><span class="mord"> seconds</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1425000</span><span class="mord text"><span class="mord"> ms</span></span></span></span></span></span>
+<p>The accepted interval for level nine is consequently:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>570000</mn><mo>≤</mo><mtext>elapsedMs</mtext><mo>≤</mo><mn>1425000</mn></mrow><annotation encoding="application/x-tex">
+570000 \leq \text{elapsedMs} \leq 1425000
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">570000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">elapsedMs</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1425000</span></span></span></span></span>
+<p>I selected <code>600000</code> milliseconds, or ten minutes. It is safely inside the accepted interval and remains consistent with a human-looking completion time.</p>
+
+<h3 class="relative group">Creating a plausible signed result
+    <div id="creating-a-plausible-signed-result" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#creating-a-plausible-signed-result" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The following console code imports the exposed key, signs the message <code>9:600000</code>, encodes the HMAC as hexadecimal, and submits it through the active challenge session:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>(<span style="color:#66d9ef">async</span> () =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">encoder</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">TextEncoder</span>();
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">level</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">9</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">elapsedMs</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">600000</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">key</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">crypto</span>.<span style="color:#a6e22e">subtle</span>.<span style="color:#a6e22e">importKey</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;raw&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">encoder</span>.<span style="color:#a6e22e">encode</span>(<span style="color:#e6db74">&#34;Pr377ySur37hisIsS3cur3&#34;</span>),
+</span></span><span style="display:flex;"><span>    { <span style="color:#a6e22e">name</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;HMAC&#34;</span>, <span style="color:#a6e22e">hash</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;SHA-256&#34;</span> },
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    [<span style="color:#e6db74">&#34;sign&#34;</span>]
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">signatureBytes</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">crypto</span>.<span style="color:#a6e22e">subtle</span>.<span style="color:#a6e22e">sign</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;HMAC&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">key</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">encoder</span>.<span style="color:#a6e22e">encode</span>(<span style="color:#e6db74">`</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">level</span><span style="color:#e6db74">}</span><span style="color:#e6db74">:</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">elapsedMs</span><span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>)
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">signature</span> <span style="color:#f92672">=</span> Array.<span style="color:#a6e22e">from</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">Uint8Array</span>(<span style="color:#a6e22e">signatureBytes</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#66d9ef">byte</span>) =&gt; <span style="color:#66d9ef">byte</span>.<span style="color:#a6e22e">toString</span>(<span style="color:#ae81ff">16</span>).<span style="color:#a6e22e">padStart</span>(<span style="color:#ae81ff">2</span>, <span style="color:#e6db74">&#34;0&#34;</span>)
+</span></span><span style="display:flex;"><span>  ).<span style="color:#a6e22e">join</span>(<span style="color:#e6db74">&#34;&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">response</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(<span style="color:#e6db74">&#34;/api/level-result&#34;</span>, {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">method</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;POST&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">headers</span><span style="color:#f92672">:</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;Content-Type&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;application/json&#34;</span>,
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">body</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({ <span style="color:#a6e22e">level</span>, <span style="color:#a6e22e">elapsedMs</span>, <span style="color:#a6e22e">signature</span> }),
+</span></span><span style="display:flex;"><span>  });
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#66d9ef">await</span> <span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">json</span>());
+</span></span><span style="display:flex;"><span>})();</span></span></code></pre></div></div>
+<p>Running the request in the challenge tab matters. Direct requests without the active HHC context reach the time validator but are subsequently rejected with <code>Missing player resource ID</code>.</p>
 
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
@@ -927,6 +1137,33 @@ Report back when it’s done, comrade, and I’ll crack this inscription for the
     </span>
     
 </h3>
+<p>The server accepted the signed ten-minute result:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>{ <span style="color:#a6e22e">message</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;wow, well done&#34;</span> }</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The completed nine-floor pyramid and the successful API response."
+    src="/images/3d-jigsaw-puzzle-3.png"
+    ></figure>
+</p>
+<p>The final client state showed level <code>9</code>, <code>Time Left: Done</code>, a completed nine-floor model, and a successful <code>POST</code> to <code>/api/level-result</code>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="The completed nine-floor pyramid after validation."
+    src="/images/3d-jigsaw-puzzle-4.png"
+    ></figure>
+</p>
+<p>The solution depends on two client-side capabilities that become much more powerful together:</p>
+<ol>
+<li>The undocumented <code>pyramid-speedrun</code> event exposes the internal automatic builder.</li>
+<li>The result-signing secret is distributed with the untrusted client.</li>
+</ol>
+<p>The first capability produces a model that satisfies the game&rsquo;s local geometry checks. The second lets the player replace the implausibly short runtime with any value accepted by the server. Neither observation alone is the full solution; the bypass is the chain between them.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
