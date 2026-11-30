@@ -50,7 +50,16 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 ## NPC closing words
 
-> Insert the NPC's closing dialogue after completing the challenge.
+
+> Huzzah, comrade! Level nine, signed and sealed!
+> 
+> But look at the finished model. The bottom layer isn't a base at all. It's cut off, like the model keeps going down.
+> 
+> This pyramid isn't a building sitting on the ice. It's the tip of something much bigger underneath.
+> 
+> Another expedition success, comrade! I can finally translate this glyph. It reads: "The artifact reveals the sealed gaze." I've recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen's Chamber.
+> 
+> I've marked "something bigger, below" on our expedition map. Nobody wants to volunteer for that corner, chief.
 
 <!-- Optional: ## Hints -->
 <!-- Optional: ## Extras -->
