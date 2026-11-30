@@ -48,7 +48,15 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 ## NPC closing words
 
-> Insert the NPC's closing dialogue after completing the challenge.
+> Ooh! Every nozzle stopped at once! Listen to that quiet... that's the sound of a secret coming out.
+> 
+> I peeked at the job queue. Antenna mounts. Power frames. Housings with little fins. Thousands of them.
+> 
+> Nobody puts fins on something that's staying on the ground. I'm just saying. Quietly.
+> 
+> And the MFA model had "Frost" stamped on the bottom. Somebody likes signing their work. You didn't hear it from me.
+> 
+> The farm's stopped. I kept one of the finned thingies. For evidence. Don't tell anyone.
 
 <!-- Optional: ## Hints -->
 <!-- Optional: ## Extras -->
