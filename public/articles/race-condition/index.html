@@ -31,6 +31,8 @@
     
   
   
+    <meta name="description" content="A hypothesis-driven investigation into how predictable cryptographic metadata and insecure temporary application state can be exploited to bypass an application-level authorization control.">
+  
   
     <meta name="keywords" content="HHC2026,">
   
@@ -49,9 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/race-condition/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="Race Condition">
-	<meta property="og:description" content="Objective # Difficulty Description 2/5 Rose Mold in the King’s Chamber found a decryptor that opens four files and refuses the fifth. Make it open the fifth, and enter the secret word inside in your badge. NPC mission statement # Ugh. Rose Mold. Don’t make it weird. I’ve been studying this nearby glyph. Stars, somebody getting a big head, maybe. That’s my vague idea. Don’t quote me yet.  Found a “Santa Secure Decryptor” down here. Four files it’ll open. A fifth one it swears it’s never heard of. Suuuure.
-Figure out why it’s lying, and bring me the word it’s hiding. You’ve got that n00b-who-might-not-be-a-n00b energy. Prove it, bub.
-Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. Maybe.">
+	<meta property="og:description" content="Investigating and exploiting a filesystem-based TOCTOU race condition in the Santa Secure Decryptor through static analysis, runtime observation, and metadata manipulation.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -62,9 +62,7 @@ Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. 
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Race Condition">
-	<meta name="twitter:description" content="Objective # Difficulty Description 2/5 Rose Mold in the King’s Chamber found a decryptor that opens four files and refuses the fifth. Make it open the fifth, and enter the secret word inside in your badge. NPC mission statement # Ugh. Rose Mold. Don’t make it weird. I’ve been studying this nearby glyph. Stars, somebody getting a big head, maybe. That’s my vague idea. Don’t quote me yet.  Found a “Santa Secure Decryptor” down here. Four files it’ll open. A fifth one it swears it’s never heard of. Suuuure.
-Figure out why it’s lying, and bring me the word it’s hiding. You’ve got that n00b-who-might-not-be-a-n00b energy. Prove it, bub.
-Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. Maybe.">
+	<meta name="twitter:description" content="Investigating and exploiting a filesystem-based TOCTOU race condition in the Santa Secure Decryptor through static analysis, runtime observation, and metadata manipulation.">
 
   
   
@@ -369,7 +367,7 @@ Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. 
     "articleSection": "Articles",
     "name": "Race Condition",
     "headline": "Race Condition",
-    
+    "description": "Investigating and exploiting a filesystem-based TOCTOU race condition in the Santa Secure Decryptor through static analysis, runtime observation, and metadata manipulation.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/race-condition/",
     "author" : {
@@ -385,7 +383,7 @@ Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. 
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/race-condition/",
-    "wordCount":  248 
+    "wordCount":  3767 
   }]
   </script>
 
@@ -700,7 +698,7 @@ Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. 
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-29T14:38:26&#43;01:00">November 29, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>248 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-11-29T14:38:26&#43;01:00">November 29, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3767 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span>
     
 
     
@@ -788,11 +786,25 @@ Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. 
     <li><a href="#solution">Solution</a>
       <ul>
         <li><a href="#initial-observations">Initial observations</a></li>
-        <li><a href="#investigation">Investigation</a></li>
+        <li><a href="#establishing-normal-behaviour">Establishing normal behaviour</a></li>
+        <li><a href="#static-analysis">Static analysis</a></li>
+        <li><a href="#identifying-the-race-window">Identifying the race window</a></li>
+        <li><a href="#discovering-transient-application-state">Discovering transient application state</a></li>
+        <li><a href="#inspecting-the-metadata">Inspecting the metadata</a></li>
+        <li><a href="#testing-metadata-manipulation">Testing metadata manipulation</a></li>
+        <li><a href="#understanding-the-hash-derivation">Understanding the hash derivation</a></li>
+        <li><a href="#exploiting-the-race-condition">Exploiting the race condition</a></li>
+        <li><a href="#understanding-the-vulnerability">Understanding the vulnerability</a></li>
+        <li><a href="#the-role-of-cryptography">The role of cryptography</a></li>
+        <li><a href="#root-cause-analysis">Root cause analysis</a></li>
+        <li><a href="#weakness-classification">Weakness classification</a></li>
+        <li><a href="#mitigation">Mitigation</a></li>
         <li><a href="#final-result">Final result</a></li>
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
+    <li><a href="#lessons-learned">Lessons learned</a></li>
+    <li><a href="#references">References</a></li>
   </ul>
 </nav>
   </div>
@@ -811,11 +823,25 @@ Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. 
     <li><a href="#solution">Solution</a>
       <ul>
         <li><a href="#initial-observations">Initial observations</a></li>
-        <li><a href="#investigation">Investigation</a></li>
+        <li><a href="#establishing-normal-behaviour">Establishing normal behaviour</a></li>
+        <li><a href="#static-analysis">Static analysis</a></li>
+        <li><a href="#identifying-the-race-window">Identifying the race window</a></li>
+        <li><a href="#discovering-transient-application-state">Discovering transient application state</a></li>
+        <li><a href="#inspecting-the-metadata">Inspecting the metadata</a></li>
+        <li><a href="#testing-metadata-manipulation">Testing metadata manipulation</a></li>
+        <li><a href="#understanding-the-hash-derivation">Understanding the hash derivation</a></li>
+        <li><a href="#exploiting-the-race-condition">Exploiting the race condition</a></li>
+        <li><a href="#understanding-the-vulnerability">Understanding the vulnerability</a></li>
+        <li><a href="#the-role-of-cryptography">The role of cryptography</a></li>
+        <li><a href="#root-cause-analysis">Root cause analysis</a></li>
+        <li><a href="#weakness-classification">Weakness classification</a></li>
+        <li><a href="#mitigation">Mitigation</a></li>
         <li><a href="#final-result">Final result</a></li>
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
+    <li><a href="#lessons-learned">Lessons learned</a></li>
+    <li><a href="#references">References</a></li>
   </ul>
 </nav>
   </div>
@@ -877,9 +903,8 @@ Come back when you’ve got it. Then maybe I’ll tell you what the glyph says. 
     </span>
     
 </h2>
-<blockquote><p>Ugh. Rose Mold. Don&rsquo;t make it weird. I&rsquo;ve been studying this nearby glyph. Stars, somebody getting a big head, maybe. That&rsquo;s my vague idea. Don&rsquo;t quote me yet.
-
-Found a &ldquo;Santa Secure Decryptor&rdquo; down here. Four files it&rsquo;ll open. A fifth one it swears it&rsquo;s never heard of. Suuuure.</p>
+<blockquote><p>Ugh. Rose Mold. Don&rsquo;t make it weird. I&rsquo;ve been studying this nearby glyph. Stars, somebody getting a big head, maybe. That&rsquo;s my vague idea. Don&rsquo;t quote me yet.</p>
+<p>Found a &ldquo;Santa Secure Decryptor&rdquo; down here. Four files it&rsquo;ll open. A fifth one it swears it&rsquo;s never heard of. Suuuure.</p>
 <p>Figure out why it&rsquo;s lying, and bring me the word it&rsquo;s hiding. You&rsquo;ve got that n00b-who-might-not-be-a-n00b energy. Prove it, bub.</p>
 <p>Come back when you&rsquo;ve got it. Then maybe I&rsquo;ll tell you what the glyph says. Maybe.</p>
 </blockquote>
@@ -892,7 +917,20 @@ Found a &ldquo;Santa Secure Decryptor&rdquo; down here. Four files it&rsquo;ll o
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
+<p>The challenge is available at:</p>
+<p><a href="https://race.2026.holidayhackchallenge.com"  target="_blank" rel="noreferrer">https://race.2026.holidayhackchallenge.com</a></p>
+<p>We are presented with a Linux terminal containing an executable named <code>decrypt</code> and five encrypted files. According to the challenge description, four of these files are approved for normal access, while the fifth is not recognized by the application.</p>
+<p>Given the name of the challenge, we already have an indication of the vulnerability we are expected to investigate: a race condition.</p>
+<p>However, knowing the vulnerability class is not the same as understanding how the vulnerability manifests itself in this particular application.</p>
+<p>The interesting questions are:</p>
+<ul>
+<li>What does the application validate?</li>
+<li>When does the validation take place?</li>
+<li>What application state exists between validation and decryption?</li>
+<li>Can that state be influenced by another process?</li>
+<li>Does the application validate the state again before using it?</li>
+</ul>
+<p>I used ChatGPT as an analytical sparring partner throughout this investigation, particularly when developing hypotheses, interpreting observations, and designing the experiments used to validate them. The commands were executed and the results verified directly in the challenge environment.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -903,16 +941,786 @@ Found a &ldquo;Santa Secure Decryptor&rdquo; down here. Four files it&rsquo;ll o
     </span>
     
 </h3>
+<p>I started by establishing what was available in the working directory.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ls -la</span></span></code></pre></div></div>
+<p>The directory contained the following files of interest:</p>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th style="text-align: right">Size (bytes)</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>decrypt</code></td>
+					<td style="text-align: right">14672</td>
+					<td>Decryption executable</td>
+			</tr>
+			<tr>
+					<td><code>file1.enc</code></td>
+					<td style="text-align: right">48</td>
+					<td>Approved encrypted file</td>
+			</tr>
+			<tr>
+					<td><code>file2.enc</code></td>
+					<td style="text-align: right">48</td>
+					<td>Approved encrypted file</td>
+			</tr>
+			<tr>
+					<td><code>file3.enc</code></td>
+					<td style="text-align: right">48</td>
+					<td>Approved encrypted file</td>
+			</tr>
+			<tr>
+					<td><code>file4.enc</code></td>
+					<td style="text-align: right">48</td>
+					<td>Approved encrypted file</td>
+			</tr>
+			<tr>
+					<td><code>file5.enc</code></td>
+					<td style="text-align: right">16</td>
+					<td>Encrypted file rejected by the application</td>
+			</tr>
+	</tbody>
+</table>
+<p>The fifth file is noticeably smaller than the other four. This is consistent with the challenge description, which suggests that the file contains a secret word rather than a longer message.</p>
+<p>The standard Linux <code>file</code> utility was not available in the challenge environment. However, <code>readelf</code> was available, allowing me to inspect the executable&rsquo;s ELF header.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>readelf -h decrypt</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Initial reconnaissance and ELF header inspection"
+    src="/images/race-condition-1.png"
+    ></figure>
+</p>
+<p>The executable was identified as follows:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Property</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>File format</td>
+					<td>ELF</td>
+			</tr>
+			<tr>
+					<td>Class</td>
+					<td>ELF64</td>
+			</tr>
+			<tr>
+					<td>Architecture</td>
+					<td>AMD x86-64</td>
+			</tr>
+			<tr>
+					<td>Byte order</td>
+					<td>Little-endian</td>
+			</tr>
+			<tr>
+					<td>Type</td>
+					<td>Position-Independent Executable (PIE)</td>
+			</tr>
+			<tr>
+					<td>Entry point</td>
+					<td><code>0x12c0</code></td>
+			</tr>
+			<tr>
+					<td>Operating system ABI</td>
+					<td>UNIX System V</td>
+			</tr>
+	</tbody>
+</table>
+<p>Another interesting observation is that all five encrypted files are owned by the current user, <code>elf</code>, and are readable by that user.</p>
+<p>The operating system is therefore not preventing us from accessing the fifth encrypted file. The restriction appears to be implemented by the decryptor itself.</p>
+<p>This distinction is important. We are investigating an application-level authorization mechanism, not attempting to bypass Linux filesystem permissions.</p>
 
-<h3 class="relative group">Investigation
-    <div id="investigation" class="anchor"></div>
+<h3 class="relative group">Establishing normal behaviour
+    <div id="establishing-normal-behaviour" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#investigation" aria-label="Anchor">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#establishing-normal-behaviour" aria-label="Anchor">#</a>
     </span>
     
 </h3>
+<p>Before attempting to manipulate an application, I prefer to understand how it behaves under normal conditions.</p>
+<p>Without a baseline, it becomes difficult to distinguish the effects of an experiment from ordinary application behaviour.</p>
+<p>I executed the decryptor against each of the five encrypted files.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./decrypt file1.enc
+</span></span><span style="display:flex;"><span>./decrypt file2.enc
+</span></span><span style="display:flex;"><span>./decrypt file3.enc
+</span></span><span style="display:flex;"><span>./decrypt file4.enc
+</span></span><span style="display:flex;"><span>./decrypt file5.enc</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Establishing normal decryptor behaviour"
+    src="/images/race-condition-2.png"
+    ></figure>
+</p>
+<p>The results were as follows:</p>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>file1.enc</code></td>
+					<td>Peppermint packet logs, batch 1.</td>
+			</tr>
+			<tr>
+					<td><code>file2.enc</code></td>
+					<td>Tinsel transit manifest, batch 2.</td>
+			</tr>
+			<tr>
+					<td><code>file3.enc</code></td>
+					<td>Workshop queue telemetry, batch 3.</td>
+			</tr>
+			<tr>
+					<td><code>file4.enc</code></td>
+					<td>Reindeer routing memo, batch 4.</td>
+			</tr>
+			<tr>
+					<td><code>file5.enc</code></td>
+					<td>Unknown file.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The first four files were successfully decrypted. The fifth was rejected before any visible decryption took place.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>=== Santa Secure Decryptor ===
+</span></span><span style="display:flex;"><span>Unknown file.</span></span></code></pre></div></div>
+<p>The file exists, but the application refuses to process it.</p>
+<p>This suggests that the executable maintains some form of allowlist or filename validation mechanism.</p>
+<p>At this point, my working hypothesis was that the application validates the requested filename before performing the actual decryption, and that these operations may not be atomic.</p>
+
+<h3 class="relative group">Static analysis
+    <div id="static-analysis" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#static-analysis" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Rather than immediately attempting to reverse engineer the entire executable, I started with a lightweight form of static analysis using <code>strings</code>.</p>
+<p>Extracting printable strings from a binary is often a useful first step. It can reveal filenames, error messages, format strings, library functions, and other implementation details without requiring a disassembler.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strings decrypt | grep -Ei <span style="color:#e6db74">&#39;file|meta|key|tmp|decrypt|unknown|enc|sleep&#39;</span></span></span></code></pre></div></div>
+<p>Several interesting strings appeared in the output.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>EVP_DecryptFinal_ex
+</span></span><span style="display:flex;"><span>EVP_DecryptInit_ex
+</span></span><span style="display:flex;"><span>EVP_DecryptUpdate
+</span></span><span style="display:flex;"><span>sleep
+</span></span><span style="display:flex;"><span>file=%s
+</span></span><span style="display:flex;"><span>file=%127s
+</span></span><span style="display:flex;"><span>file1.enc
+</span></span><span style="display:flex;"><span>file2.enc
+</span></span><span style="display:flex;"><span>file3.enc
+</span></span><span style="display:flex;"><span>file4.enc
+</span></span><span style="display:flex;"><span>Decrypting...
+</span></span><span style="display:flex;"><span>Unknown file.
+</span></span><span style="display:flex;"><span>=== Santa Secure Decryptor ===
+</span></span><span style="display:flex;"><span>Usage: %s &lt;file1.enc|file2.enc|file3.enc|file4.enc&gt;
+</span></span><span style="display:flex;"><span>meta.txt</span></span></code></pre></div></div>
+<p>The four approved filenames were embedded in the executable, whereas <code>file5.enc</code> was not present in the filtered output.</p>
+<p>More interestingly, the executable contained a reference to a file named <code>meta.txt</code> and two format strings:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>file=%s
+</span></span><span style="display:flex;"><span>file=%127s</span></span></code></pre></div></div>
+<p>The first is consistent with writing a filename into a structured text representation. The second is consistent with reading a filename from that representation using a bounded string conversion, such as the one provided by <code>sscanf()</code>.</p>
+<p>Could the application be writing information about the requested file to disk and reading it back later?</p>
+<p>I also extracted several function names of particular interest.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strings decrypt | grep -E <span style="color:#e6db74">&#39;^(SHA256|fopen|fread|fwrite|fclose|unlink|strcmp|sleep|EVP_aes_256_cbc)$&#39;</span></span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Static inspection of the decryptor executable"
+    src="/images/race-condition-3.png"
+    ></figure>
+</p>
+<table>
+	<thead>
+			<tr>
+					<th>Function</th>
+					<th>Potential significance</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>strcmp()</code></td>
+					<td>String comparison, potentially used for filename validation</td>
+			</tr>
+			<tr>
+					<td><code>fopen()</code></td>
+					<td>Opening files</td>
+			</tr>
+			<tr>
+					<td><code>fread()</code></td>
+					<td>Reading data from files</td>
+			</tr>
+			<tr>
+					<td><code>fwrite()</code></td>
+					<td>Writing data to files</td>
+			</tr>
+			<tr>
+					<td><code>fclose()</code></td>
+					<td>Closing file streams</td>
+			</tr>
+			<tr>
+					<td><code>unlink()</code></td>
+					<td>Removing a filesystem entry</td>
+			</tr>
+			<tr>
+					<td><code>sleep()</code></td>
+					<td>Suspending execution for a specified duration</td>
+			</tr>
+			<tr>
+					<td><code>SHA256()</code></td>
+					<td>Calculating a SHA-256 digest</td>
+			</tr>
+			<tr>
+					<td><code>EVP_aes_256_cbc()</code></td>
+					<td>Selecting AES-256-CBC encryption or decryption</td>
+			</tr>
+	</tbody>
+</table>
+<p>The combination of these function names and strings was particularly interesting.</p>
+<p>We have indications of filename validation, cryptographic operations, filesystem interaction, temporary application state, and an execution delay.</p>
+<p>These observations are consistent with a potential race condition involving a temporary metadata file.</p>
+<p>They do not, however, prove that such a vulnerability exists. The presence of a function in a binary does not tell us when or under which conditions it is called.</p>
+<p>We need to observe the application while it is running.</p>
+
+<h3 class="relative group">Identifying the race window
+    <div id="identifying-the-race-window" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#identifying-the-race-window" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The presence of <code>sleep()</code> caught my attention.</p>
+<p>In a race condition challenge, an artificial execution delay may have been introduced to make a normally narrow race window easier to observe and exploit.</p>
+<p>I measured the execution time of a normal decryption operation.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>time ./decrypt file1.enc</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Measuring decryptor execution time"
+    src="/images/race-condition-4.png"
+    ></figure>
+</p>
+<p>The command produced the following timing information:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>real    0m3.017s
+</span></span><span style="display:flex;"><span>user    0m0.030s
+</span></span><span style="display:flex;"><span>sys     0m0.000s</span></span></code></pre></div></div>
+<p>The three measurements represent different aspects of execution time:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Measurement</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>real</code></td>
+					<td>Elapsed wall-clock time</td>
+			</tr>
+			<tr>
+					<td><code>user</code></td>
+					<td>CPU time spent executing in user space</td>
+			</tr>
+			<tr>
+					<td><code>sys</code></td>
+					<td>CPU time spent executing in kernel space</td>
+			</tr>
+	</tbody>
+</table>
+<p>The application took slightly more than three seconds to complete, while consuming very little CPU time.</p>
+<p>Combined with the presence of <code>sleep()</code> in the executable, this strongly suggests that an artificial delay is responsible for most of the elapsed time.</p>
+<p>The timing measurement alone does not establish where the delay occurs in the program&rsquo;s execution flow. It does, however, give us a practical opportunity to inspect the application while it is running.</p>
+
+<h3 class="relative group">Discovering transient application state
+    <div id="discovering-transient-application-state" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#discovering-transient-application-state" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>During the static analysis, we identified a reference to <code>meta.txt</code>.</p>
+<p>Interestingly, this file was not present in the original directory listing.</p>
+<p>This raised another question: is the file created during execution and removed when the application terminates?</p>
+<p>To investigate this, I started the decryptor as a background process and inspected the working directory while the application was still running.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ls -l
+</span></span><span style="display:flex;"><span>./decrypt file1.enc &amp; sleep 1; ls -l meta.txt; wait
+</span></span><span style="display:flex;"><span>ls -l meta.txt</span></span></code></pre></div></div>
+<p>A few words about the shell syntax used here:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Element</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>&amp;</code></td>
+					<td>Executes the preceding command as a background job</td>
+			</tr>
+			<tr>
+					<td><code>sleep 1</code></td>
+					<td>Pauses the shell for one second</td>
+			</tr>
+			<tr>
+					<td><code>ls -l meta.txt</code></td>
+					<td>Inspects the metadata file</td>
+			</tr>
+			<tr>
+					<td><code>wait</code></td>
+					<td>Waits for the background job to finish</td>
+			</tr>
+	</tbody>
+</table>
+<p>The important part is that the shell and the decryptor are now executing concurrently.</p>
+<p>While the decryptor is processing the approved file, the shell remains available to inspect its filesystem state.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Observing the lifecycle of the temporary metadata file"
+    src="/images/race-condition-5.png"
+    ></figure>
+</p>
+<p>During execution, the following file appeared:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>-rw-r--r-- 1 elf elf 85 Nov 30 08:06 meta.txt</span></span></code></pre></div></div>
+<p>Once the decryptor finished, the file was no longer present.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ls: cannot access &#39;meta.txt&#39;: No such file or directory</span></span></code></pre></div></div>
+<p>We have now established three important facts:</p>
+<ol>
+<li>The application creates a temporary metadata file during execution.</li>
+<li>The file is owned by and writable by the current user.</li>
+<li>The application removes the file when execution finishes.</li>
+</ol>
+<p>The third observation is consistent with the presence of <code>unlink()</code> in the executable.</p>
+<p>The second observation is particularly significant. Another process running with the same user permissions can potentially modify the metadata while the decryptor is still running.</p>
+<p>What happens if the application subsequently reads and trusts that modified metadata?</p>
+
+<h3 class="relative group">Inspecting the metadata
+    <div id="inspecting-the-metadata" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inspecting-the-metadata" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Having established that <code>meta.txt</code> exists during execution, the next logical step was to inspect its contents.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./decrypt file1.enc &amp; sleep 1; cat meta.txt; wait</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Inspecting the temporary metadata file"
+    src="/images/race-condition-6.png"
+    ></figure>
+</p>
+<p>The file contained the following information:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">file</span><span style="color:#f92672">=</span><span style="color:#e6db74">file1.enc</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">hash</span><span style="color:#f92672">=</span><span style="color:#e6db74">88bf5af78765c7994e13112bb39c5dbf98c330d41c50da16cbdcbb2ec05a85f6</span></span></span></code></pre></div></div>
+<p>The metadata consists of two fields:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>file</code></td>
+					<td>The filename supplied to the decryptor</td>
+			</tr>
+			<tr>
+					<td><code>hash</code></td>
+					<td>A 64-character hexadecimal value</td>
+			</tr>
+	</tbody>
+</table>
+<p>A SHA-256 digest consists of 256 bits, or 32 bytes. When represented as hexadecimal, each byte requires two characters.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>256</mn><mn>8</mn></mfrac><mo>×</mo><mn>2</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">
+\frac{256}{8} \times 2 = 64
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">256</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span></span>
+<p>The length of the value is therefore consistent with a hexadecimal representation of a SHA-256 digest.</p>
+<p>Combined with the presence of the <code>SHA256()</code> function in the executable, this is a reasonable working hypothesis.</p>
+<p>What we do not yet know is what the digest represents.</p>
+<p>It could be a digest of the encrypted file, a digest of the filename, a value used in cryptographic key derivation, or something else entirely.</p>
+<p>At this stage, it is sufficient to establish that both the filename and the associated hash value are stored in externally modifiable application state.</p>
+
+<h3 class="relative group">Testing metadata manipulation
+    <div id="testing-metadata-manipulation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#testing-metadata-manipulation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>We now have enough information to conduct our first controlled experiment.</p>
+<p>The hypothesis is that the decryptor validates the filename supplied on the command line, creates the metadata file, waits, and subsequently reads information from that file when performing the decryption.</p>
+<p>If this hypothesis is correct, modifying the metadata after the initial filename validation may influence which file is processed.</p>
+<p>I decided to change only one variable: the filename.</p>
+<p>The hash value would remain unchanged.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./decrypt file1.enc &amp; sleep 1; sed -i <span style="color:#e6db74">&#39;s/file=file1.enc/file=file5.enc/&#39;</span> meta.txt; wait</span></span></code></pre></div></div>
+<p>The <code>sed</code> command replaces the approved filename in the metadata with the filename rejected by the application.</p>
+<p>The resulting metadata should resemble the following:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">file</span><span style="color:#f92672">=</span><span style="color:#e6db74">file5.enc</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">hash</span><span style="color:#f92672">=</span><span style="color:#e6db74">88bf5af78765c7994e13112bb39c5dbf98c330d41c50da16cbdcbb2ec05a85f6</span></span></span></code></pre></div></div>
+<p>Notice that the hash still corresponds to the value originally generated when requesting <code>file1.enc</code>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Manipulating the filename in the temporary metadata"
+    src="/images/race-condition-7.png"
+    ></figure>
+</p>
+<p>The application produced the following output:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>=== Santa Secure Decryptor ===
+</span></span><span style="display:flex;"><span>Decrypting...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Done.</span></span></code></pre></div></div>
+<p>No plaintext was returned.</p>
+<p>At first glance, this may look like an unsuccessful experiment. From an investigative perspective, however, it is quite useful.</p>
+<p>When running the application normally, the plaintext from <code>file1.enc</code> is returned. After modifying the metadata, that plaintext is no longer returned.</p>
+<p>The application also does not produce the <code>Unknown file.</code> message observed when requesting <code>file5.enc</code> directly.</p>
+<p>We have changed something that affects the application&rsquo;s behaviour after the initial validation.</p>
+<p>The experiment does not establish precisely why decryption produced no plaintext. One possible explanation is that the filename and the cryptographic information no longer correspond to one another.</p>
+<p>Rather than changing additional variables blindly, the next step is to understand the hash value.</p>
+
+<h3 class="relative group">Understanding the hash derivation
+    <div id="understanding-the-hash-derivation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#understanding-the-hash-derivation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>We know that requesting <code>file1.enc</code> produces the following hash:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>88bf5af78765c7994e13112bb39c5dbf98c330d41c50da16cbdcbb2ec05a85f6</span></span></code></pre></div></div>
+<p>I considered three possible inputs to the SHA-256 function:</p>
+<ul>
+<li>The contents of <code>file1.enc</code>.</li>
+<li>The filename followed by a newline.</li>
+<li>The filename without a newline.</li>
+</ul>
+<p>These hypotheses can be tested using the standard <code>sha256sum</code> utility.</p>
+<p>First, I calculated the hash of the encrypted file itself.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sha256sum file1.enc</span></span></code></pre></div></div>
+<p>Next, I calculated the hash of the filename using <code>echo</code>.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo <span style="color:#e6db74">&#39;file1.enc&#39;</span> | sha256sum</span></span></code></pre></div></div>
+<p>By default, <code>echo</code> appends a newline character to its output.</p>
+<p>Finally, I calculated the hash using <code>printf</code>, without including a newline.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>printf <span style="color:#e6db74">&#39;file1.enc&#39;</span> | sha256sum</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Determining how the metadata hash is generated"
+    src="/images/race-condition-8.png"
+    ></figure>
+</p>
+<p>The results were as follows:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Input</th>
+					<th>SHA-256 matches metadata</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Contents of <code>file1.enc</code></td>
+					<td>No</td>
+			</tr>
+			<tr>
+					<td>Filename with newline</td>
+					<td>No</td>
+			</tr>
+			<tr>
+					<td>Filename without newline</td>
+					<td>Yes</td>
+			</tr>
+	</tbody>
+</table>
+<p>The third experiment produced the exact value found in <code>meta.txt</code>.</p>
+<p>We can therefore establish the following relationship:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mi mathvariant="normal">SHA256</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+H = \operatorname{SHA256}(F)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">SHA256</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span></span></span></span></span>
+<p>Where:</p>
+<ul>
+<li>$H$ is the hash stored in the metadata.</li>
+<li>$F$ is the filename represented as a byte sequence, without an appended newline.</li>
+</ul>
+<p>This is an important distinction. Hash functions operate on bytes, not on the conceptual meaning of a string. Adding a newline changes the input and consequently produces a different digest.</p>
+<p>Having established how the observed hash is generated, we can calculate the corresponding value for <code>file5.enc</code>.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>printf <span style="color:#e6db74">&#39;file5.enc&#39;</span> | sha256sum</span></span></code></pre></div></div>
+<p>The hash is predictable because the input is known.</p>
+<p>No secret material is required to reproduce this particular metadata value.</p>
+<p>This does not represent a weakness in SHA-256 itself. SHA-256 is performing exactly as expected. The potential weakness lies in how the application generates, stores, and subsequently trusts the resulting value.</p>
+
+<h3 class="relative group">Exploiting the race condition
+    <div id="exploiting-the-race-condition" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#exploiting-the-race-condition" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>We now have a fairly well-supported model of the application.</p>
+<p>The decryptor appears to accept an approved filename, generate metadata, introduce an execution delay, and subsequently use information from the metadata file when performing the decryption.</p>
+<p>Our first experiment demonstrated that modifying the filename alone affects the application but does not produce useful plaintext.</p>
+<p>Our second experiment established how the hash value is generated.</p>
+<p>The logical next step is to modify both fields so that the filename and the hash correspond to one another.</p>
+<p>I prepared the following commands:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>target<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;file5.enc&#34;</span>
+</span></span><span style="display:flex;"><span>hash<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>printf <span style="color:#e6db74">&#39;%s&#39;</span> <span style="color:#e6db74">&#34;</span>$target<span style="color:#e6db74">&#34;</span> | sha256sum | cut -d<span style="color:#e6db74">&#39; &#39;</span> -f1<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>./decrypt file1.enc &amp;
+</span></span><span style="display:flex;"><span>sleep <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>printf <span style="color:#e6db74">&#39;file=%s\nhash=%s\n&#39;</span> <span style="color:#e6db74">&#34;</span>$target<span style="color:#e6db74">&#34;</span> <span style="color:#e6db74">&#34;</span>$hash<span style="color:#e6db74">&#34;</span> &gt; meta.txt
+</span></span><span style="display:flex;"><span>wait</span></span></code></pre></div></div>
+<p>Let us break down what is happening here.</p>
+<p>First, we define the filename that we actually want to decrypt.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>target<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;file5.enc&#34;</span></span></span></code></pre></div></div>
+<p>We then calculate the corresponding SHA-256 digest.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hash<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>printf <span style="color:#e6db74">&#39;%s&#39;</span> <span style="color:#e6db74">&#34;</span>$target<span style="color:#e6db74">&#34;</span> | sha256sum | cut -d<span style="color:#e6db74">&#39; &#39;</span> -f1<span style="color:#66d9ef">)</span></span></span></code></pre></div></div>
+<p>The <code>cut</code> command extracts the first field from the output of <code>sha256sum</code>, leaving us with the hexadecimal digest.</p>
+<p>Next, we start the decryptor using an approved filename.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./decrypt file1.enc &amp;</span></span></code></pre></div></div>
+<p>This allows the application&rsquo;s initial filename validation to succeed.</p>
+<p>We wait for one second, allowing the application to create its temporary metadata file and enter the observed execution delay.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sleep <span style="color:#ae81ff">1</span></span></span></code></pre></div></div>
+<p>While the decryptor is still running, we overwrite the metadata with the filename and hash corresponding to the fifth encrypted file.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>printf <span style="color:#e6db74">&#39;file=%s\nhash=%s\n&#39;</span> <span style="color:#e6db74">&#34;</span>$target<span style="color:#e6db74">&#34;</span> <span style="color:#e6db74">&#34;</span>$hash<span style="color:#e6db74">&#34;</span> &gt; meta.txt</span></span></code></pre></div></div>
+<p>Finally, we wait for the decryptor to complete its execution.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wait</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Successfully exploiting the race condition"
+    src="/images/race-condition-9.png"
+    ></figure>
+</p>
+<p>The application returned the following output:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>=== Santa Secure Decryptor ===
+</span></span><span style="display:flex;"><span>Decrypting...
+</span></span><span style="display:flex;"><span>snowcap
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Done.</span></span></code></pre></div></div>
+<p>Success.</p>
+<p>We have effectively convinced the application to decrypt a file that it explicitly refuses to process when supplied directly on the command line.</p>
+
+<h3 class="relative group">Understanding the vulnerability
+    <div id="understanding-the-vulnerability" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#understanding-the-vulnerability" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The vulnerability demonstrated in this challenge is a Time-of-Check to Time-of-Use (TOCTOU) race condition.</p>
+<p>A TOCTOU vulnerability occurs when an application checks a resource or a piece of information at one point in time, but subsequently uses it after its state may have changed.</p>
+<p>The underlying assumption is that the state observed during the check remains valid until the state is used.</p>
+<p>In this case, that assumption does not hold.</p>
+<p>The application initially accepts <code>file1.enc</code>. Information associated with that filename is subsequently stored in a temporary file that can be modified by another process.</p>
+<p>By modifying the metadata between the initial validation and the subsequent decryption, we can influence the operation performed by the application.</p>
+<p>The following sequence diagram illustrates the reconstructed execution flow.</p>
+
+<pre class="mermaid">
+  sequenceDiagram
+    participant S as Shell
+    participant D as Decryptor
+    participant M as meta.txt
+
+    S-&gt;&gt;D: Request file1.enc
+    D-&gt;&gt;D: Validate requested filename
+    D-&gt;&gt;M: Write approved filename and hash
+
+    rect rgba(230, 160, 40, 0.15)
+        Note over S,M: Race window
+        D-&gt;&gt;D: Execution delay
+        S-&gt;&gt;S: Wait one second
+        S-&gt;&gt;M: Replace filename and hash
+    end
+
+    D-&gt;&gt;M: Read metadata
+    M--&gt;&gt;D: file5.enc and corresponding hash
+    D-&gt;&gt;D: Decrypt file5.enc
+    D--&gt;&gt;S: snowcap
+    D-&gt;&gt;M: Remove metadata file
+</pre>
+
+
+<p>The diagram represents a behavioural reconstruction based on the observed evidence. It is not a source-code-level representation of the executable.</p>
+<p>The important distinction is between the resource originally authorized and the resource ultimately processed.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Stage</th>
+					<th>Resource</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Initial validation</td>
+					<td><code>file1.enc</code></td>
+			</tr>
+			<tr>
+					<td>Original metadata</td>
+					<td><code>file1.enc</code></td>
+			</tr>
+			<tr>
+					<td>Modified metadata</td>
+					<td><code>file5.enc</code></td>
+			</tr>
+			<tr>
+					<td>Observed decryption result</td>
+					<td>Plaintext from <code>file5.enc</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The authorization decision is effectively disconnected from the resource subsequently used.</p>
+<p>The application has accepted one filename but performed an operation associated with another.</p>
+
+<h3 class="relative group">The role of cryptography
+    <div id="the-role-of-cryptography" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-role-of-cryptography" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The executable contains references to SHA-256 and the OpenSSL EVP interface for AES-256-CBC.</p>
+<p>Our experiments demonstrated that the hash stored in the metadata is calculated from the filename and that replacing the filename and corresponding hash is sufficient to successfully decrypt the fifth file.</p>
+<p>AES-256 requires a 256-bit key, which is also the output size of SHA-256.</p>
+<p>This makes it plausible that the digest is used directly or indirectly as cryptographic key material.</p>
+<p>However, a complete disassembly of the executable was not necessary to solve the challenge, and the precise relationship between the metadata hash, the AES key, and the initialization vector was not independently verified.</p>
+<p>It would therefore be premature to claim that we have reconstructed the complete cryptographic implementation.</p>
+<p>What we can establish is that:</p>
+<ul>
+<li>The metadata hash is reproducible from the filename.</li>
+<li>Changing the filename alone does not yield useful plaintext.</li>
+<li>Changing both the filename and the corresponding hash yields the expected plaintext.</li>
+</ul>
+<p>These observations are sufficient to demonstrate the authorization bypass without making unsupported assumptions about the internal cryptographic implementation.</p>
+<p>The central security problem is not that SHA-256 or AES has been broken.</p>
+<p>It is that predictable and externally modifiable application state is trusted after an authorization decision has already been made.</p>
+
+<h3 class="relative group">Root cause analysis
+    <div id="root-cause-analysis" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#root-cause-analysis" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The artificial execution delay makes the vulnerability relatively easy to exploit, but the delay is not the underlying security problem.</p>
+<p>Removing the delay would potentially reduce the available race window. It would not necessarily eliminate the vulnerability.</p>
+<p>The root cause is that the application separates the authorization decision from the subsequent use of the authorized resource, while allowing security-relevant state to be modified in between.</p>
+<p>Several design decisions contribute to this:</p>
+<ul>
+<li>Security-relevant metadata is stored outside the application&rsquo;s internal process state.</li>
+<li>The metadata is written to a predictable filename.</li>
+<li>The metadata can be modified by another process running as the same user.</li>
+<li>The hash can be reproduced without knowledge of a secret.</li>
+<li>The application does not effectively bind the original authorization decision to the resource ultimately decrypted.</li>
+</ul>
+<p>This is a useful example of how individually ordinary programming operations can combine to create a security vulnerability.</p>
+<p>Writing to a file, reading from a file, calculating a hash, and pausing execution are not inherently insecure operations.</p>
+<p>The vulnerability emerges from how those operations are composed across a trust boundary.</p>
+
+<h3 class="relative group">Weakness classification
+    <div id="weakness-classification" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#weakness-classification" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The primary weakness demonstrated by this challenge is CWE-367.</p>
+<p>Additional weakness classifications are relevant to the insecure handling of temporary application state.</p>
+<table>
+	<thead>
+			<tr>
+					<th>CWE</th>
+					<th>Weakness</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://cwe.mitre.org/data/definitions/367.html"  target="_blank" rel="noreferrer">CWE-367</a></td>
+					<td>Time-of-check Time-of-use (TOCTOU) Race Condition</td>
+			</tr>
+			<tr>
+					<td><a href="https://cwe.mitre.org/data/definitions/377.html"  target="_blank" rel="noreferrer">CWE-377</a></td>
+					<td>Insecure Temporary File</td>
+			</tr>
+			<tr>
+					<td><a href="https://cwe.mitre.org/data/definitions/362.html"  target="_blank" rel="noreferrer">CWE-362</a></td>
+					<td>Concurrent Execution using Shared Resource with Improper Synchronization (&lsquo;Race Condition&rsquo;)</td>
+			</tr>
+	</tbody>
+</table>
+<p>CWE-367 is the most specific classification for the demonstrated behaviour.</p>
+
+<h3 class="relative group">Mitigation
+    <div id="mitigation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#mitigation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The most appropriate mitigation is to eliminate the dependency on externally modifiable metadata between authorization and decryption.</p>
+<p>Ideally, the application should retain the authorized filename and associated cryptographic information within its own process state.</p>
+<p>The resource that is authorized should be the same resource that is subsequently processed.</p>
+<p>Where filesystem access is required, the application should establish a stable reference to the authorized resource, such as an open file descriptor, rather than relying on a filename that may resolve to a different resource later.</p>
+<p>Any authorization checks should be bound to that resource.</p>
+<p>If temporary files are unavoidable, their creation and lifecycle should be carefully designed. Secure creation, appropriate ownership and permissions, exclusive access, and authenticated metadata may all be relevant depending on the application&rsquo;s trust model.</p>
+<p>However, restrictive filesystem permissions alone would not necessarily address this particular challenge, since the decryptor and the competing shell process run under the same user identity.</p>
+<p>Likewise, an unkeyed hash is not an authentication mechanism. Anyone who knows the input can calculate the corresponding digest.</p>
+<p>If the authenticity of externally stored metadata must be established, a keyed message authentication code such as HMAC may be appropriate, provided that the underlying secret is protected and the authenticated data is bound to the intended operation.</p>
+<p>The preferred solution is nevertheless to avoid introducing unnecessary mutable state into the authorization and decryption workflow in the first place.</p>
 
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
@@ -923,6 +1731,37 @@ Found a &ldquo;Santa Secure Decryptor&rdquo; down here. Four files it&rsquo;ll o
     </span>
     
 </h3>
+<p>By exploiting the race condition in the Santa Secure Decryptor, I successfully recovered the plaintext contained in <code>file5.enc</code>.</p>
+
+  
+  
+  
+  
+
+
+
+<div
+  
+    class="flex px-4 py-3 rounded-md shadow bg-primary-100 dark:bg-primary-900"
+  
+  >
+  <span
+    
+      class="text-primary-400 pe-3 flex items-center"
+    
+    >
+    <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"/></svg>
+</span>
+  </span>
+
+  <span
+    
+      class="min-w-0 dark:text-neutral-300"
+    
+    >The secret word is <strong>snowcap</strong>.</span>
+</div>
+
+<p>The word was submitted in the badge and accepted, completing the challenge.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
@@ -938,6 +1777,43 @@ Found a &ldquo;Santa Secure Decryptor&rdquo; down here. Four files it&rsquo;ll o
 <p>Fine. You did your bit. I finished translating the glyph. Listen up. It reads: &ldquo;The surveilling stars ascend the watcher to ruler of the world.&rdquo; I&rsquo;ve recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen&rsquo;s Chamber.</p>
 <p>I filed snowcap under &ldquo;weird stuff.&rdquo; The rest of that folder? Nunya. K byyeeeee.</p>
 </blockquote>
+<h2 class="relative group">Lessons learned
+    <div id="lessons-learned" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lessons-learned" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>One of the things I appreciate about this challenge is that it demonstrates the value of structured investigation over immediately reaching for more advanced tooling.</p>
+<p>My initial approach involved exploring the possibility of extracting the executable from the browser-based terminal for offline reverse engineering. The terminal&rsquo;s limited scrollback buffer made this considerably more cumbersome than expected.</p>
+<p>In hindsight, that approach was disproportionate to the problem we were trying to solve.</p>
+<p>The necessary evidence was already available through relatively simple Linux utilities.</p>
+<p><code>strings</code> provided implementation clues. <code>time</code> revealed an execution delay. <code>ls</code> exposed transient application state. <code>cat</code> revealed the metadata structure. <code>sha256sum</code> allowed us to test our assumptions about the hash.</p>
+<p>None of these tools solved the challenge independently.</p>
+<p>What made them useful was the investigative process connecting their respective observations.</p>
+<p>We established a baseline, developed a hypothesis, conducted an experiment, observed the outcome, refined the hypothesis, and conducted another experiment.</p>
+<p>Even the unsuccessful attempt to manipulate the filename provided useful information. It narrowed the problem and directed our attention towards the hash value.</p>
+<p>This is a principle that applies equally well to threat hunting, incident response, reverse engineering, and vulnerability research.</p>
+<p>The objective is not to use the most sophisticated tool available. The objective is to reduce uncertainty through observations and experiments until we have sufficient evidence to explain the behaviour we are investigating.</p>
+
+<h2 class="relative group">References
+    <div id="references" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#references" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<ul>
+<li><a href="https://cwe.mitre.org/data/definitions/367.html"  target="_blank" rel="noreferrer">CWE-367: Time-of-check Time-of-use (TOCTOU) Race Condition</a></li>
+<li><a href="https://cwe.mitre.org/data/definitions/377.html"  target="_blank" rel="noreferrer">CWE-377: Insecure Temporary File</a></li>
+<li><a href="https://cwe.mitre.org/data/definitions/362.html"  target="_blank" rel="noreferrer">CWE-362: Concurrent Execution using Shared Resource with Improper Synchronization</a></li>
+<li><a href="https://owasp.org/www-community/pages/vulnerabilities/race_conditions"  target="_blank" rel="noreferrer">OWASP: Race Conditions</a></li>
+</ul>
+
           
           
           
