@@ -12,7 +12,7 @@ showReadingTime = true
 
 {{< katex >}}
 
-![Angel Candysalt](/characters/the-eight-glyph-angelcandysalt.png) -->
+![Angel Candysalt](/characters/the-eight-glyph-angelcandysalt.png)
 
 ## Objective
 
