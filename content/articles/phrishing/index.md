@@ -39,10 +39,6 @@ showReadingTime = true
 > The technique even has a name: Prishing. Printers plus phishing. ACHOO! Sorry. It's real, I promise.
 > 
 > Oh, and there's a Tinsel Snowbyte on staff. No relation! Different Tinsel! Please don't mix us up in the report.
-> 
-> Oh! Wait. You saw my task list? Those aren't my chores! I've never rerouted a cryo-ice shipment in my life. I don't even know where Sub-level 3 is!
-> 
-> Somebody's been using my login. I only noticed because my to-dos got so... tidy. My to-dos are never tidy.
 
 ## Solution
 
@@ -62,13 +58,37 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 ## NPC closing words
 
-> Insert the NPC's closing dialogue after completing the challenge.
+> Still on the outside? Office equipment rarely changes what it ships with.
+> 
+> Getting a device to talk to someone is only step one. You'll need it to talk them into signing in somewhere.
+> 
+> You did it, and every step stayed in scope! I'm so relieved, I could sneeze.
+> 
+> The mailbox has everything: deployment schedules, pages of very confident math, and Project Permafrost, Jack's plan to keep FrostLink running forever.
+> 
+> Our whistleblower was right. Now go help Angel. She's been pacing, and she paces loudly.
+> 
+> Evidence secured, access closed, report filed. I filed the envelope somewhere safe, far from anything that beeps.
+> 
+> Oh! Wait. You saw my task list? Those aren't my chores! I've never rerouted a cryo-ice shipment in my life. I don't even know where Sub-level 3 is!
+> 
+> Somebody's been using my login. I only noticed because my to-dos got so... tidy. My to-dos are never tidy.
+> 
+> And now I know who! Remember Tinsel Snowbyte, the other Tinsel at Frost Tower? The mailbox explains everything. She's been logging in as me.
+> 
+> Same first name, one borrowed password, and suddenly I'm rerouting cryo-ice for Jack Frost. GOSHGOLLY.
+> 
+> I'm changing my password. Twice. Then I'm scrambling my to-dos back into a mess, just so everyone knows they're really mine.
+> 
+> I've also reported Tinsel Snowbyte to IT Security. They said she's been reassigned to "printer maintenance." ACHOO! I think that's funny. I'm not sure, I've never been funny on purpose.
+> 
+> Launch-window math. That's what all those numbers were. I filed a rocket schedule under "miscellaneous." ACHOO.
 
 ## Hints
 
 > Once you have a foothold, look for devices on the internal network nobody bothers to secure. Their default logins are rarely changed.
 
->  Printers plus phishing. Kyle Parrish wrote up a real engagement that followed this path, from default printer credentials to print logs to a QR-code device-code phish: [Don't Say It...Prishing?](https://kyleparrish.com/posts/prishing-printer-phishing/)
+> Printers plus phishing. Kyle Parrish wrote up a real engagement that followed this path, from default printer credentials to print logs to a QR-code device-code phish: [Don't Say It...Prishing?](https://kyleparrish.com/posts/prishing-printer-phishing/)
 
 
 
