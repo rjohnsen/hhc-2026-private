@@ -4,14 +4,58 @@
 
   <url>
     <loc>http://localhost:1313/articles/</loc>
-    <lastmod>2026-11-27T07:59:24+01:00</lastmod>
-  </url>
-  <url>
-    <loc>http://localhost:1313/articles/cli-whetstone/</loc>
-    <lastmod>2026-11-27T07:59:24+01:00</lastmod>
+    <lastmod>2026-12-01T10:30:06+01:00</lastmod>
   </url>
   <url>
     <loc>http://localhost:1313/</loc>
+    <lastmod>2026-12-01T10:30:06+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/the-eight-glyph/</loc>
+    <lastmod>2026-12-01T10:30:06+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/3d-printer/</loc>
+    <lastmod>2026-11-30T10:34:41+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/buffer-overflow/</loc>
+    <lastmod>2026-11-30T10:04:54+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/3d-jigsaw-pyramid/</loc>
+    <lastmod>2026-11-30T09:25:03+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/race-condition/</loc>
+    <lastmod>2026-11-29T14:38:26+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/reversing-introduction/</loc>
+    <lastmod>2026-11-29T13:49:58+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/cold-trail/</loc>
+    <lastmod>2026-11-29T11:16:11+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/5n4ck3y/</loc>
+    <lastmod>2026-11-27T14:43:36+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/sarif/</loc>
+    <lastmod>2026-11-27T13:55:04+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/dtmf/</loc>
+    <lastmod>2026-11-27T13:39:30+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/sql-injection/</loc>
+    <lastmod>2026-11-27T11:03:50+01:00</lastmod>
+  </url>
+  <url>
+    <loc>http://localhost:1313/articles/cli-whetstone/</loc>
     <lastmod>2026-11-27T07:59:24+01:00</lastmod>
   </url>
   <url>

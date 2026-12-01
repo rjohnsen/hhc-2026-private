@@ -7,10 +7,120 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Fri, 27 Nov 2026 07:59:24 +0100</lastBuildDate><atom:link href="http://localhost:1313/categories/challenge/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 01 Dec 2026 10:30:06 +0100</lastBuildDate><atom:link href="http://localhost:1313/categories/challenge/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
-      <title>Cli Whetstone</title>
+      <title>The Eight Glyph</title>
+      <link>http://localhost:1313/articles/the-eight-glyph/</link>
+      <pubDate>Tue, 01 Dec 2026 10:30:06 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/the-eight-glyph/</guid>
+      <description>Seven known inscriptions, five unknown meanings, and a hidden spacecraft. A practical exercise in hypothesis testing, semantic analysis and client-side code inspection.</description>
+      
+    </item>
+    
+    <item>
+      <title>3d Printer</title>
+      <link>http://localhost:1313/articles/3d-printer/</link>
+      <pubDate>Mon, 30 Nov 2026 10:34:41 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/3d-printer/</guid>
+      <description>&lt;p&gt;&lt;figure&gt;&lt;img&#xA;    class=&#34;my-0 rounded-md&#34;&#xA;    loading=&#34;lazy&#34;&#xA;    decoding=&#34;async&#34;&#xA;    fetchpriority=&#34;low&#34;&#xA;    alt=&#34;Piney Sappington&#34;&#xA;    src=&#34;http://localhost:1313/characters/3d-printer-pineysappington.png&#34;&#xA;    &gt;&lt;/figure&gt;&#xA;&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Objective&#xA;    &lt;div id=&#34;objective&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#objective&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Difficulty&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Description&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;4/5&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Help Piney Sappington in the Subterranean Chamber stop a print farm that won&amp;rsquo;t stop printing. Its admin panel is locked behind two-factor, and the emergency stop is behind that.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;NPC mission statement&#xA;    &lt;div id=&#34;npc-mission-statement&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#npc-mission-statement&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;blockquote&gt;&lt;p&gt;Psst! Over here. Piney Sappington. Keep your voice down&amp;hellip; the printers can hear you. Probably.&lt;/p&gt;&#xA;&lt;p&gt;This is the HomeForge print farm. It prints day and night, and nobody will tell me what. That&amp;rsquo;s the juiciest kind of secret.&lt;/p&gt;&#xA;&lt;p&gt;The dashboard says five printers. Five! But I&amp;rsquo;ve heard whispers there&amp;rsquo;s more to this fleet than it&amp;rsquo;s letting on.&lt;/p&gt;&#xA;&lt;p&gt;Find out what it&amp;rsquo;s hiding, then hit the big red emergency stop. And tell me everything after. Mum&amp;rsquo;s the word, of course.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Buffer Overflow</title>
+      <link>http://localhost:1313/articles/buffer-overflow/</link>
+      <pubDate>Mon, 30 Nov 2026 10:04:54 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/buffer-overflow/</guid>
+      <description>A guided but complete stack buffer overflow: from the first controlled crash to an interactive shell.</description>
+      
+    </item>
+    
+    <item>
+      <title>3D Jigsaw Pyramid</title>
+      <link>http://localhost:1313/articles/3d-jigsaw-pyramid/</link>
+      <pubDate>Mon, 30 Nov 2026 09:25:03 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/3d-jigsaw-pyramid/</guid>
+      <description>The ninth pyramid cannot be solved within the timer by hand. The client, however, contains both an automatic builder and everything needed to sign a result the server will accept.</description>
+      
+    </item>
+    
+    <item>
+      <title>Race Condition</title>
+      <link>http://localhost:1313/articles/race-condition/</link>
+      <pubDate>Sun, 29 Nov 2026 14:38:26 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/race-condition/</guid>
+      <description>A hypothesis-driven investigation into how predictable cryptographic metadata and insecure temporary application state can be exploited to bypass an application-level authorization control.</description>
+      
+    </item>
+    
+    <item>
+      <title>Reversing Introduction</title>
+      <link>http://localhost:1313/articles/reversing-introduction/</link>
+      <pubDate>Sun, 29 Nov 2026 13:49:58 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/reversing-introduction/</guid>
+      <description>A nine-step reverse engineering investigation: from compiler strings and control flow to a hidden modulo-42 debug menu and an unsafe strcpy.</description>
+      
+    </item>
+    
+    <item>
+      <title>Cold Trail</title>
+      <link>http://localhost:1313/articles/cold-trail/</link>
+      <pubDate>Sun, 29 Nov 2026 11:16:11 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/cold-trail/</guid>
+      <description>Reverse engineering a simulated SOC portal, collecting structured evidence, reconstructing a multi-stage domain compromise, and automating containment.</description>
+      
+    </item>
+    
+    <item>
+      <title>5n4ck3y</title>
+      <link>http://localhost:1313/articles/5n4ck3y/</link>
+      <pubDate>Fri, 27 Nov 2026 14:43:36 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/5n4ck3y/</guid>
+      <description>A crumpled ticket leads to a Morse-transmitted service flag. A vulnerable configuration merge then turns guest access into a Badge Vault bypass and reveals the final vend code.</description>
+      
+    </item>
+    
+    <item>
+      <title>Sarif</title>
+      <link>http://localhost:1313/articles/sarif/</link>
+      <pubDate>Fri, 27 Nov 2026 13:55:04 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/sarif/</guid>
+      <description>A practical exercise in secure code review and vulnerability remediation, covering hardcoded credentials, SQL injection and OS command injection.</description>
+      
+    </item>
+    
+    <item>
+      <title>DTMF</title>
+      <link>http://localhost:1313/articles/dtmf/</link>
+      <pubDate>Fri, 27 Nov 2026 13:39:30 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/dtmf/</guid>
+      <description>An investigation into how ChatGPT can be used to identify and decode DTMF tones embedded in a noisy train station recording.</description>
+      
+    </item>
+    
+    <item>
+      <title>SQL Injection</title>
+      <link>http://localhost:1313/articles/sql-injection/</link>
+      <pubDate>Fri, 27 Nov 2026 11:03:50 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/sql-injection/</guid>
+      <description>From authentication bypass to SQLite schema enumeration and cross-user data exposure.</description>
+      
+    </item>
+    
+    <item>
+      <title>CLI Whetstone</title>
       <link>http://localhost:1313/articles/cli-whetstone/</link>
       <pubDate>Fri, 27 Nov 2026 07:59:24 +0100</pubDate>
       
