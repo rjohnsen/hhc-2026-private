@@ -56,7 +56,17 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 ## NPC closing words
 
-> Insert the NPC's closing dialogue after completing the challenge.
+Apperently Angel ran away and I was left to talk with Jewel Loggins:
+
+> Hold still. Feel that? Engines. The hum was engines all along. I wrote it down. Page forty. Underlined twice.
+> 
+> And look at this room. Every screen is watching something. For once I'm not the one doing the watching, and I don't care for it one bit.
+> 
+> The altar wanted a launch code, and it showed us the winter watcher. Jack built a door that only opens for someone who already knows what's behind it. Clever. I've added that to page forty, in the margin.
+> 
+> Angel ran on ahead to Cold Storage: out to the Corridor, then down through Assembly. She said 'treasure' and 'launch' in the same breath, which is never a good sign.
+> 
+> Cold Storage. Corridor, then Assembly, then the cold door. Angel's there. I'll stay here and take notes on the rumbling. Somebody has to.
 
 <!-- Optional: ## Hints -->
 <!-- Optional: ## Extras -->
