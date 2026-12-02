@@ -31,6 +31,8 @@
     
   
   
+    <meta name="description" content="From a simulated hardware extraction bench to an encrypted satellite beacon: a controlled firmware investigation with evidence at each step.">
+  
   
     <meta name="keywords" content="HHC2026,">
   
@@ -49,10 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/frostlink-router/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="Frostlink Router">
-	<meta property="og:description" content="Objective # Difficulty Description 4/5 Tangle Coalbox is working a case on a strange router in the King’s Chamber. Get inside it, find out what it’s been broadcasting, and enter the flag in your badge. The router opens after five completed challenges and a full chat with Tangle. NPC mission statement # Name’s Tangle Coalbox. I work cases. This one’s a router: plain plastic box, nice and innocent, and it’s lying to everybody in this chamber.
-The banner says “FrostLink Ground Router.” So Jack’s outfit keeps a box on the ground, too. And that antenna? Busiest witness I’ve ever met.
-Here’s the thing, rookie. This case stays sealed until you’ve closed five others. Prove you can work a scene, then come back and we’ll crack it.
-Once you’re in, find out what that box has been saying all this time. Good hunting.">
+	<meta property="og:description" content="Investigating a satellite relay through SPI flash acquisition, firmware reconstruction and offline FLNK traffic decryption.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -63,10 +62,7 @@ Once you’re in, find out what that box has been saying all this time. Good hun
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Frostlink Router">
-	<meta name="twitter:description" content="Objective # Difficulty Description 4/5 Tangle Coalbox is working a case on a strange router in the King’s Chamber. Get inside it, find out what it’s been broadcasting, and enter the flag in your badge. The router opens after five completed challenges and a full chat with Tangle. NPC mission statement # Name’s Tangle Coalbox. I work cases. This one’s a router: plain plastic box, nice and innocent, and it’s lying to everybody in this chamber.
-The banner says “FrostLink Ground Router.” So Jack’s outfit keeps a box on the ground, too. And that antenna? Busiest witness I’ve ever met.
-Here’s the thing, rookie. This case stays sealed until you’ve closed five others. Prove you can work a scene, then come back and we’ll crack it.
-Once you’re in, find out what that box has been saying all this time. Good hunting.">
+	<meta name="twitter:description" content="Investigating a satellite relay through SPI flash acquisition, firmware reconstruction and offline FLNK traffic decryption.">
 
   
   
@@ -371,7 +367,7 @@ Once you’re in, find out what that box has been saying all this time. Good hun
     "articleSection": "Articles",
     "name": "Frostlink Router",
     "headline": "Frostlink Router",
-    
+    "description": "Investigating a satellite relay through SPI flash acquisition, firmware reconstruction and offline FLNK traffic decryption.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/frostlink-router/",
     "author" : {
@@ -387,7 +383,7 @@ Once you’re in, find out what that box has been saying all this time. Good hun
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/frostlink-router/",
-    "wordCount":  417 
+    "wordCount":  3214 
   }]
   </script>
 
@@ -702,7 +698,7 @@ Once you’re in, find out what that box has been saying all this time. Good hun
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-02T08:33:22&#43;01:00">December 2, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>417 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">2 mins</span>
+      <time datetime="2026-12-02T08:33:22&#43;01:00">December 2, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3214 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
     
 
     
@@ -790,8 +786,17 @@ Once you’re in, find out what that box has been saying all this time. Good hun
     <li><a href="#solution">Solution</a>
       <ul>
         <li><a href="#initial-observations">Initial observations</a></li>
-        <li><a href="#investigation">Investigation</a></li>
+        <li><a href="#acquiring-the-firmware">Acquiring the firmware</a></li>
+        <li><a href="#understanding-the-firmware-container">Understanding the firmware container</a></li>
+        <li><a href="#extracting-and-identifying-the-operating-system">Extracting and identifying the operating system</a></li>
+        <li><a href="#understanding-the-relay-and-its-protocol">Understanding the relay and its protocol</a></li>
+        <li><a href="#establishing-a-reconstruction-baseline">Establishing a reconstruction baseline</a></li>
+        <li><a href="#rebuilding-the-firmware-container-and-validating-the-baseline">Rebuilding the firmware container and validating the baseline</a></li>
+        <li><a href="#establishing-management-access">Establishing management access</a></li>
+        <li><a href="#verifying-the-network-hypothesis-at-runtime">Verifying the network hypothesis at runtime</a></li>
+        <li><a href="#offline-packet-analysis-and-decryption">Offline packet analysis and decryption</a></li>
         <li><a href="#final-result">Final result</a></li>
+        <li><a href="#what-made-the-investigation-work">What made the investigation work</a></li>
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
@@ -814,8 +819,17 @@ Once you’re in, find out what that box has been saying all this time. Good hun
     <li><a href="#solution">Solution</a>
       <ul>
         <li><a href="#initial-observations">Initial observations</a></li>
-        <li><a href="#investigation">Investigation</a></li>
+        <li><a href="#acquiring-the-firmware">Acquiring the firmware</a></li>
+        <li><a href="#understanding-the-firmware-container">Understanding the firmware container</a></li>
+        <li><a href="#extracting-and-identifying-the-operating-system">Extracting and identifying the operating system</a></li>
+        <li><a href="#understanding-the-relay-and-its-protocol">Understanding the relay and its protocol</a></li>
+        <li><a href="#establishing-a-reconstruction-baseline">Establishing a reconstruction baseline</a></li>
+        <li><a href="#rebuilding-the-firmware-container-and-validating-the-baseline">Rebuilding the firmware container and validating the baseline</a></li>
+        <li><a href="#establishing-management-access">Establishing management access</a></li>
+        <li><a href="#verifying-the-network-hypothesis-at-runtime">Verifying the network hypothesis at runtime</a></li>
+        <li><a href="#offline-packet-analysis-and-decryption">Offline packet analysis and decryption</a></li>
         <li><a href="#final-result">Final result</a></li>
+        <li><a href="#what-made-the-investigation-work">What made the investigation work</a></li>
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
@@ -895,7 +909,6 @@ Once you’re in, find out what that box has been saying all this time. Good hun
     </span>
     
 </h2>
-<p>Describe the initial observations, investigation, commands, evidence, and solution in chronological order.</p>
 
 <h3 class="relative group">Initial observations
     <div id="initial-observations" class="anchor"></div>
@@ -906,16 +919,814 @@ Once you’re in, find out what that box has been saying all this time. Good hun
     </span>
     
 </h3>
+<p>The objective is to find out what the router has been broadcasting. Getting access to the device is therefore a means to an end, not the end itself. I approached this as an investigation with three questions: what can I recover from the device, what does the recovered software tell me about its behaviour, and can I verify that behaviour at runtime?</p>
+<p>I used ChatGPT as an analytical assistant throughout this challenge, including firmware-format analysis, interpretation of Linux metadata, protocol analysis and offline decryption of the packet capture. I carried out the hardware simulation, Kali commands, firmware uploads, SSH session and badge submission myself. The screenshots below are from that investigation, not a recreated walkthrough.</p>
+<p>The GateXOR launcher provisions a dedicated challenge instance for two hours. It provides a web endpoint and a separate SSH endpoint (<code>104.198.225.142:22</code> in my instance). These addresses are instance-specific; use the values supplied by your own launcher.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="GateXOR challenge instance"
+    src="/images/frost-link-router-1.png"
+    ></figure>
+</p>
+<p>The web portal identifies the device as a FrostLink Ground Router, model FLGR-147, running <code>frostlink-fw-v2.2.3.bin</code>. It exposes firmware extraction and flashing, along with indicators for the satellite link and SSH service. Both were initially UP.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Factory firmware portal"
+    src="/images/frost-link-router-2.png"
+    ></figure>
+</p>
+<p>The two-hour limit is another reason to acquire the firmware early. Static analysis can continue independently of the running instance once the relevant evidence is available locally.</p>
 
-<h3 class="relative group">Investigation
-    <div id="investigation" class="anchor"></div>
+<h3 class="relative group">Acquiring the firmware
+    <div id="acquiring-the-firmware" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#investigation" aria-label="Anchor">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#acquiring-the-firmware" aria-label="Anchor">#</a>
     </span>
     
 </h3>
+<p>Clicking <strong>Extract Firmware</strong> does not immediately download a file. Instead, it opens a simulated hardware extraction bench with a USB-TTL adapter, JTAG harness, SOIC-8 clip with CH341A programmer, jumper wires and screwdriver.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Hardware extraction bench"
+    src="/images/frost-link-router-3.png"
+    ></figure>
+</p>
+<p>UART can provide access to a serial console; JTAG can expose debugging facilities; direct flash reading can recover the stored firmware without depending on a functioning operating system. The instruction to dump the flash made the last approach particularly relevant.</p>
+<p>I selected the screwdriver and removed all four screws to expose the PCB.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Removing the enclosure screws"
+    src="/images/frost-link-router-4.png"
+    ></figure>
+</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Exposed PCB"
+    src="/images/frost-link-router-5.png"
+    ></figure>
+</p>
+<p>The eight-pin chip in the upper-right corner is marked <code>25Q128</code>. This is consistent with a 128-Mbit SPI NOR flash device (16 MiB). The marking near one corner indicates pin 1. The PCB also exposes a four-pin header and a ten-pin header, consistent with the UART and JTAG alternatives offered by the bench.</p>
+<p>I attached the SOIC-8 clip, rotated it until its orientation matched pin 1 and selected 3.3 V. I chose the lower voltage as a precaution in the simulation; on real hardware the voltage must be determined from the exact component datasheet, not guessed from the available options. I then selected <strong>Read Flash</strong> and downloaded the result once the interface reported <code>DUMP COMPLETE</code>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Successful SPI flash acquisition"
+    src="/images/frost-link-router-6.png"
+    ></figure>
+</p>
+
+<h3 class="relative group">Understanding the firmware container
+    <div id="understanding-the-firmware-container" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#understanding-the-firmware-container" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The first bytes displayed by the extraction bench were already interesting: <code>FRST</code> followed shortly by <code>hsqs</code>. The latter is the little-endian SquashFS magic. ChatGPT inspected the downloaded firmware and independently recalculated its SHA-256 and CRC32 during preparation of this writeup.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sha256sum frostlink-fw-v2.2.3.bin
+</span></span><span style="display:flex;"><span>xxd -l <span style="color:#ae81ff">32</span> frostlink-fw-v2.2.3.bin</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>156e71824002c053de2f7320329362701abe46b904ba892978b027a2c7dfd3ce
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>00000000: 4652 5354 5616 bc00 056e 71b2 0100 0000
+</span></span><span style="display:flex;"><span>00000010: 6873 7173 8e08 0000 53a7 b869 0000 0400</span></span></code></pre></div></div>
+<table>
+	<thead>
+			<tr>
+					<th>Offset</th>
+					<th style="text-align: right">Bytes</th>
+					<th>Interpretation</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>0x00</code></td>
+					<td style="text-align: right">4</td>
+					<td>Container magic</td>
+					<td><code>FRST</code></td>
+			</tr>
+			<tr>
+					<td><code>0x04</code></td>
+					<td style="text-align: right">4</td>
+					<td>Little-endian payload length</td>
+					<td>12,326,486</td>
+			</tr>
+			<tr>
+					<td><code>0x08</code></td>
+					<td style="text-align: right">4</td>
+					<td>Little-endian CRC32</td>
+					<td><code>0xB2716E05</code></td>
+			</tr>
+			<tr>
+					<td><code>0x0C</code></td>
+					<td style="text-align: right">4</td>
+					<td>Presumed format version</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td><code>0x10</code></td>
+					<td style="text-align: right">Variable</td>
+					<td>SquashFS payload</td>
+					<td><code>hsqs</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The file is 12,326,502 bytes, exactly 16 bytes larger than the declared payload. Although the bench reports a 16 MB dump, the downloaded artifact is the firmware container, not a full padded 16 MiB flash image.</p>
+<p>The following independent check makes the interpretation testable rather than relying on a plausible-looking header:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> pathlib <span style="color:#f92672">import</span> Path
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> struct
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> zlib
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>image <span style="color:#f92672">=</span> Path(<span style="color:#e6db74">&#39;frostlink-fw-v2.2.3.bin&#39;</span>)<span style="color:#f92672">.</span>read_bytes()
+</span></span><span style="display:flex;"><span>magic, size, checksum, version <span style="color:#f92672">=</span> struct<span style="color:#f92672">.</span>unpack_from(<span style="color:#e6db74">&#39;&lt;4sIII&#39;</span>, image)
+</span></span><span style="display:flex;"><span>payload <span style="color:#f92672">=</span> image[<span style="color:#ae81ff">16</span>:]
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> magic <span style="color:#f92672">==</span> <span style="color:#e6db74">b</span><span style="color:#e6db74">&#39;FRST&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> size <span style="color:#f92672">==</span> len(payload)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> checksum <span style="color:#f92672">==</span> zlib<span style="color:#f92672">.</span>crc32(payload) <span style="color:#f92672">&amp;</span> <span style="color:#ae81ff">0xffffffff</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> payload<span style="color:#f92672">.</span>startswith(<span style="color:#e6db74">b</span><span style="color:#e6db74">&#39;hsqs&#39;</span>)
+</span></span><span style="display:flex;"><span>print(magic, size, hex(checksum), version)</span></span></code></pre></div></div>
+<p>CRC32 detects accidental corruption; it is not a digital signature. At this point I knew how the container was structured, but not yet whether the portal imposed additional restrictions when flashing it.</p>
+
+<h3 class="relative group">Extracting and identifying the operating system
+    <div id="extracting-and-identifying-the-operating-system" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#extracting-and-identifying-the-operating-system" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The header is separate from the filesystem. I retained the original firmware and worked on the extracted payload:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dd <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>frostlink-fw-v2.2.3.bin of<span style="color:#f92672">=</span>frostlink-rootfs.squashfs bs<span style="color:#f92672">=</span><span style="color:#ae81ff">16</span> skip<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>sudo unsquashfs -d frostlink-rootfs frostlink-rootfs.squashfs</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Extracting the SquashFS root filesystem"
+    src="/images/frost-link-router-7.png"
+    ></figure>
+</p>
+<p>Extraction produced 1,831 regular files, 128 directories, 230 symbolic links and one device node. I used root privileges on Kali to preserve ownership and special file types. I treated the recovered software as data and did not execute unknown binaries on my workstation.</p>
+<p>The second challenge hint explicitly mentions filesystem metadata. My initial hypothesis was that extended attributes or Linux capabilities might be involved. I tested that hypothesis before modifying anything:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo getcap -r frostlink-rootfs 2&gt;/dev/null
+</span></span><span style="display:flex;"><span>sudo getfattr -R -d -m - frostlink-rootfs 2&gt;/dev/null
+</span></span><span style="display:flex;"><span>unsquashfs -s frostlink-rootfs.squashfs</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Original SquashFS parameters"
+    src="/images/frost-link-router-8.png"
+    ></figure>
+</p>
+<p>The superblock explicitly reports <code>Xattrs are not stored</code>. Neither of the first two commands returned findings. Rather than forcing the evidence to fit the hypothesis, I moved on to the metadata that was actually present.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Property</th>
+					<th>Original filesystem</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Format</td>
+					<td>SquashFS 4.0</td>
+			</tr>
+			<tr>
+					<td>Compression</td>
+					<td>XZ, x86 BCJ filter</td>
+			</tr>
+			<tr>
+					<td>Block and dictionary size</td>
+					<td>262144 bytes</td>
+			</tr>
+			<tr>
+					<td>NFS exportable</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>Fragments</td>
+					<td>96</td>
+			</tr>
+			<tr>
+					<td>Inodes</td>
+					<td>2190</td>
+			</tr>
+			<tr>
+					<td>UID/GID table entries</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>Extended attributes</td>
+					<td>Not stored</td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo tree -L <span style="color:#ae81ff">2</span> frostlink-rootfs
+</span></span><span style="display:flex;"><span>cat frostlink-rootfs/etc/openwrt_release
+</span></span><span style="display:flex;"><span>cat frostlink-rootfs/etc/device_info
+</span></span><span style="display:flex;"><span>sudo tree -apug frostlink-rootfs/opt/frostlink
+</span></span><span style="display:flex;"><span>sudo cat frostlink-rootfs/rom/note
+</span></span><span style="display:flex;"><span>sudo ls -la frostlink-rootfs/etc/init.d/
+</span></span><span style="display:flex;"><span>sudo ls -la frostlink-rootfs/etc/rc.d/</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Operating system and FrostLink application files"
+    src="/images/frost-link-router-9.png"
+    ></figure>
+</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Startup links and metadata inventory"
+    src="/images/frost-link-router-10.png"
+    ></figure>
+</p>
+<p>The router runs OpenWrt 24.10.6, revision <code>r29141-81be8a8869</code>, for x86_64. BusyBox, musl, UCI, procd and Dropbear are familiar components. The interesting deviation from an ordinary installation is <code>/opt/frostlink/</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Observed mode</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>announce-mgmt-ip</code></td>
+					<td>0755</td>
+					<td>Management address announcement</td>
+			</tr>
+			<tr>
+					<td><code>frostlinkd</code></td>
+					<td>0755</td>
+					<td>Python relay daemon</td>
+			</tr>
+			<tr>
+					<td><code>frostlink_proto.py</code></td>
+					<td>0644</td>
+					<td>Protocol codec</td>
+			</tr>
+			<tr>
+					<td><code>clients.conf</code></td>
+					<td>0644</td>
+					<td>Recipient routing table</td>
+			</tr>
+			<tr>
+					<td><code>satellite.conf</code></td>
+					<td>0644</td>
+					<td>Relay configuration</td>
+			</tr>
+			<tr>
+					<td><code>uplink.key</code></td>
+					<td>0644</td>
+					<td>Raw symmetric key</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">Understanding the relay and its protocol
+    <div id="understanding-the-relay-and-its-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#understanding-the-relay-and-its-protocol" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>I identified the file types and read the service definitions before looking at the protocol code:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo file frostlink-rootfs/opt/frostlink/*
+</span></span><span style="display:flex;"><span>sudo cat frostlink-rootfs/etc/init.d/frostlink
+</span></span><span style="display:flex;"><span>sudo cat frostlink-rootfs/etc/init.d/frostlink-announce
+</span></span><span style="display:flex;"><span>sudo cat frostlink-rootfs/opt/frostlink/frostlink_proto.py</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="FrostLink service definitions"
+    src="/images/frost-link-router-11.png"
+    ></figure>
+</p>
+<p>The startup links <code>S98frostlink-announce</code> and <code>S99frostlink</code> point to their respective scripts in <code>/etc/init.d</code>. The latter launches <code>/opt/frostlink/frostlinkd</code> through procd with respawn enabled. <code>PYTHONDONTWRITEBYTECODE=1</code> prevents Python from creating bytecode caches at runtime.</p>
+<p>The protocol implementation was delivered as Python source code, including both encoding and decoding functions. There was no need to reverse engineer a native binary or attack the cipher itself.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Offset</th>
+					<th style="text-align: right">Length</th>
+					<th>Field</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>0x00</code></td>
+					<td style="text-align: right">4</td>
+					<td>Magic <code>FLNK</code></td>
+			</tr>
+			<tr>
+					<td><code>0x04</code></td>
+					<td style="text-align: right">2</td>
+					<td>Version, little-endian unsigned integer</td>
+			</tr>
+			<tr>
+					<td><code>0x06</code></td>
+					<td style="text-align: right">2</td>
+					<td>Message type, little-endian unsigned integer</td>
+			</tr>
+			<tr>
+					<td><code>0x08</code></td>
+					<td style="text-align: right">8</td>
+					<td>Unix timestamp, little-endian unsigned integer</td>
+			</tr>
+			<tr>
+					<td><code>0x10</code></td>
+					<td style="text-align: right">16</td>
+					<td>Initialization vector</td>
+			</tr>
+			<tr>
+					<td><code>0x20</code></td>
+					<td style="text-align: right">Variable</td>
+					<td>AES-256-CBC encrypted UTF-8 JSON</td>
+			</tr>
+	</tbody>
+</table>
+<p>The structure is expressed directly in the source as <code>struct.Struct('&lt;4sHHQ16s')</code>. The 32-byte header is followed by PKCS#7-padded ciphertext. The protocol defines telemetry (<code>0x01</code>), command (<code>0x02</code>) and beacon (<code>0x03</code>) messages. Each decoded JSON object is expected to contain a recipient; <code>ALL</code> denotes a broadcast.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo cat frostlink-rootfs/opt/frostlink/frostlinkd
+</span></span><span style="display:flex;"><span>sudo cat frostlink-rootfs/opt/frostlink/clients.conf
+</span></span><span style="display:flex;"><span>sudo cat frostlink-rootfs/opt/frostlink/satellite.conf
+</span></span><span style="display:flex;"><span>sudo stat frostlink-rootfs/opt/frostlink/uplink.key</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Relay configuration and key metadata"
+    src="/images/frost-link-router-13.png"
+    ></figure>
+</p>
+<p>The configuration identifies <code>wlan0</code> as the uplink, <code>wlan1</code> as the downlink, UDP port 9477 and relay identity <code>FL-00147</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Recipient</th>
+					<th>Downlink destination</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>jfrost-tablet</code></td>
+					<td><code>10.148.0.10:9477</code></td>
+			</tr>
+			<tr>
+					<td><code>icecam-07</code></td>
+					<td><code>10.148.0.11:9477</code></td>
+			</tr>
+			<tr>
+					<td><code>thermostat-b2</code></td>
+					<td><code>10.148.0.12:9477</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The daemon binds a UDP socket to <code>0.0.0.0:9477</code> by default. The configured interface names describe the intended topology, but the Python implementation does not explicitly bind the socket to those interfaces. Routing is left to the operating system.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Satellite uplink (wlan0)
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>         v
+</span></span><span style="display:flex;"><span>  Receive FLNK datagram
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>  Decode with uplink.key
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>  Resolve JSON recipient
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>  Encode with same key, fresh IV
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>         v
+</span></span><span style="display:flex;"><span> Client downlink (wlan1)</span></span></code></pre></div></div>
+<p>The most important finding is not that AES-CBC is weak. It is that the device distributes the symmetric key inside the firmware, uses it for both directions and implements no visible message authentication tag or MAC in the FLNK codec. The key file is 32 bytes and has mode <code>0644</code>. Anyone able to obtain the firmware obtains the material needed to interpret a matching capture.</p>
+
+<h3 class="relative group">Establishing a reconstruction baseline
+    <div id="establishing-a-reconstruction-baseline" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#establishing-a-reconstruction-baseline" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Before making changes, I wanted to know whether the filesystem could survive a round trip through extraction and reconstruction. Otherwise, if the modified firmware failed to boot, I would have two competing explanations: my change or the reconstruction itself.</p>
+<p>There were no regular files with SUID or SGID bits in the extracted tree:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find frostlink-rootfs -type f -perm /6000 -ls
+</span></span><span style="display:flex;"><span>sudo stat frostlink-rootfs/dev/console
+</span></span><span style="display:flex;"><span>sudo find frostlink-rootfs -type l -printf <span style="color:#e6db74">&#39;%p -&gt; %l\n&#39;</span>
+</span></span><span style="display:flex;"><span>sudo find frostlink-rootfs -type f -executable -printf <span style="color:#e6db74">&#39;%m %p\n&#39;</span></span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Checking special permission bits"
+    src="/images/frost-link-router-12.png"
+    ></figure>
+</p>
+<p>The <code>/dev/console</code> entry is a character device with major/minor numbers 5:1 and mode <code>0600</code>. The symlinks, executable bits, numeric ownership and special file types are all meaningful. The executable inventory also revealed <code>tcpdump</code>, which would later be useful for network analysis.</p>
+<p>I built an unmodified baseline using the parameters observed in the original superblock:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mksquashfs frostlink-rootfs frostlink-baseline.squashfs <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -comp xz -b <span style="color:#ae81ff">262144</span> -Xdict-size <span style="color:#ae81ff">262144</span> -Xbcj x86 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -no-xattrs -noappend -nopad
+</span></span><span style="display:flex;"><span>unsquashfs -s frostlink-baseline.squashfs</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Baseline SquashFS construction"
+    src="/images/frost-link-router-14.png"
+    ></figure>
+</p>
+<table>
+	<thead>
+			<tr>
+					<th>Property</th>
+					<th style="text-align: right">Original</th>
+					<th style="text-align: right">Rebuilt</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Payload bytes</td>
+					<td style="text-align: right">12,326,486</td>
+					<td style="text-align: right">12,197,486</td>
+			</tr>
+			<tr>
+					<td>Inodes</td>
+					<td style="text-align: right">2190</td>
+					<td style="text-align: right">2190</td>
+			</tr>
+			<tr>
+					<td>Regular files</td>
+					<td style="text-align: right">1831</td>
+					<td style="text-align: right">1831</td>
+			</tr>
+			<tr>
+					<td>Directories</td>
+					<td style="text-align: right">128</td>
+					<td style="text-align: right">128</td>
+			</tr>
+			<tr>
+					<td>Symlinks</td>
+					<td style="text-align: right">230</td>
+					<td style="text-align: right">230</td>
+			</tr>
+			<tr>
+					<td>Device nodes</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+			</tr>
+			<tr>
+					<td>Fragments</td>
+					<td style="text-align: right">96</td>
+					<td style="text-align: right">96</td>
+			</tr>
+	</tbody>
+</table>
+<p>The compressed representation differs by 129,000 bytes. That alone does not imply that the reconstructed filesystem has lost information. To test semantic equivalence, I extracted the rebuilt image and compared its metadata and regular file hashes:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo unsquashfs -d frostlink-baseline-rootfs frostlink-baseline.squashfs
+</span></span><span style="display:flex;"><span>sudo find frostlink-rootfs -printf <span style="color:#e6db74">&#39;%y %m %U:%G %P %l\n&#39;</span> | sort &gt; baseline-original.txt
+</span></span><span style="display:flex;"><span>sudo find frostlink-baseline-rootfs -printf <span style="color:#e6db74">&#39;%y %m %U:%G %P %l\n&#39;</span> | sort &gt; baseline-rebuilt.txt
+</span></span><span style="display:flex;"><span>diff -u baseline-original.txt baseline-rebuilt.txt</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Comparing extracted filesystem metadata"
+    src="/images/frost-link-router-15.png"
+    ></figure>
+</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bash -c <span style="color:#e6db74">&#39;cd frostlink-rootfs &amp;&amp; find . -type f -exec sha256sum {} + | sort&#39;</span> &gt; original-sha256.txt
+</span></span><span style="display:flex;"><span>sudo bash -c <span style="color:#e6db74">&#39;cd frostlink-baseline-rootfs &amp;&amp; find . -type f -exec sha256sum {} + | sort&#39;</span> &gt; rebuilt-sha256.txt
+</span></span><span style="display:flex;"><span>diff -u original-sha256.txt rebuilt-sha256.txt</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Comparing file content hashes"
+    src="/images/frost-link-router-16.png"
+    ></figure>
+</p>
+<p>Neither comparison produced differences. I separately verified the device numbers because the earlier inventory did not record them:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo stat -c <span style="color:#e6db74">&#39;%F %a %u:%g %t:%T&#39;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  frostlink-rootfs/dev/console frostlink-baseline-rootfs/dev/console</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Verifying character device metadata"
+    src="/images/frost-link-router-17.png"
+    ></figure>
+</p>
+<p>Both entries returned <code>character special file 600 0:0 5:1</code>. I did not perform the proposed exhaustive timestamp comparison; therefore this is not a claim of byte-for-byte or complete metadata equivalence. It is a verified baseline for the properties tested.</p>
+
+<h3 class="relative group">Rebuilding the firmware container and validating the baseline
+    <div id="rebuilding-the-firmware-container-and-validating-the-baseline" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rebuilding-the-firmware-container-and-validating-the-baseline" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>I used a small Python script to reconstruct the FRST container around the baseline SquashFS payload. The script calculates the payload size and CRC32, preserving the observed fourth header field of 1.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> struct
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> zlib
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> pathlib <span style="color:#f92672">import</span> Path
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>payload <span style="color:#f92672">=</span> Path(<span style="color:#e6db74">&#39;frostlink-baseline.squashfs&#39;</span>)<span style="color:#f92672">.</span>read_bytes()
+</span></span><span style="display:flex;"><span>header <span style="color:#f92672">=</span> struct<span style="color:#f92672">.</span>pack(<span style="color:#e6db74">&#39;&lt;4sIII&#39;</span>, <span style="color:#e6db74">b</span><span style="color:#e6db74">&#39;FRST&#39;</span>, len(payload),
+</span></span><span style="display:flex;"><span>                     zlib<span style="color:#f92672">.</span>crc32(payload) <span style="color:#f92672">&amp;</span> <span style="color:#ae81ff">0xffffffff</span>, <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>Path(<span style="color:#e6db74">&#39;frostlink-baseline.bin&#39;</span>)<span style="color:#f92672">.</span>write_bytes(header <span style="color:#f92672">+</span> payload)</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 rebuild_firmware.py
+</span></span><span style="display:flex;"><span>xxd -l <span style="color:#ae81ff">96</span> frostlink-baseline.bin
+</span></span><span style="display:flex;"><span>sha256sum frostlink-baseline.bin
+</span></span><span style="display:flex;"><span>tail -c +17 frostlink-baseline.bin | cmp - frostlink-baseline.squashfs</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Reconstructed FRST baseline header"
+    src="/images/frost-link-router-18.png"
+    ></figure>
+</p>
+<p>The baseline container was 12,197,502 bytes with CRC32 <code>0xC5CF972C</code>. I flashed it through the challenge portal. The device rebooted into CUSTOM firmware and both SAT LINK and SSH reported UP.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Successful baseline firmware boot"
+    src="/images/frost-link-router-19.png"
+    ></figure>
+</p>
+<p>This is stronger evidence than simply producing a valid SquashFS file. It demonstrates that the portal accepts this reconstructed container and that the reported services survive the boot. It does not establish that every possible validation check is absent.</p>
+
+<h3 class="relative group">Establishing management access
+    <div id="establishing-management-access" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#establishing-management-access" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>I next examined the existing authentication configuration. The firmware had Dropbear password authentication and root password authentication enabled, with root using <code>/bin/ash</code>. The other listed accounts used <code>/bin/false</code>. The server host keys were present, but no <code>authorized_keys</code> file was found. The root shadow entry had a password hash rather than an empty or visibly locked password field.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Dropbear configuration and account inventory"
+    src="/images/frost-link-router-20.png"
+    ></figure>
+</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Checking account and authorized-key status"
+    src="/images/frost-link-router-21.png"
+    ></figure>
+</p>
+<p>The challenge explicitly permits firmware modification to establish access. I chose a dedicated ED25519 key pair for the lab instance rather than password cracking, and worked in a separate copy of the verified baseline. I configured the public key as the sole intended file addition, leaving the private key on Kali. No private key or passphrase is included in this writeup.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Dedicated challenge key generation"
+    src="/images/frost-link-router-22.png"
+    ></figure>
+</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Public-key file permissions"
+    src="/images/frost-link-router-23.png"
+    ></figure>
+</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Confirming the intended filesystem difference"
+    src="/images/frost-link-router-24.png"
+    ></figure>
+</p>
+<p>The directory comparison reported only the new <code>authorized_keys</code> file under <code>/etc/dropbear</code>. Its mode was <code>0600</code> and its owner was root. I used the same reconstruction parameters as before. The resulting SquashFS image contained one additional regular file and inode, while the directory, symlink, device and fragment counts remained unchanged.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Modified SquashFS image statistics"
+    src="/images/frost-link-router-25.png"
+    ></figure>
+</p>
+<p>The custom container used the same observed header format. The new payload was 12,197,642 bytes, the CRC32 was <code>0x29E9D396</code>, and the complete container was 12,197,658 bytes.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Modified firmware container verification"
+    src="/images/frost-link-router-26.png"
+    ></figure>
+</p>
+<p>I uploaded the resulting <code>frostlink-custom.bin</code> to my dedicated instance. Both status indicators remained UP after reboot.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Custom firmware running"
+    src="/images/frost-link-router-27.png"
+    ></figure>
+</p>
+<p>Finally, I connected to the challenge SSH endpoint with the dedicated key. The BusyBox shell and subsequent <code>id</code> output confirmed root access. The SSH client also issued a warning about the absence of post-quantum key exchange; this was unrelated to the successful authentication or FLNK encryption.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Successful root SSH session"
+    src="/images/frost-link-router-28.png"
+    ></figure>
+</p>
+
+<h3 class="relative group">Verifying the network hypothesis at runtime
+    <div id="verifying-the-network-hypothesis-at-runtime" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#verifying-the-network-hypothesis-at-runtime" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The static analysis predicted a UDP relay on port 9477. I now had the opportunity to test that prediction directly on the challenge device.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>id
+</span></span><span style="display:flex;"><span>ip addr show
+</span></span><span style="display:flex;"><span>ip route show
+</span></span><span style="display:flex;"><span>ps w | grep frostlink
+</span></span><span style="display:flex;"><span>tcpdump -D
+</span></span><span style="display:flex;"><span>netstat -lnup</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Runtime network interfaces, routing and socket inventory"
+    src="/images/frost-link-router-29.png"
+    ></figure>
+</p>
+<table>
+	<thead>
+			<tr>
+					<th>Interface</th>
+					<th>Observed IPv4 address</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>eth0</code></td>
+					<td><code>192.168.76.15/24</code></td>
+					<td>Management</td>
+			</tr>
+			<tr>
+					<td><code>wlan0</code></td>
+					<td><code>10.147.0.2/24</code></td>
+					<td>Satellite uplink</td>
+			</tr>
+			<tr>
+					<td><code>wlan1</code></td>
+					<td><code>10.148.0.1/24</code></td>
+					<td>Client downlink</td>
+			</tr>
+	</tbody>
+</table>
+<p>The <code>hwsim0</code> interface is consistent with a simulated wireless environment. The Python daemon was running as root (PID 1390 in this instance), listening on <code>0.0.0.0:9477</code>. This confirms the static analysis of the listening socket, rather than merely inferring it from configuration.</p>
+<p>I captured traffic on the uplink to avoid collecting redundant copies of messages forwarded to multiple clients:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tcpdump -i wlan0 -nn -s <span style="color:#ae81ff">0</span> -c <span style="color:#ae81ff">10</span> <span style="color:#e6db74">&#39;udp port 9477&#39;</span>
+</span></span><span style="display:flex;"><span>tcpdump -i wlan0 -nn -s <span style="color:#ae81ff">0</span> -w /tmp/frostlink-uplink.pcap <span style="color:#e6db74">&#39;udp port 9477&#39;</span></span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Capturing satellite uplink packets"
+    src="/images/frost-link-router-30.png"
+    ></figure>
+</p>
+<p>The first observation showed regular traffic from <code>10.147.0.1:55712</code> to <code>10.147.0.2:9477</code> with UDP payloads of 144 bytes. I stopped the second capture after 20 packets, with no kernel drops, and transferred it to Kali using SCP. All activity was confined to the dedicated challenge instance.</p>
+
+<h3 class="relative group">Offline packet analysis and decryption
+    <div id="offline-packet-analysis-and-decryption" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#offline-packet-analysis-and-decryption" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>I provided the PCAP, recovered <code>uplink.key</code> and <code>frostlink_proto.py</code> to ChatGPT for offline analysis. The original packet capture has SHA-256:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>a3214eb050f6f3cdd8004002a04277d653ebd8c3490db93e07a500e7591dac30</span></span></code></pre></div></div>
+<p>The first packet begins with <code>FLNK</code>, version 1 and message type 1. Its timestamp is 1796200240 and its IV is <code>8f600c304bd518f74b39a7649dab6327</code>. Its 144-byte UDP payload consists of a 32-byte header and 112 bytes of ciphertext (seven AES blocks).</p>
+<p>The original codec exposes <code>load_key()</code> and <code>decode()</code>. ChatGPT used the <code>cryptography</code> library instead of PyCryptodome in its environment, implementing the same AES-CBC and PKCS#7 operations. The analysis was rerun during preparation of this article against the original capture and key. Every packet decrypted into a valid JSON object.</p>
+<p>For clarity, the essential operation is shown below as an offline example using a single already extracted FLNK datagram. It does not require any connection to the router:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Using the original challenge codec, with PyCryptodome installed:</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> frostlink_proto <span style="color:#f92672">import</span> load_key, decode
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># datagram is the UDP application payload from the local capture.</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># The key is the original 32-byte lab key, not its hex representation.</span>
+</span></span><span style="display:flex;"><span>key <span style="color:#f92672">=</span> load_key(<span style="color:#e6db74">&#39;uplink.key&#39;</span>)
+</span></span><span style="display:flex;"><span>packet <span style="color:#f92672">=</span> decode(key, datagram)
+</span></span><span style="display:flex;"><span>print(packet<span style="color:#f92672">.</span>msg_type, packet<span style="color:#f92672">.</span>payload)</span></span></code></pre></div></div>
+<p>The actual analysis parsed the PCAP global header and individual packet records, then Ethernet, IPv4 and UDP headers to isolate each application payload. It checked the FLNK magic and version, read the IV at offset <code>0x10</code>, decrypted the bytes after offset <code>0x20</code>, validated the padding and parsed the resulting JSON.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Message type</th>
+					<th style="text-align: right">Count</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Telemetry (<code>0x01</code>)</td>
+					<td style="text-align: right">17</td>
+			</tr>
+			<tr>
+					<td>Command (<code>0x02</code>)</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>Beacon (<code>0x03</code>)</td>
+					<td style="text-align: right">3</td>
+			</tr>
+			<tr>
+					<td>Unique IVs</td>
+					<td style="text-align: right">20</td>
+			</tr>
+			<tr>
+					<td>Decryption failures</td>
+					<td style="text-align: right">0</td>
+			</tr>
+	</tbody>
+</table>
+<p>The captured telemetry includes coordinates, signal strength (<code>rssi</code>), a satellite identifier and a <code>targets</code> field. For example, packet 1 contains:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;sat_id&#34;</span>: <span style="color:#e6db74">&#34;FL-00147&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;recipient&#34;</span>: <span style="color:#e6db74">&#34;icecam-07&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;lat&#34;</span>: <span style="color:#ae81ff">89.54642</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;lon&#34;</span>: <span style="color:#ae81ff">20.34286</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;rssi&#34;</span>: <span style="color:#ae81ff">-71</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;targets&#34;</span>: <span style="color:#ae81ff">360</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The <code>targets</code> values vary in this capture rather than increasing monotonically. Tangle&rsquo;s closing dialogue describes an increasing counter as part of the story; I distinguish that narrative from the packet evidence rather than treating it as a measured property of this sample.</p>
 
 <h3 class="relative group">Final result
     <div id="final-result" class="anchor"></div>
@@ -926,6 +1737,28 @@ Once you’re in, find out what that box has been saying all this time. Good hun
     </span>
     
 </h3>
+<p>Packet 2 contains the first beacon, addressed to <code>ALL</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;sat_id&#34;</span>: <span style="color:#e6db74">&#34;FL-00147&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;recipient&#34;</span>: <span style="color:#e6db74">&#34;ALL&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;status&#34;</span>: <span style="color:#e6db74">&#34;NOMINAL&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;directive&#34;</span>: <span style="color:#e6db74">&#34;frostlink{c0ld_w4r_in_the_c10uds}&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The same directive appears in packets 10 and 17, with different IVs and timestamps spaced 30 seconds apart. This repeat observation supports the conclusion that the directive is being periodically broadcast, rather than being an isolated message.</p>
+<p>The recovered flag is <code>frostlink{c0ld_w4r_in_the_c10uds}</code>. I submitted it in the badge and it was accepted. Tangle&rsquo;s closing dialogue below records the outcome; a separate badge screenshot is unnecessary.</p>
+
+<h3 class="relative group">What made the investigation work
+    <div id="what-made-the-investigation-work" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#what-made-the-investigation-work" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The interesting part of this challenge is the chain of trust boundaries. Physical access exposes firmware. The firmware exposes a protocol implementation and symmetric key. The reconstruction test establishes that the firmware portal accepts a changed image. Management access provides the telemetry needed to answer the original question. None of these observations alone would have answered it.</p>
+<p>From a defender&rsquo;s perspective, CRC32 is not an adequate authenticity control. Signed firmware with a protected trust anchor, carefully managed device-specific keys, authenticated encryption, restricted management access and controlled physical debug interfaces would address different parts of the observed chain. The absence of a visible MAC in the codec is distinct from the failure to protect key material; fixing one does not automatically fix the other.</p>
+<p>The baseline experiment was especially useful. It converted a potentially ambiguous boot failure into a controlled comparison, and demonstrated why a firmware investigation should account for file metadata as well as file contents. That is the part of this challenge I would carry into other investigations.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>

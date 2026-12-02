@@ -7,12 +7,12 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Tue, 01 Dec 2026 15:11:02 +0100</lastBuildDate><atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 02 Dec 2026 08:33:22 +0100</lastBuildDate><atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>HHC2026</title>
       <link>http://localhost:1313/tags/hhc2026/</link>
-      <pubDate>Tue, 01 Dec 2026 15:11:02 +0100</pubDate>
+      <pubDate>Wed, 02 Dec 2026 08:33:22 +0100</pubDate>
       
       <guid>http://localhost:1313/tags/hhc2026/</guid>
       <description></description>
@@ -85,46 +85,6 @@
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>http://localhost:1313/tags/sans/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Command Injection</title>
-      <link>http://localhost:1313/tags/command-injection/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>http://localhost:1313/tags/command-injection/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Kubernetes</title>
-      <link>http://localhost:1313/tags/kubernetes/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>http://localhost:1313/tags/kubernetes/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Privilege Escalation</title>
-      <link>http://localhost:1313/tags/privilege-escalation/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>http://localhost:1313/tags/privilege-escalation/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>RBAC</title>
-      <link>http://localhost:1313/tags/rbac/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>http://localhost:1313/tags/rbac/</guid>
       <description></description>
       
     </item>
