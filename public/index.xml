@@ -7,7 +7,17 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Wed, 02 Dec 2026 08:33:22 +0100</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 02 Dec 2026 10:03:24 +0100</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Frostlink Sabotage</title>
+      <link>http://localhost:1313/articles/frostlink-sabotage/</link>
+      <pubDate>Wed, 02 Dec 2026 10:03:24 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/frostlink-sabotage/</guid>
+      <description>&lt;p&gt;&lt;figure&gt;&lt;img&#xA;    class=&#34;my-0 rounded-md&#34;&#xA;    loading=&#34;lazy&#34;&#xA;    decoding=&#34;async&#34;&#xA;    fetchpriority=&#34;low&#34;&#xA;    alt=&#34;Angel Candysalt&#34;&#xA;    src=&#34;http://localhost:1313/characters/frostlink-sabotage-angelcandysalt.png&#34;&#xA;    &gt;&lt;/figure&gt;&#xA;&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Objective&#xA;    &lt;div id=&#34;objective&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#objective&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Difficulty&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Description&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;5/5&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Angel Candysalt in Cold Storage needs Jack&amp;rsquo;s Christmas Eve launch stopped. Reach Mission Control and hold the emergency stop before the countdown runs out. The terminal opens once every other objective is complete.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;NPC mission statement&#xA;    &lt;div id=&#34;npc-mission-statement&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#npc-mission-statement&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;blockquote&gt;&lt;p&gt;I tried counting. Lost my place somewhere around &amp;ldquo;far too many.&amp;rdquo; Look down that aisle. I can&amp;rsquo;t even see where it ends.&lt;/p&gt;&#xA;&lt;p&gt;All those watchers in the glyphs&amp;hellip; I thought they meant the ones already overhead. This looks like a whole sky&amp;rsquo;s worth waiting for a ride.&lt;/p&gt;&#xA;&lt;p&gt;The launch rocket&amp;rsquo;s called FrostX, and the big crate on top is the Command Core: the brain that wakes up every satellite already in orbit.&lt;/p&gt;&#xA;&lt;p&gt;I&amp;rsquo;d wager this is what Jack means to launch. Find a way into those controls, and let&amp;rsquo;s make sure this lot stays in storage.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
     
     <item>
       <title>Frostlink Router</title>
