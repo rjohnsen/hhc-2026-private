@@ -167,6 +167,16 @@
   
   
 
+  
+  
+  
+  
+  <script
+    defer
+    type="text/javascript"
+    src="/js/mermaid.bundle.46b132e3a662f3d83161af5fa3dce5785effe58ef1ee04e8c4477519a61bbee200207c15029d5f89a98d1bb106e9bf2a9148f8b2d0d318c2a107f3fa63128ab4.js"
+    integrity="sha512-RrEy46Zi89gxYa9fo9zleF7/5Y7x7gToxEd1GaYbvuIAIHwVAp1fiamNG7EG6b8qkUj4stDTGMKhB/P6YxKKtA=="></script>
+
 
 
 
@@ -383,7 +393,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/frostlink-router/",
-    "wordCount":  3214 
+    "wordCount":  3257 
   }]
   </script>
 
@@ -698,7 +708,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-02T08:33:22&#43;01:00">December 2, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3214 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+      <time datetime="2026-12-02T08:33:22&#43;01:00">December 2, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3257 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
     
 
     
@@ -1318,19 +1328,20 @@
 	</tbody>
 </table>
 <p>The daemon binds a UDP socket to <code>0.0.0.0:9477</code> by default. The configured interface names describe the intended topology, but the Python implementation does not explicitly bind the socket to those interfaces. Routing is left to the operating system.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Satellite uplink (wlan0)
-</span></span><span style="display:flex;"><span>         |
-</span></span><span style="display:flex;"><span>         v
-</span></span><span style="display:flex;"><span>  Receive FLNK datagram
-</span></span><span style="display:flex;"><span>         |
-</span></span><span style="display:flex;"><span>  Decode with uplink.key
-</span></span><span style="display:flex;"><span>         |
-</span></span><span style="display:flex;"><span>  Resolve JSON recipient
-</span></span><span style="display:flex;"><span>         |
-</span></span><span style="display:flex;"><span>  Encode with same key, fresh IV
-</span></span><span style="display:flex;"><span>         |
-</span></span><span style="display:flex;"><span>         v
-</span></span><span style="display:flex;"><span> Client downlink (wlan1)</span></span></code></pre></div></div>
+<pre class="not-prose mermaid">
+flowchart TD
+    A["Satellite uplink (wlan0)"] --> B["Receive FLNK datagram"]
+    B --> C["Validate header and decrypt AES-256-CBC using uplink.key"]
+    C -->|Invalid packet| X["Drop packet"]
+    C -->|Valid JSON| D{"Resolve recipient"}
+    D -->|ALL| E["Select all configured clients"]
+    D -->|Known client| F["Select matching client address"]
+    D -->|Unknown client| X
+    E --> G["Re-encrypt for each destination using the same key and a fresh IV"]
+    F --> G
+    G --> H["Forward UDP datagram via client downlink (wlan1)"]
+</pre>
+
 <p>The most important finding is not that AES-CBC is weak. It is that the device distributes the symmetric key inside the firmware, uses it for both directions and implements no visible message authentication tag or MAC in the FLNK codec. The key file is 32 bytes and has mode <code>0644</code>. Anyone able to obtain the firmware obtains the material needed to interpret a matching capture.</p>
 
 <h3 class="relative group">Establishing a reconstruction baseline

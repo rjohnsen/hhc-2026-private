@@ -221,21 +221,19 @@ The configuration identifies `wlan0` as the uplink, `wlan1` as the downlink, UDP
 
 The daemon binds a UDP socket to `0.0.0.0:9477` by default. The configured interface names describe the intended topology, but the Python implementation does not explicitly bind the socket to those interfaces. Routing is left to the operating system.
 
-```text
-Satellite uplink (wlan0)
-         |
-         v
-  Receive FLNK datagram
-         |
-  Decode with uplink.key
-         |
-  Resolve JSON recipient
-         |
-  Encode with same key, fresh IV
-         |
-         v
- Client downlink (wlan1)
-```
+{{< mermaid >}}
+flowchart TD
+    A["Satellite uplink (wlan0)"] --> B["Receive FLNK datagram"]
+    B --> C["Validate header and decrypt AES-256-CBC using uplink.key"]
+    C -->|Invalid packet| X["Drop packet"]
+    C -->|Valid JSON| D{"Resolve recipient"}
+    D -->|ALL| E["Select all configured clients"]
+    D -->|Known client| F["Select matching client address"]
+    D -->|Unknown client| X
+    E --> G["Re-encrypt for each destination using the same key and a fresh IV"]
+    F --> G
+    G --> H["Forward UDP datagram via client downlink (wlan1)"]
+{{< /mermaid >}}
 
 The most important finding is not that AES-CBC is weak. It is that the device distributes the symmetric key inside the firmware, uses it for both directions and implements no visible message authentication tag or MAC in the FLNK codec. The key file is 32 bytes and has mode `0644`. Anyone able to obtain the firmware obtains the material needed to interpret a matching capture.
 
@@ -499,3 +497,4 @@ The baseline experiment was especially useful. It converted a potentially ambigu
 > The traffic is encrypted, but whatever decrypts it on the router side needs the same key you do. Everything after that is just patience and a packet capture.
 
 > Once you can modify what's inside, you can also modify who's allowed in. From there, listen to what crosses the wire, and look for what's decrypting it.
+
