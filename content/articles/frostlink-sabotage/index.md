@@ -48,7 +48,19 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 ## NPC closing words
 
-> Insert the NPC's closing dialogue after completing the challenge.
+> YOU DID IT! Emergency stop held, and the tower arm knocked FrostX right off its pad. The Command Core never left the ground!
+> 
+> The new ones never leave the ground, and the ones already up there will never wake up. That's the biggest treasure I've ever not let someone steal.
+> 
+> Oh, and this was taped to the launch console. Addressed to "whoever grounded my ship." I didn't read it. I read it.
+> 
+> You might be the second-greatest treasure hunter alive. Go tell Santa; he's back at the castle, off the Castle Approach. I'll be here, looking magnificent next to a very expensive heap of scrap.
+> 
+> Countdown frozen, network dark, rocket horizontal. Try not to look too smug. That's my job.
+> 
+> Wait. Shifty has my WHAT? From a train station? Out loud?
+> 
+> ...I'm changing banks. And I'm buying earplugs for every train station on Earth. Anyways.
 
 ## Hints
 
@@ -82,5 +94,16 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 > Once the approved audit program is back in place, the Relay still has an uplink utility. Its help text shows how to return manual routing to Mission Control.
 
-<!-- Optional: ## Extras -->
+## Extras
+
+The NPC mentioned a folded note taped to the launch console. This is the content:
+
+> Note on FrostShip Letterhead
+> A folded note, taped to the launch console and addressed in neat, cold handwriting:
+> 
+> "To whoever grounded my ship. Satellites can be rebuilt. Rockets can be rebuilt. I was going to give every child exactly the Christmas they deserved, measured fairly, without favorites. Now they'll get whatever Santa decides. Enjoy your cocoa. —J.F."
+> 
+> Below it, in smaller writing: "P.S. Tell the one with the hats it was 4,812. He was right."
+
+
 
