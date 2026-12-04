@@ -7,7 +7,17 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Wed, 02 Dec 2026 10:03:24 +0100</lastBuildDate><atom:link href="http://localhost:1313/tags/hhc2026/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 02 Dec 2026 14:33:09 +0100</lastBuildDate><atom:link href="http://localhost:1313/tags/hhc2026/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>End Game</title>
+      <link>http://localhost:1313/articles/end-game/</link>
+      <pubDate>Wed, 02 Dec 2026 14:33:09 +0100</pubDate>
+      
+      <guid>http://localhost:1313/articles/end-game/</guid>
+      <description>The conclusion of the 2026 Holiday Hack Challenge, and one more block of ice.</description>
+      
+    </item>
     
     <item>
       <title>Frostlink Sabotage</title>
