@@ -2,6 +2,7 @@
 title = 'Holiday Hack Orientation'
 date = 2026-11-19T14:26:48+01:00
 draft = false
+weight = 1
 description = 'Meeting the first NPC, completing HumanCHECK and learning how objective completion is recorded.'
 summary = 'The orientation establishes the difference between a terminal result and the badge or story acknowledgement used throughout the report.'
 tags = ['HHC2026']

@@ -3,6 +3,9 @@ locale = 'en-GB'
 title = 'Holiday Hack Challenge 2026'
 theme = 'blowfish'
 
+[pagination]
+  pagerSize = 100
+
 [params]
   mainSections = ["articles"]
 

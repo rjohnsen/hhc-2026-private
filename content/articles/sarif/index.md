@@ -2,6 +2,7 @@
 title = 'SARIF'
 date = 2026-11-27T13:55:04+01:00
 draft = false
+weight = 10
 description = 'Investigating and remediating security findings in the North Pole Gift Registry using a SARIF report.'
 summary = 'A practical exercise in secure code review and vulnerability remediation, covering hardcoded credentials, SQL injection and OS command injection.'
 tags = ['HHC2026']

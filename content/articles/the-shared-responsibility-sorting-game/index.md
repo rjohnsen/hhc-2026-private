@@ -2,6 +2,7 @@
 title = 'The Shared Responsibility Sorting Game'
 date = 2026-11-20T09:52:31+01:00
 draft = false
+weight = 3
 description = 'Reverse engineering Cloud Trail and automating the shared responsibility challenge through its REST API.'
 summary = 'An investigation of Cloud Trail, its React application and REST API, culminating in an automated solver that successfully completes the challenge.'
 tags = ['HHC2026']

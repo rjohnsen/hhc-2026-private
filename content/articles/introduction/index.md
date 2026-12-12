@@ -2,6 +2,8 @@
 title: "Introduction"
 date: 2026-11-19
 draft: false
+build:
+  list: never
 description: "A two-playthrough investigation of Holiday Hack Challenge 2026, combining a human-led expedition with an AI-assisted campaign."
 tags: ["HHC", "SANS"]
 categories: ["Introduction"]

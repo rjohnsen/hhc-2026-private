@@ -2,6 +2,7 @@
 title = 'Holiday Hack Hero'
 date = 2026-11-20T08:16:36+01:00
 draft = false
+weight = 2
 description = 'Reverse engineering Holiday Hack Hero and automating the Expert song through its own hit-detection logic.'
 summary = 'The Expert finale was too fast to play comfortably. Rather than chasing notes on screen, I inspected the JavaScript game state and built an autoplayer around the existing hit-detection method.'
 tags = ['HHC2026', 'JavaScript', 'Reverse Engineering', 'Automation']

@@ -2,6 +2,7 @@
 title = 'Phrishing'
 date = 2026-12-01T11:43:56+01:00
 draft = false
+weight = 19
 description = 'From an overlooked multifunction printer to a FrostLink Engineering mailbox using QR-code device authorisation phishing.'
 summary = 'An internal pivot, weak printer credentials, job-log intelligence, a printed QR lure, and OAuth device-code authorisation expose Project Permafrost.'
 tags = ['HHC2026']

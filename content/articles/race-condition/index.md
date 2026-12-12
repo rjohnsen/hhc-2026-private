@@ -2,6 +2,7 @@
 title = 'Race Condition'
 date = 2026-11-29T14:38:26+01:00
 draft = false
+weight = 14
 description = 'Investigating and exploiting a filesystem-based TOCTOU race condition in the Santa Secure Decryptor through static analysis, runtime observation, and metadata manipulation.'
 summary = 'A hypothesis-driven investigation into how predictable cryptographic metadata and insecure temporary application state can be exploited to bypass an application-level authorisation control.'
 tags = ['HHC2026']

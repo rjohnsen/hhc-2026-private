@@ -2,6 +2,7 @@
 title = '3D Printer'
 date = 2026-11-30T10:34:41+01:00
 draft = false
+weight = 17
 description = 'Recovering both HomeForge administrator factors from a diagnostic USB capture and stopping a compromised print farm.'
 summary = 'Keyboard and printer telemetry in one maintenance capture defeated the intended separation between a password and a model-derived second factor.'
 tags = ['HHC2026']

@@ -2,6 +2,7 @@
 title = 'SQL Injection'
 date = 2026-11-27T11:03:50+01:00
 draft = false
+weight = 8
 description = 'Exploiting SQL injection in the North Pole Task Tracker to bypass authentication and recover both to-do lists.'
 summary = 'From authentication bypass to SQLite schema enumeration and cross-user data exposure.'
 tags = ['HHC2026']

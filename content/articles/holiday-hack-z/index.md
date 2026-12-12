@@ -2,6 +2,7 @@
 title = 'Holiday Hack Z: Freezer Dream Tournament'
 date = 2026-11-22T09:56:08+01:00
 draft = false
+weight = 5
 description = 'Reverse engineering a Godot web game, recovering its save-file signing key, and exploiting trusted combat statistics in a signed Tournament save.'
 summary = 'A reproducible walkthrough of Godot PCK extraction, HHZ save-file decoding, HMAC-SHA256 re-signing, and server-verified combat-stat manipulation on the path to Jack Frost.'
 tags = ['HHC2026']
