@@ -1,7 +1,7 @@
 +++
 title = 'Reversing Introduction'
 date = 2026-11-29T13:49:58+01:00
-draft = true
+draft = false
 description = 'Tracing a hidden debug path in a Linux binary and identifying a stack-based buffer overflow with Ghidra.'
 summary = 'A nine-step reverse engineering investigation: from compiler strings and control flow to a hidden modulo-42 debug menu and an unsafe strcpy.'
 tags = ['HHC2026']
@@ -151,7 +151,7 @@ int func_math_operation(int value)
 }
 ```
 
-The assembly is more elaborate than the C code. It includes an `imul` with the constant `0x30c30c31`, followed by arithmetic shifts and subtraction. This is a compiler optimization for division by a constant, sometimes called *division by an invariant integer*. Ghidra reconstructs those instructions as the much simpler `% 0x2a` expression.
+The assembly is more elaborate than the C code. It includes an `imul` with the constant `0x30c30c31`, followed by arithmetic shifts and subtraction. This is a compiler optimisation for division by a constant, sometimes called *division by an invariant integer*. Ghidra reconstructs those instructions as the much simpler `% 0x2a` expression.
 
 **Step 3 answer:** `modulo`
 
@@ -353,6 +353,12 @@ For reference, the accepted answers were:
 The analysis established two separate problems. First, a debug feature was reachable through an undocumented, predictable menu condition. Second, that feature exposed a function that copied attacker-controlled input into an undersized stack buffer. The first problem made the second reachable; the second created the memory-safety vulnerability.
 
 One additional finding deserves a note: the binary contains a function named `func_trampoline` with a `jmp esp` instruction at `0x08049298`. This was **not required to complete Reversing Introduction**, and I did not execute an exploit against the binary here. Its presence is nevertheless worth recording for the follow-on **Buffer Overflow** challenge mentioned by Poinsettia.
+
+## Customer assessment
+
+**Finding and impact.** Static analysis identified a hidden modulo-42 debug path and an unsafe `strcpy` into a fixed-size buffer. The learning platform accepted all nine answers. That proves the guided reverse-engineering result; the separate [Buffer Overflow](/articles/buffer-overflow/) exercise demonstrates exploitability rather than this article alone doing so.
+
+**Recommendation.** Remove or gate production debug functions, bound copies to the actual destination size and compile with stack protection, PIE and a non-executable stack. Review the input path end to end: finding `strcpy` in a binary is a lead, while controlled input reaching that call is the evidence needed for a practical finding.
 
 ## NPC closing words
 

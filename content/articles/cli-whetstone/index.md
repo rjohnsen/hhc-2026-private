@@ -1,7 +1,7 @@
 +++
 title = 'CLI Whetstone'
 date = 2026-11-27T07:59:24+01:00
-draft = true
+draft = false
 description = 'WebSocket protocol analysis and a self-learning Playwright solver for the CLI Whetstone challenge.'
 summary = 'I used the game’s own feedback loop to build a persistent answer database and defeat both predictors with 12 correct answers and 60 points.'
 tags = ['HHC2026']
@@ -421,6 +421,12 @@ From a security perspective, this challenge illustrates the difference between e
 The assumption that a player would independently determine the answer during each match did not hold. By collecting the information disclosed through the application's normal feedback mechanism, I was able to replace manual answer selection with a deterministic lookup.
 
 The individual responses were not particularly interesting from a security perspective. It was their aggregation and reuse across multiple matches that made the automation effective.
+
+## Customer assessment
+
+**Finding and impact.** The two observed matches reused enough question content for the solver to learn correct answers from feedback and submit them through the game's own client function. The server reported 12 correct answers and a 60-point win. This demonstrates answer-bank reuse and automation, not a general ability to reason about new CLI tasks or a server-side authentication bypass.
+
+**Recommendation.** If the score is meant to measure live knowledge, vary question templates and instances, limit direct answer disclosure across repeat attempts and assess whether responses originate from the intended interaction. Keep server-reported scoring separate from client reaction-time measurements; the reported mean of 188.75 ms describes this solver match only.
 
 ## NPC closing words
 

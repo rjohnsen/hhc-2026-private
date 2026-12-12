@@ -1,9 +1,9 @@
 +++
 title = 'Holiday Portal'
 date = 2026-11-25T10:14:55+01:00
-draft = true
-description = 'Reverse engineering a Godot WebAssembly game, investigating its spectral regulator and completing nine portal chambers.'
-summary = 'From a restricted developer console to runtime memory analysis and a two-player expedition through the portal facility.'
+draft = false
+description = 'Two Holiday Portal expeditions: a manual spectral-regulator solution and an AI-assisted investigation of server-accepted progression and leaderboard timing.'
+summary = 'The rjohnsen playthrough cleared nine chambers; the later reedphish investigation traced completion packets and reached the overall leaderboard. The two results answer different questions.'
 tags = ['HHC2026']
 categories = ['Challenge']
 showTableOfContents = true
@@ -570,9 +570,29 @@ The maintenance console restricted the range of input, but that did not prevent 
 
 It is equally important not to overstate the result. The recovered code shows a separate completion protocol. `game_root.gd` detects the local player entering the exit area and emits a completion request. `main.gd` submits the request through the network client and handles the server's completion result. Accepted results update saved progression and determine the next level.
 
-I did not bypass this protocol, forge progression proofs or investigate the leaderboard's timing mechanism. The server-side implementation was not available in the recovered archive. My evidence establishes a client-side restriction bypass and successful completion through the game's ordinary progression mechanism, not a compromise of the multiplayer server.
+In this original **rjohnsen** investigation, I did not bypass the completion protocol, forge progression proofs or investigate the leaderboard's timing mechanism. The server-side implementation was not available in the recovered archive. This part of the evidence establishes a client-side restriction bypass and successful completion through the game's ordinary progression mechanism, not a compromise of the multiplayer server. A later **reedphish** investigation tested the protocol separately, as described below.
 
 That distinction is the most useful part of the investigation. Understanding where a control is enforced is just as important as understanding what the control claims to enforce.
+
+## Second expedition: reedphish and the leaderboard
+
+The manual solution above tells the story of a nine-chamber puzzle. In a later, AI-assisted investigation as **reedphish**, I asked a different question: which data does the multiplayer service actually use to validate a completion? The goal was to test the original explanation, not to recast the manual expedition as an autonomous solve.
+
+Source review found that `game_root.gd` emits a completion request, `main.gd` passes the current level token, level index and exit position to `network_client.gd`, and `main.gd` advances saved progress only after an accepted result. That establishes the client-side protocol. It does not reveal the server's validation algorithm.
+
+I then used purpose-built browser and WebSocket instrumentation to observe the `__level_state__` world-sync record and the level-completion result. The controller tested a synthetic state for a target level, retained the corresponding token and exit seal, and sent a completion request on the same room connection. Crucially, it checked the **server's accepted response and newly issued progress proof** before recording progression. An early timer experiment also showed why a requested 50 ms JavaScript delay was not a reliable measure: one captured run fired about 826 ms late during overlapping browser long tasks. Later runs moved the packet handling closer to the browser's worker transport to reduce that latency. These are observations about the client and accepted responses, not a reconstruction of the server's clock.
+
+| Check | Evidence | Meaning |
+| --- | --- | --- |
+| Manual expedition | Completion screen, recorded glyph and NPC follow-up | The original nine-chamber route completed through gameplay. |
+| Protocol experiment | Accepted level-completion result plus a new progress proof in the instrumented run | The server accepted that particular request and advanced the challenge state. |
+| Leaderboard | Dated screenshot below | The official page displayed reedphish as the only **Overall** entry, ranked first at **23.858 seconds**, when captured. |
+
+![Holiday Portal leaderboard on 7 December 2026: reedphish shown as the sole Overall entry at 23.858 seconds](/images/holiday-portal-leaderboard-2026-12-07.png)
+
+*Figure: My 7 December 2026 capture of the validated-player leaderboard. The page displayed `reedphish` (player ID suffix `7befb773`) alone in the Overall table at that moment. I observed this as the first overall listing, but a single screenshot cannot prove that no earlier entry existed or that the rank persisted. The per-level columns also contain other players; the claim concerns the Overall table only.*
+
+This second route has a different security implication from the spectral regulator bypass. A server that accepts a completion packet based on client-controlled level state and an exit coordinate risks treating a synthetic traversal as a genuine one. The observed accepted response supports that narrower statement. Without server code or controlled negative tests for every validation rule, I cannot say exactly which server-side check was absent. Nor should a low leaderboard time be equated with a human-played puzzle solve. For a real service, the fix would be to derive level identity and completion state on the server, bind each proof to the player's current attempt, and measure time using an authoritative clock.
 
 ## NPC closing words
 

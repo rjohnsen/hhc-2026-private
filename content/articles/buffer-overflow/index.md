@@ -1,7 +1,7 @@
 +++
 title = 'Buffer Overflow'
 date = 2026-11-30T10:04:54+01:00
-draft = true
+draft = false
 description = 'Exploit a 32-bit stack buffer overflow with pwntools and GDB, calculate the exact EIP offset, identify a jmp esp gadget, and redirect execution into shellcode.'
 summary = 'A guided but complete stack buffer overflow: from the first controlled crash to an interactive shell.'
 tags = ['HHC2026']
@@ -342,6 +342,12 @@ The platform opened an interactive shell and displayed **Shell Access Granted**.
 ![The exploit reaches an interactive shell and the platform records 9/9 steps.](/images/buffer-overflow-13.png)
 
 The successful shell verifies more than a controlled crash. It demonstrates the complete control-flow chain: saved EIP overwrite, stable gadget execution, transfer to ESP, and execution of attacker-supplied machine code.
+
+## Customer assessment
+
+**Finding and impact.** The observed shell demonstrates complete control-flow redirection, beyond a simple crash: the payload overwrote EIP, used a stable `jmp esp` gadget and executed stack-resident code. The challenge binary's build properties made that path practical in the lab. This does not imply that the same offsets or gadget would work against another build.
+
+**Recommendation.** Replace the unbounded copy, enforce input lengths and combine stack canaries, PIE, ASLR and a non-executable stack. The detailed [defensive perspective](#defensive-perspective) below maps each missing protection to the exploit stage it would disrupt. Verify the fix by rerunning the original payload against the rebuilt binary and confirming safe rejection.
 
 ## NPC closing words
 

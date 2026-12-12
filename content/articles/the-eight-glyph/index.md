@@ -1,7 +1,7 @@
 +++
 title = 'The Eight Glyph'
 date = 2026-12-01T10:30:06+01:00
-draft = true
+draft = false
 description = 'Decoding the eighth glyph through comparative analysis and inspection of the Holiday Hack Challenge game client.'
 summary = 'Seven known inscriptions, five unknown meanings, and a hidden spacecraft. A practical exercise in hypothesis testing, semantic analysis and client-side code inspection.'
 tags = ['HHC2026']
@@ -279,6 +279,10 @@ The result was more interesting than a conventional completion notification. The
 The transformation corroborates the client-side mapping from `queens` to `surveillance`. Jewel's subsequent dialogue confirms the presence of engines and the purpose of the room's surveillance equipment. The code had provided a preview of the narrative outcome; the successful translation and the subsequent game state provided the actual verification.
 
 What I found interesting about this challenge was how easy it was to get stuck despite having identified the correct general concepts. The problem was not a lack of data. It was the assumptions we made about that data. Inspecting the application helped explain the validation boundary, but the answer came from returning to the original evidence and reconsidering the sentence structure.
+
+## Customer assessment
+
+This objective is a reasoning and evidence exercise, not a demonstrated software vulnerability. The accepted sentence and the Queen's Chamber transformation corroborate the interpretation, while source inspection explains how the client related the altar input to a new room state. Earlier candidate readings remained hypotheses until tested. The transferable method is to compare independent clues, test a precise prediction and record the visible outcome instead of presenting a plausible translation as a fact.
 
 ## NPC closing words
 

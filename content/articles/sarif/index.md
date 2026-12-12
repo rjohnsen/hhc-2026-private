@@ -1,7 +1,7 @@
 +++
-title = 'Sarif'
+title = 'SARIF'
 date = 2026-11-27T13:55:04+01:00
-draft = true
+draft = false
 description = 'Investigating and remediating security findings in the North Pole Gift Registry using a SARIF report.'
 summary = 'A practical exercise in secure code review and vulnerability remediation, covering hardcoded credentials, SQL injection and OS command injection.'
 tags = ['HHC2026']
@@ -162,7 +162,7 @@ The vulnerability is classified as [CWE-89: Improper Neutralization of Special E
 
 **Remediation**
 
-Python's `sqlite3` module supports parameterized queries. Instead of constructing the SQL statement dynamically, we can use a placeholder and supply the recipient as a separate parameter.
+Python's `sqlite3` module supports parameterised queries. Instead of constructing the SQL statement dynamically, we can use a placeholder and supply the recipient as a separate parameter.
 
 ```python
 def find_gifts_for(recipient):
@@ -284,7 +284,7 @@ All three findings identified in the SARIF report have now been remediated and t
 | Rule ID | Remediation | Status |
 | ------- | ----------- | ------ |
 | CCC-001 | Retrieved the secret key from an environment variable | Passed |
-| CCC-002 | Replaced dynamic SQL construction with a parameterized query | Passed |
+| CCC-002 | Replaced dynamic SQL construction with a parameterised query | Passed |
 | CCC-003 | Replaced shell execution with native Python file I/O | Passed |
 
 Returning to Wunorse Openslae confirms that the objective has been completed successfully.
@@ -298,6 +298,12 @@ In both cases, the solution is to establish a clear separation between instructi
 There is also a lesson here regarding the use of automated security tools. The SARIF report was instrumental in identifying and locating the vulnerabilities, and the challenge's verification mechanism confirmed that the security issues had been addressed. However, as we observed with `find_gifts_for()`, passing the security checks does not necessarily mean that the application still behaves as intended.
 
 Security findings are starting points for investigation, not substitutes for understanding the code.
+
+## Customer assessment
+
+**Finding and impact.** The SARIF report identified three concrete defects: a hardcoded secret, SQL built from input and a shell command built from input. The challenge accepted all three remediations. The article also found a functional regression during review, which shows why a clean security scan alone is insufficient evidence of a safe release.
+
+**Recommendation.** Source secrets from a managed environment, parameterise SQL and replace shell execution with native file operations. Review each fix with both security and behaviour tests: adversarial input should no longer alter the query or command, while legitimate registry operations must still return the expected records. Preserve the SARIF rule IDs and test outcomes as a traceable repair record.
 
 ## NPC closing words
 

@@ -1,7 +1,7 @@
 +++
 title = 'End Game'
 date = 2026-12-02T14:33:09+01:00
-draft = true
+draft = false
 description = 'Returning to Santa after FrostLink Sabotage and examining the unexpected post-credits dialogue.'
 summary = 'The conclusion of the 2026 Holiday Hack Challenge, and one more block of ice.'
 tags = ['HHC2026']
@@ -61,6 +61,10 @@ After the closing conversation, the credits appeared. This marked the end of the
 ![Final screen of the end credits](/images/end-game-9.png)
 
 The credits confirmed that I had reached the narrative ending. They do not, on their own, establish that every optional objective or achievement has been completed.
+
+## Report context
+
+Santa's closing account connects the individual technical findings to a wider purpose: surveillance and automated judgement of children. That raises questions of governance and proportionality beyond the mechanics of stopping a launch. The credits establish the narrative ending, while the later ice-block observation remains an unresolved clue. I keep that distinction in the report because a memorable story is strongest when evidence and speculation are clearly labelled.
 
 ## NPC closing words
 

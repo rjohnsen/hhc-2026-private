@@ -1,0 +1,65 @@
+---
+title: "Two playthroughs, one chain of evidence"
+description: "How the two Holiday Hack Challenge 2026 playthroughs were investigated, automated and verified"
+showTableOfContents: true
+---
+
+{{< lead >}}How I used ChatGPT, Codex, specialist tools and direct verification without confusing a proposed answer with a solved objective.{{< /lead >}}
+
+## Roles and chronology
+
+**rjohnsen** is my manual player identity and the source of the original writeups. I drove the interfaces, spoke to NPCs, formed hypotheses, ran tools and recorded screenshots. ChatGPT assisted with analysis in several of those investigations; *manual* here describes who controlled and verified the playthrough, not an absence of AI assistance.
+
+**reedphish** is the later AI-assisted player identity. I used ChatGPT and Codex to inspect code, develop solvers, automate repeatable interactions and compare alternative methods with the original writeups. A solver using information learned from an existing writeup is not evidence that an agent independently discovered that solution. I identify such a dependency rather than presenting answer submission as autonomous problem solving.
+
+## Investigation loop
+
+1. **Observe the challenge surface.** Record the objective text, relevant dialogue, interface state and available artefacts.
+2. **Form a bounded hypothesis.** State what a source file, response, packet capture or screenshot appears to show and what experiment could disprove it.
+3. **Execute with a suitable tool.** Use manual interaction, a browser, static analysis or a purpose-built script. The tool selected for one challenge need not fit another.
+4. **Validate independently.** Compare local output with a server response, badge state, application behaviour or NPC acknowledgement. Preserve the mismatch when these disagree.
+5. **Record limits and revise.** An inaccessible server, expired instance, UI-only signal or failed route is recorded as such. Later evidence may narrow or overturn the initial claim.
+
+This loop matters because the challenges expose several seductive shortcuts: a client can display success before a server accepts it; an AI assistant can repeat a routing marker without being granted a privileged route; a signature can verify while a release identity is wrong; and a recorded grade can differ from the performance that produced it.
+
+{{< mermaid >}}
+flowchart LR
+    H["Human: scope and hypothesis"] --> A["ChatGPT or Codex: candidate explanation"]
+    A --> T["Browser, static analysis or specialist solver"]
+    T --> V{"Independent check"}
+    V -->|Rejected or incomplete| H
+    V -->|Server, badge or observed state| E["Evidence-backed writeup"]
+{{< /mermaid >}}
+
+The return arrow is as important as the success path: an attractive explanation that fails a server or UI check becomes a new hypothesis, not a reported result.
+
+## What the agent could and could not do
+
+The Codex project contains a browser session layer, world and objective records, CTF-mode discovery, challenge-specific adapters and verification methods. Adapters distinguish *technical completion* from *objective completion*. For Holiday Portal they also distinguish server-accepted progress from leaderboard registration. The portal adapter itself still reports that unattended campaign execution needs a specialist toolchain; the separate portal scripts and observed runs should therefore not be described as one fully autonomous campaign command.
+
+The working repository contains **14 objective lifecycle records** marked `verified_complete`. All 14 use an observed CTF badge class as objective-completion evidence; **six explicitly say that state was imported from an authoritative badge observation**. Those records establish what the badge displayed, not how the corresponding challenge was solved. I therefore separate four claims that are easy to conflate:
+
+1. **Proposed method:** a hypothesis, source analysis or plan, labelled as such.
+2. **Executed method:** a run trace or reproducible interaction with the challenge.
+3. **Accepted technical result:** an application or server response tied to that run.
+4. **Completed objective:** badge, official record or NPC/story acknowledgement.
+
+Where only the last row is available, the report claims completion but does not credit an agent with independently deriving the method. This is particularly important when the manual writeup supplied an answer or an earlier script supplied the route.
+
+The most convincing AI contribution is a transparent improvement over a manual route. In [Holiday Portal](/articles/holiday-portal/), the manual account explains the spectral regulator and the nine-chamber expedition. The later investigation examined the completion protocol and constructed fast repeatable runs. The leaderboard capture is evidence of a recorded result, while the recovered client source explains only the client side of the protocol. Neither establishes the server's full timing rules.
+
+Other articles show different kinds of collaboration: [DTMF](/articles/dtmf/) tests AI-led audio analysis against visible frequency evidence; [Cold Trail](/articles/cold-trail/) uses AI for correlation but retains analyst control of response actions; [FrostLink Sabotage](/articles/frostlink-sabotage/) demonstrates why a model's wording must be checked against actual routing and tool results.
+
+## Evidence grades
+
+- **Source code, firmware or protocol trace:** establishes a code path or format in the inspected version; it cannot establish that the server accepted a result.
+- **Local script output:** establishes what a tool reported in one run; it cannot establish badge completion or server acceptance.
+- **Server response and new progress token:** establishes acceptance of that request and progression at that moment; it does not reveal every server rule or guarantee a leaderboard entry.
+- **Badge state, NPC dialogue or official record:** establishes visible completion in the relevant mode; it does not explain the exploit chain that produced it.
+- **Dated screenshot:** establishes what the interface displayed at capture time; it cannot prove historical firstness or a permanent rank.
+
+## Failure handling and reproducibility
+
+The campaign encountered challenge launch failures, changing browser state, pathfinding around holes in the Subterranean Chamber, and false starts when a CTF badge was selected but the challenge was not open. Those states prompted changes to the browser and navigation tooling; they are not counted as solved objectives. Solvers should record a checkpoint, verify the current challenge and player identity, and resume only from a state supported by the interface or server response.
+
+The repository holds scripts, run logs and supporting artefacts. Published articles retain the commands and observations needed to understand a result, but live tokens and instance credentials are not needed to reproduce the reasoning. The [executive report](/report/) translates the challenge lessons into defensive priorities.

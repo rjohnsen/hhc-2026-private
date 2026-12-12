@@ -1,7 +1,7 @@
 +++
-title = 'Santas Game of Ice'
+title = "Santa's Game of Ice"
 date = 2026-11-20T11:04:40+01:00
-draft = true
+draft = false
 description = 'Investigating Santa’s Game of Ice, automating the ice-field assignments, and replaying a signed Gold proof against a Silver attempt.'
 summary = 'A signed Gold proof was accepted for a different attempt that had earned Silver. I used three JavaScript scripts to reproduce the performances and demonstrate the mismatch in Official Records.'
 tags = ['HHC2026', 'JavaScript', 'Game of Life', 'API Security']
@@ -425,6 +425,12 @@ The missing step was the **Poll** button in the game. Using it triggered the HHC
 The final result was a genuine Silver activity with an official Gold record attached to the same attempt. No proof forgery or client-side grade modification was required. The exploit was simply the reuse of a correctly signed proof in a context where it did not belong.
 
 Chimney was right about the record book. The judges did not need a new scoring system. They needed to check whose scorecard they were accepting.
+
+## Customer assessment
+
+**Finding and impact.** A valid Gold proof was accepted against a different, Silver-performing attempt. The record contradicted the actual performance; no signature forgery was needed. The game's completion appeared before HHC confirmation, and the later Poll action was a separate verification step.
+
+**Recommendation.** Bind every signed qualification proof to an attempt ID, player, board fingerprint, grade and expiry, then reject any replay or mismatch. Keep the official record and badge confirmation as separately visible states. A negative test should attach a Gold proof to a Silver attempt and confirm that neither the official record nor the badge upgrades.
 
 ## NPC closing words
 

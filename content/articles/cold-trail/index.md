@@ -1,7 +1,7 @@
 +++
 title = 'Cold Trail'
 date = 2026-11-29T11:16:11+01:00
-draft = true
+draft = false
 description = 'An API-driven incident investigation and response exercise in the North Pole SOC.'
 summary = 'Reverse engineering a simulated SOC portal, collecting structured evidence, reconstructing a multi-stage domain compromise, and automating containment.'
 tags = ['HHC2026']
@@ -214,11 +214,11 @@ The four alerts in incident 1 were associated with legitimate operations:
 | Alert | ATT&CK tag in dataset | Context |
 | --- | --- | --- |
 | Suspicious PowerShell command line | T1059.001 | Scheduled, signed internal patch script executed by `pminstix` |
-| Use of a known lateral-movement tool (PsExec) | T1021.002 | Authorized helpdesk activity to refresh Group Policy |
+| Use of a known lateral-movement tool (PsExec) | T1021.002 | Authorised helpdesk activity to refresh Group Policy |
 | A newly-seen signed application was executed | T1204.002 | Approved corporate VPN deployment |
 | Connection to a low-reputation domain | T1071.001 | Holiday e-card opened in Edge; no download or suspicious follow-on activity reported |
 
-A suspicious command-line argument or a low-reputation destination is an observation, not a verdict. Context determines whether that observation warrants further investigation. In an operational SOC I would corroborate the claimed authorized activity using independent sources, such as change records and software deployment logs. Here, the simulation explicitly established that the four alerts represented sanctioned activity.
+A suspicious command-line argument or a low-reputation destination is an observation, not a verdict. Context determines whether that observation warrants further investigation. In an operational SOC I would corroborate the claimed authorised activity using independent sources, such as change records and software deployment logs. Here, the simulation explicitly established that the four alerts represented sanctioned activity.
 
 I opened incident 1, selected **Manage incident**, set the status to `Resolved`, and selected `Other` under the `False positive` classification category. The portal recorded the result as `False positive`.
 
@@ -522,6 +522,12 @@ frostlink-cdn.planetfrost.icu
 ```
 
 This is the value to enter in the Holiday Hack badge. The screenshots document completion of the SOC portal; they do not independently document the subsequent badge submission.
+
+## Customer assessment
+
+**Finding and impact.** The structured exports, portal state and final case report supported a coherent incident timeline and the four required containment outcomes. The simulated case attribution came from the challenge narrative; it was not independently established from external intelligence.
+
+**Recommendation.** Preserve raw telemetry and case-action identifiers, require a reason and reviewer for disruptive response actions, and validate containment against the target system rather than a script's return value. This exercise also shows a useful AI boundary: model-generated correlations are leads until checked against original events. The final portal state confirms the exercise outcome, while the article's evidence notes describe the limits of the retained exports.
 
 ## NPC closing words
 

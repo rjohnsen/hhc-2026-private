@@ -1,9 +1,9 @@
 +++
 title = 'Holiday Hack Orientation'
 date = 2026-11-19T14:26:48+01:00
-draft = true
-description = ''
-summary = ''
+draft = false
+description = 'Meeting the first NPC, completing HumanCHECK and learning how objective completion is recorded.'
+summary = 'The orientation establishes the difference between a terminal result and the badge or story acknowledgement used throughout the report.'
 tags = ['HHC2026']
 categories = ['Challenge']
 showTableOfContents = true
@@ -59,6 +59,10 @@ After ticking the checkbox the system prompted we with a classical CAPTCHA. Howe
 And thus I was verified. 
 
 ![Human verification - done](/images/orientation-4.png)
+
+## Customer assessment
+
+This opening task establishes the challenge workflow rather than a security finding. Its practical lesson is about **completion evidence**: a terminal or puzzle may report success while the badge, NPC or story state still needs checking. The screenshot and closing dialogue show the orientation result, but neither should be used as proof of later objectives. For the rest of the report I keep technical success and challenge acknowledgement separate.
 
 ## NPC closing words
 

@@ -1,5 +1,5 @@
 baseURL = 'https://example.org/'
-languageCode = 'en-us'
+locale = 'en-GB'
 title = 'Holiday Hack Challenge 2026'
 theme = 'blowfish'
 
@@ -17,6 +17,16 @@ theme = 'blowfish'
 
 [params.list]
   showCards = true
+
+[[menus.main]]
+  name = "Report"
+  pageRef = "report"
+  weight = 1
+
+[[menus.main]]
+  name = "Methodology"
+  pageRef = "methodology"
+  weight = 5
 
 [[menus.main]]
   name = "Articles"

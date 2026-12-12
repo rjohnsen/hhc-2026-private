@@ -1,7 +1,7 @@
 +++
 title = 'DTMF'
 date = 2026-11-27T13:39:30+01:00
-draft = true
+draft = false
 description = 'Recovering DTMF tones from a noisy audio recording using ChatGPT and spectral analysis.'
 summary = 'An investigation into how ChatGPT can be used to identify and decode DTMF tones embedded in a noisy train station recording.'
 tags = ['HHC2026']
@@ -38,7 +38,7 @@ showReadingTime = true
 
 ### Initial observations
 
-For this particular challenge, I decided to take a slightly different approach. Rather than firing up Audacity or writing my own Python script to analyze the recording, I wanted to see whether ChatGPT could solve the challenge on my behalf.
+For this particular challenge, I decided to take a slightly different approach. Rather than firing up Audacity or writing my own Python script to analyse the recording, I wanted to see whether ChatGPT could solve the challenge on my behalf.
 
 The file provided by Shifty McShuffles was a WAV audio recording named [train_station.wav](https://www.holidayhackchallenge.com/2026/assets/train_station.wav).
 
@@ -65,7 +65,7 @@ For instance, if we observe two simultaneous tones at 770 Hz and 1209 Hz, we can
 
 Consequently, we do not need to be able to hear the individual tones. We merely need to establish which frequencies are present at any given point in time.
 
-#### Using ChatGPT to analyze the recording
+#### Using ChatGPT to analyse the recording
 
 I uploaded the WAV file to ChatGPT and asked the following rather straightforward question (translated from Norwegian):
 
@@ -98,7 +98,7 @@ There was also something interesting about the last part of Shifty McShuffles' m
 >
 > Ears lie. Pictures don't.
 
-This got me thinking about whether there was something within the recording that was intended to be visualized. I therefore asked ChatGPT to investigate this aspect of the challenge as well.
+This got me thinking about whether there was something within the recording that was intended to be visualised. I therefore asked ChatGPT to investigate this aspect of the challenge as well.
 
 As it turns out, the hint points towards the use of a spectrogram.
 
@@ -160,6 +160,12 @@ The first interaction produced the answer, while the second produced the visual 
 There is an important distinction between the two. An AI-generated answer should not be confused with an independently established fact. In this case, the spectrogram provided inspectable evidence that could be correlated with the known DTMF frequency combinations, while the challenge itself ultimately confirmed that the recovered sequence was correct.
 
 From a security perspective, this challenge also serves as a reminder that information concealed by ambient noise is not necessarily protected from disclosure. A signal that is difficult to distinguish by ear may still be readily identifiable through spectral analysis.
+
+## Customer assessment
+
+**Finding and impact.** A PIN embedded as DTMF tones in a noisy recording could be recovered through spectral analysis. ChatGPT proposed the digits, the spectrogram made the frequency pairs inspectable, and the badge accepted the sequence. The accepted badge validates this challenge answer; the spectrogram explains why it is credible.
+
+**Recommendation.** Treat audio recordings and voicemail as possible credential stores. Avoid transmitting reusable PINs in DTMF over channels that may be recorded, rotate exposed codes and use short-lived, session-bound authentication. For AI-assisted signal analysis, retain the raw recording and a human-checkable frequency or waveform view so that a model's answer can be independently tested.
 
 ## NPC closing words
 

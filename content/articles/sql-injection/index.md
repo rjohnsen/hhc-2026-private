@@ -1,7 +1,7 @@
 +++
 title = 'SQL Injection'
 date = 2026-11-27T11:03:50+01:00
-draft = true
+draft = false
 description = 'Exploiting SQL injection in the North Pole Task Tracker to bypass authentication and recover both to-do lists.'
 summary = 'From authentication bypass to SQLite schema enumeration and cross-user data exposure.'
 tags = ['HHC2026']
@@ -270,13 +270,19 @@ The flag was embedded in Tinsel's final to-do item (record ID 9):
 HHC{y0u_f0und_s0m30n3_3ls3s_t0d0_l1st}
 ```
 
-From a security perspective, the interesting part of this challenge is that authentication was not the only boundary that failed. The search functionality also allowed an authenticated user to retrieve another user's data. Parameterized queries would address the SQL injection vulnerabilities, while server-side ownership checks must ensure that every returned to-do item belongs to the authenticated user.
+From a security perspective, the interesting part of this challenge is that authentication was not the only boundary that failed. The search functionality also allowed an authenticated user to retrieve another user's data. Parameterised queries would address the SQL injection vulnerabilities, while server-side ownership checks must ensure that every returned to-do item belongs to the authenticated user.
 
 Sparkle Redberry confirmed that both lists had been recovered. As it turns out, someone had been adding tasks to Tinsel's list, including rerouting a cryo-ice shipment, tidying inspection logs and confirming an urgent delivery before Christmas Eve. Apparently, recovering the lists was only the beginning of the story.
 
 Upon logging out from the todo portal a confirmation message was shown I have completed the objective:
 
 ![Confirmation](/images/sql-injection-5.png)
+
+## Customer assessment
+
+**Finding and impact.** Unsafely constructed SQL enabled both authentication bypass and retrieval of another user's tasks. The recovered records establish cross-user exposure; the issue cannot be resolved by fixing only the login query.
+
+**Recommendation.** Use parameterised queries in every database operation, including search, and enforce ownership in the server-side data access layer. Test with hostile input in both the password and search fields, then verify that an authenticated Angel session cannot retrieve Tinsel's records. The challenge demonstrates two boundaries: query syntax control and object-level authorisation.
 
 ## NPC closing words
 

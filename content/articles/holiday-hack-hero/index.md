@@ -1,7 +1,7 @@
 +++
 title = 'Holiday Hack Hero'
 date = 2026-11-20T08:16:36+01:00
-draft = true
+draft = false
 description = 'Reverse engineering Holiday Hack Hero and automating the Expert song through its own hit-detection logic.'
 summary = 'The Expert finale was too fast to play comfortably. Rather than chasing notes on screen, I inspected the JavaScript game state and built an autoplayer around the existing hit-detection method.'
 tags = ['HHC2026', 'JavaScript', 'Reverse Engineering', 'Automation']
@@ -317,6 +317,12 @@ The autoplayer successfully cleared the Expert finale, and Noel's closing dialog
 The decisive finding was the connection between `scene.notes` and `scene.onKeyPress(lane)`. The former tells us what to play; the latter lets the game decide whether we played it correctly. Once both were accessible, the visual interface was no longer part of the problem.
 
 Noel needed somebody with faster fingers. It turned out that a few lines of JavaScript were sufficient.
+
+## Customer assessment
+
+**Finding and impact.** The autoplayer read the client-held note schedule and invoked the game's own hit-detection method. Noel's closing dialogue confirms completion. This is a fairness issue for a local rhythm challenge rather than evidence of an authentication or server compromise.
+
+**Recommendation.** If scores have competitive value, validate timing and note events in an authoritative component and monitor impossible input patterns. If the game is intentionally client-side, document that its score is a participation signal rather than a tamper-resistant measure of human performance. The practical lesson is to identify which state the client must know and which outcome a server should trust.
 
 ## NPC closing words
 

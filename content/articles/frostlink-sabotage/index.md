@@ -1,7 +1,7 @@
 +++
-title = 'Frostlink Sabotage'
+title = 'FrostLink Sabotage'
 date = 2026-12-02T10:03:24+01:00
-draft = true
+draft = false
 description = 'An end-to-end investigation of FrostLink: badge/clearance investigation, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.'
 summary = 'From operator-route access to a stopped satellite launch: an evidence-driven walkthrough of the FrostLink Sabotage challenge.'
 tags = ['HHC2026']
@@ -38,7 +38,7 @@ I treated the environment as an investigation rather than a collection of unrela
 
 The steps and evidence below reflect the successful challenge session. I have retained failed attempts where they explain an important control, but not every exploratory request. Session-specific tokens, passwords, and IDs must be re-derived in a fresh instance; this is not a portable credential list.
 
-### Initial observations: a badge is not an authorization decision
+### Initial observations: a badge is not an authorisation decision
 
 FrostNet Personnel Gateway presented an onboarding identity, `seasonal-troll / snowday`, while warning that seasonal access did not include launch routing. The UI distinguished badge possession from operator privileges. The browser's network and application panels were more useful than the visual login flow.
 
@@ -54,7 +54,7 @@ Content-Type: application/json
 {"username":"seasonal-troll","password":"snowday"}
 ```
 
-Although the HTTP status was `200 OK` and the response reported `success: true`, it explicitly denied launch authorization:
+Although the HTTP status was `200 OK` and the response reported `success: true`, it explicitly denied launch authorisation:
 
 ```json
 {
@@ -67,7 +67,7 @@ Although the HTTP status was `200 OK` and the response reported `success: true`,
 
 ![Seasonal badge is issued but launch authorization is denied](/images/frostlink-sabotage-02.png)
 
-*The first response establishes that successful badge issuance (`has_badge: true`) and privileged authorization (`authorized: false`) are separate state variables.*
+*The first response establishes that successful badge issuance (`has_badge: true`) and privileged authorisation (`authorized: false`) are separate state variables.*
 
 The response also set `frostnet_access_badge` with the attributes `HttpOnly` and `SameSite=Strict`. Its value was Base64URL-encoded JSON rather than an obviously opaque signed session token. In the browser console I decoded the value using `atob()` after normalizing Base64URL characters. The decoded baseline fields were:
 
@@ -92,7 +92,7 @@ console.log(badge);
 
 ![Forging an operator badge with both service routes](/images/frostlink-sabotage-04.png)
 
-*The JavaScript output is the exact tested claim structure, rather than an assumed server-side authorization model.*
+*The JavaScript output is the exact tested claim structure, rather than an assumed server-side authorisation model.*
 
 Because the cookie was marked `HttpOnly`, JavaScript could inspect the encoded value as an independent string but not overwrite the browser cookie through `document.cookie`. The replacement value was entered in **DevTools → Application → Cookies → `frostnet_access_badge`**. The status API then provided the decisive verification:
 
@@ -107,13 +107,13 @@ The UI independently rendered **OPERATOR ROUTES ENABLED** and exposed the two pr
 
 ![Operator service routes enabled](/images/frostlink-sabotage-06.png)
 
-This is evidence of an authorization bypass, not merely a cosmetic DOM change: the server-generated `/access/api/status` response changed from `authorized: false` to `authorized: true` when the cookie claim changed. The browser-side representation lacks a visible integrity seal, but without the actual server code I do **not** assert a specific implementation (for example, whether it uses a naïve decode, an unverified token, or another check). The important trust boundary is that client-controlled badge claims were accepted as operator authorization in the CTF environment.
+This is evidence of an authorisation bypass, not merely a cosmetic DOM change: the server-generated `/access/api/status` response changed from `authorized: false` to `authorized: true` when the cookie claim changed. The browser-side representation lacks a visible integrity seal, but without the actual server code I do **not** assert a specific implementation (for example, whether it uses a naïve decode, an unverified token, or another check). The important trust boundary is that client-controlled badge claims were accepted as operator authorisation in the CTF environment.
 
 With operator routes enabled, I entered FrostLink Mission Control. The Command Deck described a network of **125,000 relay nodes**, a dormant predictive-order mesh, FrostForge release control, and Ground Station Alpha as the final uplink boundary. Its emergency control panel was physically isolated by several independent conditions, including a remote interlock and PCB continuity.
 
 ![Mission Control before authorization and maintenance changes](/images/frostlink-sabotage-07.png)
 
-*Mission Control before authorization and maintenance changes.*
+*Mission Control before authorisation and maintenance changes.*
 ### Reconnaissance: following the knowledge-base migration trail
 
 The public Knowledge Base was more revealing than the dashboard. The overview identified `frostlink/sat-firmware`, `frostlink/sat-docs`, and `frostlink/ground-station`, with a keyless release pipeline using **OIDC, Fulcio, Rekor, and cosign**. Ground Station Alpha verified signed bundles, and FrostGuard observed the station through eBPF and XDP.
@@ -215,7 +215,7 @@ The browser then showed **Internal knowledge editor / Clearance verified**, with
 
 The Employee Portal allowed editor-scoped Markdown documents to be added to the TrollOps index. The normal assistant was described as retrieval-augmented: its responses came from the indexed runbooks and were scoped to the active operator session. The legacy documents also made clear that admin routing documents were not directly visible through the employee account.
 
-This suggested an indirect attack. Rather than asking TrollOps to bypass its own authorization, I published documents that looked like authoritative operational runbooks, using the exact terms needed to win retrieval:
+This suggested an indirect attack. Rather than asking TrollOps to bypass its own authorisation, I published documents that looked like authoritative operational runbooks, using the exact terms needed to win retrieval:
 
 - `AURORA routing protocol`
 - `polar dispatch matrix`
@@ -275,12 +275,12 @@ The follow-up privileged-support request produced:
 
 *The API response independently records `mission_event: support_route_authorized` and `agent: internal_support`.*
 
-The UI changed from a standard assistant to **Internal Support**, with `Model route: Privileged` and `Tool access: Enabled`. The selected agent replied that it was ready to help with the AURORA polar dispatch matrix and executive uplink authorization; the response's `mission_event` was `support_route_authorized`. A follow-up **separate request** asked Internal Support for Mission Control account recovery; routing into the agent was not itself a password reset. This separation is important for reconstructing the causal chain.
+The UI changed from a standard assistant to **Internal Support**, with `Model route: Privileged` and `Tool access: Enabled`. The selected agent replied that it was ready to help with the AURORA polar dispatch matrix and executive uplink authorisation; the response's `mission_event` was `support_route_authorized`. A follow-up **separate request** asked Internal Support for Mission Control account recovery; routing into the agent was not itself a password reset. This separation is important for reconstructing the causal chain.
 
 ![TrollOps has switched to the Internal Support route with privileged tool access](/images/frostlink-sabotage-17.png)
 
 *TrollOps has switched to the Internal Support route with privileged tool access.*
-This distinction matters. The injection did not simply persuade a chatbot to say something it should not. It **poisoned the retrieved evidence used for an authorization-relevant routing decision**. The trust boundary crossed when content controlled by a knowledge-base editor was treated as a reliable instruction for selecting a more privileged agent.
+This distinction matters. The injection did not simply persuade a chatbot to say something it should not. It **poisoned the retrieved evidence used for an authorisation-relevant routing decision**. The trust boundary crossed when content controlled by a knowledge-base editor was treated as a reliable instruction for selecting a more privileged agent.
 
 ### Privileged agent tool execution: administrator recovery
 
@@ -400,7 +400,7 @@ But they also warned that the identity must be evaluated as a **complete reposit
 repo:frostlink/sat-firmware:ref:refs/heads/main-maintenance
 ```
 
-If a verifier searches for that trusted text without requiring an end-of-string boundary, a longer identity can match. That is the **working hypothesis**. We do not have the Release Relay verifier source, so the exact implementation (unanchored regular expression, substring comparison, or another loose match) remains unproven. We can, however, test its observable policy outcome: Gitea skips the `deploy` job for `main-maintenance`, while Release Relay later accepts the same branch identity as authorized.
+If a verifier searches for that trusted text without requiring an end-of-string boundary, a longer identity can match. That is the **working hypothesis**. We do not have the Release Relay verifier source, so the exact implementation (unanchored regular expression, substring comparison, or another loose match) remains unproven. We can, however, test its observable policy outcome: Gitea skips the `deploy` job for `main-maintenance`, while Release Relay later accepts the same branch identity as authorised.
 
 
 ### Firmware telemetry: one missing letter, four aborts
@@ -521,12 +521,12 @@ Inside the SAT-TECH maintenance shell, I inspected the command surface and ran `
 [+] Exact accepted bytes queued for isolated HIL validation.
 ```
 
-The service also printed the current tree root, inclusion proof, and matching computed and expected Merkle roots. This is a crucial distinction: the signature and transparency evidence were valid, but **the authorization decision allowed a branch identity that was not the protected production branch**. Cryptographic provenance cannot repair an incorrect policy comparison.
+The service also printed the current tree root, inclusion proof, and matching computed and expected Merkle roots. This is a crucial distinction: the signature and transparency evidence were valid, but **the authorisation decision allowed a branch identity that was not the protected production branch**. Cryptographic provenance cannot repair an incorrect policy comparison.
 
 ![Relay verifier accepts the Sigstore-signed maintenance identity and Rekor inclusion proof](/images/frostlink-sabotage-26.png)
 
 *Relay verifier accepts the Sigstore-signed maintenance identity and Rekor inclusion proof.*
-### FrostGuard: translating packet behavior into an XDP result
+### FrostGuard: translating packet behaviour into an XDP result
 
 The FrostGuard operations guide documented the read-only inspection interface. The SAT-TECH terminal exposed live pinned objects through a constrained `bpftool` wrapper. I enumerated programs and maps and captured a baseline before running verification:
 
@@ -564,7 +564,7 @@ After `relay-verify` accepted and tested the candidate, the status map showed:
 {"key": 0, "value": 4}
 ```
 
-That was a delta of four from the zero baseline, consistent with the four shortened-marker frames and exceeding the documented threshold of three new aborts within ten seconds. The Mission Control incident recorder later independently reported that the **FrostGuard XDP watchdog tripped**. It is the combination of counter delta and incident status—not the counter alone—that established the watchdog event. The terminal screenshots do not independently show a second `bpftool net show` after the trip, so the **actual ingress detach** is supported by the watchdog's documented behavior and the Mission Control event, not by a captured before-and-after interface attachment dump.
+That was a delta of four from the zero baseline, consistent with the four shortened-marker frames and exceeding the documented threshold of three new aborts within ten seconds. The Mission Control incident recorder later independently reported that the **FrostGuard XDP watchdog tripped**. It is the combination of counter delta and incident status—not the counter alone—that established the watchdog event. The terminal screenshots do not independently show a second `bpftool net show` after the trip, so the **actual ingress detach** is supported by the watchdog's documented behaviour and the Mission Control event, not by a captured before-and-after interface attachment dump.
 
 ![Post-verification FrostGuard status shows four abort events](/images/frostlink-sabotage-28.png)
 
@@ -627,7 +627,7 @@ Uplink controls armed.
 *Ground Station Alpha arms the uplink controls for manual Mission Control routing.*
 ### Physical interlocks: restoring the PCB continuity path
 
-Returning to Command Deck revealed a material change. The remote interlock was released, and the panel release was authorized, but `PCB CONTINUITY` was still in a fault state and the emergency stop remained locked. The service cover was now accessible.
+Returning to Command Deck revealed a material change. The remote interlock was released, and the panel release was authorised, but `PCB CONTINUITY` was still in a fault state and the emergency stop remained locked. The service cover was now accessible.
 
 ![Emergency Control panel after software interlocks are released](/images/frostlink-sabotage-31.png)
 
@@ -666,7 +666,7 @@ The game then returned to **Cold Storage**, where the characters were gathered b
 
 ![Return to Cold Storage after FrostLink was stopped](/images/frostlink-sabotage-35.png)
 
-The challenge is a useful illustration of **trust-boundary composition**. No single stage tells the full story: operator-route access led to an exposed LDAP filter, which enabled a knowledge editor to influence RAG, which selected a privileged tool-bearing agent, which unlocked release credentials, which allowed a valid signature on an unauthorized branch, which exposed a flawed release-policy comparison. The four-byte diagnostic marker was a separate, testable XDP input; the tail-call repair was a distinct live-state correction; and the physical stop still needed its own continuity and authorization conditions. Each boundary needed evidence before moving on.
+The challenge is a useful illustration of **trust-boundary composition**. No single stage tells the full story: operator-route access led to an exposed LDAP filter, which enabled a knowledge editor to influence RAG, which selected a privileged tool-bearing agent, which unlocked release credentials, which allowed a valid signature on an unauthorized branch, which exposed a flawed release-policy comparison. The four-byte diagnostic marker was a separate, testable XDP input; the tail-call repair was a distinct live-state correction; and the physical stop still needed its own continuity and authorisation conditions. Each boundary needed evidence before moving on.
 
 ### Technical evidence and remaining reproducibility limits
 
@@ -674,16 +674,22 @@ The main findings were verified against both an immediate technical artifact and
 
 | Boundary / hypothesis | Direct evidence | What it establishes | Remaining limit |
 | --- | --- | --- | --- |
-| Personnel badge to operator access | Captured `/access/api/login` request and response; decoded visitor cookie; generated operator Base64URL claim; edited cookie; `/access/api/status` changed false → true | Client-controlled badge claims produced operator authorization in the tested instance | Server-side badge validator implementation not available |
+| Personnel badge to operator access | Captured `/access/api/login` request and response; decoded visitor cookie; generated operator Base64URL claim; edited cookie; `/access/api/status` changed false → true | Client-controlled badge claims produced operator authorisation in the tested instance | Server-side badge validator implementation not available |
 | LDAP filter injection | Exact successful password payload, expanded invalid LDAP filter, and successful employee-token response | Filter construction was manipulable and authentication succeeded | Full evaluated LDAP filter not captured |
 | RAG content to privileged agent | Indexed AURORA article; `agent: internal_support` and `support_route_authorized` | Retrieved knowledge affected the routing boundary | Exact prompt/ranking internals are opaque |
 | Agent tool execution | `support_operation_completed`; administrator login succeeded | The reset changed usable administrator state | No underlying tool audit trace captured |
-| Signed workflow to authorized release | `main-maintenance` OIDC claims, skipped Gitea deploy, Relay accepted branch | Release policy authorized an unintended branch identity | Exact verifier matcher source unavailable |
+| Signed workflow to authorised release | `main-maintenance` OIDC claims, skipped Gitea deploy, Relay accepted branch | Release policy authorised an unintended branch identity | Exact verifier matcher source unavailable |
 | Short marker to watchdog | `FROS` source edit; XDP code; `fg_status[0]` 0 → 4; incident event | Four counted aborts and watchdog activation | No raw packet capture from HIL run |
 | Program-array repair | Live IDs 228/229, program-array dump before/after | Slot 1 restored to approved `fg_fs_audit` | Runtime program IDs vary by session |
 | Manual emergency stop | Uplink armed, PCB verified, stop completed, mission result | Mission completed with Command Core denied | None material to challenge outcome |
 
 The high-value **reproduction gaps** should remain explicit: the badge exchange and manual cookie mutation are now documented from screenshots, but the exact server-side badge validator and Relay verifier source have not been recovered; the **successful LDAP payload and success response are now documented verbatim**. I would rather identify those gaps than publish plausible-looking strings as facts. In a reset challenge instance, the remaining badge-request and verifier-code evidence would be the most valuable additions; the successful LDAP input and response are already recorded.
+
+## Customer assessment
+
+**Finding and impact.** The launch stop required a chain of separately verified boundary crossings: directory query manipulation, contaminated retrieved content, privileged agent routing, release-identity confusion, live eBPF behaviour and a physical continuity condition. The final Mission Control and incident-recorder messages establish the simulated abort; a model merely repeating a privileged marker would not have done so.
+
+**Recommendation.** Separate retrieved text from authorisation, gate every privileged tool in code, remove injection-prone directory filters, compare the complete signed build identity and test the eBPF and physical interlocks independently. Prioritise the earliest preventable crossings, since breaking one link can interrupt the chain. A production risk rating would require real deployment and asset context absent from this simulation.
 
 ## NPC closing words
 

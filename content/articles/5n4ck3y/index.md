@@ -1,7 +1,7 @@
 +++
 title = '5n4ck3y'
 date = 2026-11-27T14:43:36+01:00
-draft = true
+draft = false
 description = 'Solving SN4CK3Y through Morse-code analysis, JavaScript inspection, and a prototype pollution vulnerability in its maintenance console.'
 summary = 'A crumpled ticket leads to a Morse-transmitted service flag. A vulnerable configuration merge then turns guest access into a Badge Vault bypass and reveals the final vend code.'
 tags = ['HHC2026']
@@ -36,7 +36,7 @@ showReadingTime = true
 
 The description suggested a straightforward task: find a ticket, enter a code, and persuade a rather uncooperative vending machine to dispense something. That was only the beginning. The challenge turned out to have two connected components: a vending-machine front panel and a separate maintenance console.
 
-My approach was to follow the evidence in the order it appeared. I first tested the ticket as intended, then used Vivaldi Developer Tools and the application's JavaScript to understand the machine's response. The resulting service flag opened the maintenance console, where an authorization weakness exposed the final vend code.
+My approach was to follow the evidence in the order it appeared. I first tested the ticket as intended, then used Vivaldi Developer Tools and the application's JavaScript to understand the machine's response. The resulting service flag opened the maintenance console, where an authorisation weakness exposed the final vend code.
 
 ### Initial observations
 
@@ -308,14 +308,14 @@ Three details were particularly relevant:
 | Console component | What it told me |
 | --- | --- |
 | **Your session** | The console issues a session identifier and sends it in the `X-Session-Id` header on requests. |
-| **Badge Vault** | The final vend code is held behind an **ADMIN ONLY** authorization check. |
+| **Badge Vault** | The final vend code is held behind an **ADMIN ONLY** authorisation check. |
 | **Machine Preferences** | User-supplied JSON is **deep-merged** into the live configuration via `POST /api/config`. |
 
 The console also offered a remarkably direct hint: the vault checks an `isAdmin` property missing from the guest session, and asks where JavaScript might obtain a property that an object does not define itself.
 
-The likely answer was the object's **prototype chain**. That gave me a testable hypothesis: an unsafe recursive merge might let user-controlled configuration data influence the property lookup used by the authorization check.
+The likely answer was the object's **prototype chain**. That gave me a testable hypothesis: an unsafe recursive merge might let user-controlled configuration data influence the property lookup used by the authorisation check.
 
-#### Establishing the authorization boundary
+#### Establishing the authorisation boundary
 
 Before changing any preferences, I checked whether the vault was actually protected. Clicking **Open Vault** as a guest produced:
 
@@ -324,11 +324,11 @@ ACCESS DENIED for role="guest".
 Vault requires an admin session.
 ```
 
-This established a baseline: the maintenance service flag was enough to **authenticate**, but not enough to **authorize** access to the vault.
+This established a baseline: the maintenance service flag was enough to **authenticate**, but not enough to **authorise** access to the vault.
 
 ![The guest-session access denial, with the prototype pollution payload prepared](/images/5n4ck3y-9.png)
 
-That distinction is central to the exploit. Authentication answers *who has a session?* Authorization answers *what may that session do?* The failure we were looking for was in the second decision.
+That distinction is central to the exploit. Authentication answers *who has a session?* Authorisation answers *what may that session do?* The failure we were looking for was in the second decision.
 
 #### Testing for prototype pollution
 
@@ -339,7 +339,7 @@ const guest = { role: 'guest' };
 console.log(guest.isAdmin); // undefined
 ```
 
-A poorly implemented authorization check can therefore become vulnerable if untrusted input is able to add an inherited `isAdmin` property. The maintenance console's explicit reference to *deep-merging* JSON suggested a route for doing exactly that.
+A poorly implemented authorisation check can therefore become vulnerable if untrusted input is able to add an inherited `isAdmin` property. The maintenance console's explicit reference to *deep-merging* JSON suggested a route for doing exactly that.
 
 I replaced the ordinary display preferences with this payload:
 
@@ -368,7 +368,7 @@ The modal confirmed **VAULT CRACKED** and identified the method as a `__proto__`
 
 ![Badge Vault unlocked, revealing the vend code 8675309](/images/5n4ck3y-10.png)
 
-The session display still identified the user as `guest`. That is the important observation. The experiment did not demonstrate a normal role change. It demonstrated an **authorization bypass**: a guest session gained access to an operation reserved for administrators after untrusted configuration was merged.
+The session display still identified the user as `guest`. That is the important observation. The experiment did not demonstrate a normal role change. It demonstrated an **authorisation bypass**: a guest session gained access to an operation reserved for administrators after untrusted configuration was merged.
 
 The interface and its success message support prototype pollution as the mechanism. We did not have the maintenance server's implementation, so the exact merge routine and the precise object whose prototype was modified were not independently inspected. Neither detail needs to be invented to explain the observed access-control failure.
 
@@ -394,13 +394,19 @@ This matches `core/machine.js`: the successful `vend` action stops the Morse tra
 | --- | --- |
 | `1337` | Ticket code that triggers the Morse transmission. |
 | `Y0UR4H4CK3RH4RRY` | Service flag transmitted by SN4CK3Y and accepted by the maintenance console. |
-| `8675309` | Final vend code recovered from the Badge Vault after the authorization bypass. |
+| `8675309` | Final vend code recovered from the Badge Vault after the authorisation bypass. |
 
-The interesting part of this challenge was not guessing the codes. It was following a chain of trust boundaries: ticket to front panel, front panel to server, server to browser, service flag to maintenance console, guest configuration to authorization logic, and finally the authorized vend operation.
+The interesting part of this challenge was not guessing the codes. It was following a chain of trust boundaries: ticket to front panel, front panel to server, server to browser, service flag to maintenance console, guest configuration to authorisation logic, and finally the authorised vend operation.
 
-The Morse signal provided the intended path to the maintenance console. JavaScript analysis made that path reproducible and exposed an alternative way of reading the service flag. The second half then demonstrated a much more consequential mistake: **using data affected by a prototype-pollutable merge in an authorization decision**.
+The Morse signal provided the intended path to the maintenance console. JavaScript analysis made that path reproducible and exposed an alternative way of reading the service flag. The second half then demonstrated a much more consequential mistake: **using data affected by a prototype-pollutable merge in an authorisation decision**.
 
-For an application handling untrusted JSON, the defensive lesson is to validate configuration against an explicit schema, reject dangerous property names such as `__proto__`, `constructor`, and `prototype`, avoid unsafe recursive merges, and evaluate administrative privileges from explicit server-controlled session properties—not from inherited object properties. Configuration and authorization should be separate trust domains.
+For an application handling untrusted JSON, the defensive lesson is to validate configuration against an explicit schema, reject dangerous property names such as `__proto__`, `constructor`, and `prototype`, avoid unsafe recursive merges, and evaluate administrative privileges from explicit server-controlled session properties—not from inherited object properties. Configuration and authorisation should be separate trust domains.
+
+## Customer assessment
+
+**Finding and impact.** The Morse transmission provided an intended route into maintenance; the decisive boundary failure was the configuration merge that allowed guest-controlled properties to affect authorisation through prototype pollution. The Badge Vault access and final vend demonstrate the effect in this instance.
+
+**Recommendation.** Reject prototype-sensitive keys at every nested level, merge into objects with no prototype or use a vetted schema, and make authorisation decisions from server-owned fields. A useful negative test submits the same polluted configuration as a guest and confirms that the vault remains inaccessible. The ticket, service flag and vend code are separate stages; knowing one should not be treated as proof of privilege for another.
 
 ## NPC closing words
 

@@ -1,7 +1,7 @@
 +++
 title = 'Holiday Hack Z: Freezer Dream Tournament'
 date = 2026-11-22T09:56:08+01:00
-draft = true
+draft = false
 description = 'Reverse engineering a Godot web game, recovering its save-file signing key, and exploiting trusted combat statistics in a signed Tournament save.'
 summary = 'A reproducible walkthrough of Godot PCK extraction, HHZ save-file decoding, HMAC-SHA256 re-signing, and server-verified combat-stat manipulation on the path to Jack Frost.'
 tags = ['HHC2026']
@@ -294,6 +294,12 @@ The modified final checkpoint successfully launched the Jack Frost encounter, an
 
 <!-- OPTIONAL FINAL EVIDENCE: Add a Network > /api/pve > Response screenshot
 showing the actual Jack/completion flags once captured. Do not invent values. -->
+
+## Customer assessment
+
+**Finding and impact.** The client package supplied the save-format logic and HMAC key; a correctly re-signed save with inflated combat statistics changed server-observed damage. The server did reject inconsistent battle identity, so the demonstrated weakness is narrower than unrestricted save editing.
+
+**Recommendation.** Keep battle state and signing authority on the server, or verify imported statistics against server-held progression and bounded rules. Bind a save to its player, checkpoint and version. A regression test should preserve a legitimate battle identity while changing health or damage and require rejection. The observed 9999-damage response is stronger evidence than a locally edited save alone.
 
 ## NPC closing words
 

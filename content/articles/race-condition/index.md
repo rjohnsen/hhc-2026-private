@@ -1,9 +1,9 @@
 +++
 title = 'Race Condition'
 date = 2026-11-29T14:38:26+01:00
-draft = true
+draft = false
 description = 'Investigating and exploiting a filesystem-based TOCTOU race condition in the Santa Secure Decryptor through static analysis, runtime observation, and metadata manipulation.'
-summary = 'A hypothesis-driven investigation into how predictable cryptographic metadata and insecure temporary application state can be exploited to bypass an application-level authorization control.'
+summary = 'A hypothesis-driven investigation into how predictable cryptographic metadata and insecure temporary application state can be exploited to bypass an application-level authorisation control.'
 tags = ['HHC2026']
 categories = ['Challenge']
 showTableOfContents = true
@@ -97,7 +97,7 @@ Another interesting observation is that all five encrypted files are owned by th
 
 The operating system is therefore not preventing us from accessing the fifth encrypted file. The restriction appears to be implemented by the decryptor itself.
 
-This distinction is important. We are investigating an application-level authorization mechanism, not attempting to bypass Linux filesystem permissions.
+This distinction is important. We are investigating an application-level authorisation mechanism, not attempting to bypass Linux filesystem permissions.
 
 ### Establishing normal behaviour
 
@@ -593,7 +593,7 @@ sequenceDiagram
 
 The diagram represents a behavioural reconstruction based on the observed evidence. It is not a source-code-level representation of the executable.
 
-The important distinction is between the resource originally authorized and the resource ultimately processed.
+The important distinction is between the resource originally authorised and the resource ultimately processed.
 
 | Stage | Resource |
 | ----- | -------- |
@@ -602,7 +602,7 @@ The important distinction is between the resource originally authorized and the 
 | Modified metadata | `file5.enc` |
 | Observed decryption result | Plaintext from `file5.enc` |
 
-The authorization decision is effectively disconnected from the resource subsequently used.
+The authorisation decision is effectively disconnected from the resource subsequently used.
 
 The application has accepted one filename but performed an operation associated with another.
 
@@ -626,11 +626,11 @@ What we can establish is that:
 - Changing the filename alone does not yield useful plaintext.
 - Changing both the filename and the corresponding hash yields the expected plaintext.
 
-These observations are sufficient to demonstrate the authorization bypass without making unsupported assumptions about the internal cryptographic implementation.
+These observations are sufficient to demonstrate the authorisation bypass without making unsupported assumptions about the internal cryptographic implementation.
 
 The central security problem is not that SHA-256 or AES has been broken.
 
-It is that predictable and externally modifiable application state is trusted after an authorization decision has already been made.
+It is that predictable and externally modifiable application state is trusted after an authorisation decision has already been made.
 
 ### Root cause analysis
 
@@ -638,7 +638,7 @@ The artificial execution delay makes the vulnerability relatively easy to exploi
 
 Removing the delay would potentially reduce the available race window. It would not necessarily eliminate the vulnerability.
 
-The root cause is that the application separates the authorization decision from the subsequent use of the authorized resource, while allowing security-relevant state to be modified in between.
+The root cause is that the application separates the authorisation decision from the subsequent use of the authorised resource, while allowing security-relevant state to be modified in between.
 
 Several design decisions contribute to this:
 
@@ -646,7 +646,7 @@ Several design decisions contribute to this:
 - The metadata is written to a predictable filename.
 - The metadata can be modified by another process running as the same user.
 - The hash can be reproduced without knowledge of a secret.
-- The application does not effectively bind the original authorization decision to the resource ultimately decrypted.
+- The application does not effectively bind the original authorisation decision to the resource ultimately decrypted.
 
 This is a useful example of how individually ordinary programming operations can combine to create a security vulnerability.
 
@@ -670,15 +670,15 @@ CWE-367 is the most specific classification for the demonstrated behaviour.
 
 ### Mitigation
 
-The most appropriate mitigation is to eliminate the dependency on externally modifiable metadata between authorization and decryption.
+The most appropriate mitigation is to eliminate the dependency on externally modifiable metadata between authorisation and decryption.
 
-Ideally, the application should retain the authorized filename and associated cryptographic information within its own process state.
+Ideally, the application should retain the authorised filename and associated cryptographic information within its own process state.
 
-The resource that is authorized should be the same resource that is subsequently processed.
+The resource that is authorised should be the same resource that is subsequently processed.
 
-Where filesystem access is required, the application should establish a stable reference to the authorized resource, such as an open file descriptor, rather than relying on a filename that may resolve to a different resource later.
+Where filesystem access is required, the application should establish a stable reference to the authorised resource, such as an open file descriptor, rather than relying on a filename that may resolve to a different resource later.
 
-Any authorization checks should be bound to that resource.
+Any authorisation checks should be bound to that resource.
 
 If temporary files are unavoidable, their creation and lifecycle should be carefully designed. Secure creation, appropriate ownership and permissions, exclusive access, and authenticated metadata may all be relevant depending on the application's trust model.
 
@@ -688,7 +688,7 @@ Likewise, an unkeyed hash is not an authentication mechanism. Anyone who knows t
 
 If the authenticity of externally stored metadata must be established, a keyed message authentication code such as HMAC may be appropriate, provided that the underlying secret is protected and the authenticated data is bound to the intended operation.
 
-The preferred solution is nevertheless to avoid introducing unnecessary mutable state into the authorization and decryption workflow in the first place.
+The preferred solution is nevertheless to avoid introducing unnecessary mutable state into the authorisation and decryption workflow in the first place.
 
 ### Final result
 
@@ -699,6 +699,12 @@ The secret word is **snowcap**.
 {{< /alert >}}
 
 The word was submitted in the badge and accepted, completing the challenge.
+
+## Customer assessment
+
+**Finding and impact.** Predictable metadata and shared temporary state allowed the Santa Secure Decryptor to act on a file whose conditions changed between check and use. The recovered plaintext and accepted badge confirm the observed bypass in the challenge.
+
+**Recommendation.** Open and validate the target through a single stable file descriptor, use private unpredictable temporary storage with safe permissions, and keep authorisation tied to the object actually processed. Cryptographic integrity checks do not repair a file-system race if the trusted object can change between validation and use. A regression test should race replacement and metadata edits against repeated decryptions and require consistent denial.
 
 ## NPC closing words
 

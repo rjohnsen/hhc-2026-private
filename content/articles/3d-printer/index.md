@@ -1,9 +1,9 @@
 +++
-title = '3d Printer'
+title = '3D Printer'
 date = 2026-11-30T10:34:41+01:00
-draft = true
-description = ''
-summary = ''
+draft = false
+description = 'Recovering both HomeForge administrator factors from a diagnostic USB capture and stopping a compromised print farm.'
+summary = 'Keyboard and printer telemetry in one maintenance capture defeated the intended separation between a password and a model-derived second factor.'
 tags = ['HHC2026']
 categories = ['Challenge']
 showTableOfContents = true
@@ -423,6 +423,12 @@ The print farm was stopped successfully. The result was verified at three separa
 The core failure was not one isolated credential leak. A publicly reachable diagnostic workflow collected several trust domains into one USB capture. Keyboard telemetry exposed the first factor, while printer telemetry encoded the second factor. Once the hidden maintenance device supplied access to that capture, the separation intended by two-factor authentication no longer provided meaningful protection.
 
 The investigation also illustrates a broader lesson: diagnostic data should be analysed according to what it can observe, not according to the label placed on the download. A file described as an MFA printer capture contained input from a keyboard, a mouse and a printer. The capture boundary was wider than the security boundary.
+
+## Customer assessment
+
+**Finding and impact.** One diagnostic capture crossed two intended authentication boundaries: keyboard activity revealed the administrator password and printer telemetry supplied the second factor. The shutdown response naming rjohnsen verifies the consequence in the simulated print farm. The central issue is the co-location and accessibility of both factors, not merely a weak password.
+
+**Recommendation.** Restrict diagnostic capture to authorised maintenance sessions, minimise or redact credential-bearing telemetry, remove captures after use and rotate exposed credentials. Use an MFA method that is bound to the live administrator session rather than a reusable value recoverable from device output. Test that a user with diagnostic access cannot reconstruct either factor.
 
 ## NPC closing words
 

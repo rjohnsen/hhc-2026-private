@@ -1,7 +1,7 @@
 +++
 title = 'Kubernetes Introduction'
 date = 2026-12-01T15:11:02+01:00
-draft = true
+draft = false
 description = 'From a satellite ping form to Kubernetes Service Account impersonation and Secret disclosure.'
 summary = 'A Flask command injection provides a foothold in a Kubernetes Pod. The decisive finding is not root access, but an RBAC impersonation permission that turns a limited Service Account into a Secrets reader.'
 tags = ['HHC2026']
@@ -32,7 +32,7 @@ showReadingTime = true
 
 This challenge starts with a satellite ping form, but the satellite addresses are mostly a distraction. The vulnerability is in how the application constructs a command. The real objective is to understand what that initial foothold can do **inside Kubernetes**.
 
-The investigation followed the evidence from an HTTP form to a shell, then from an unprivileged Pod to Kubernetes API authorization. The confirmed sequence is:
+The investigation followed the evidence from an HTTP form to a shell, then from an unprivileged Pod to Kubernetes API authorisation. The confirmed sequence is:
 
 {{< mermaid >}}
 flowchart TD
@@ -386,7 +386,7 @@ default
 
 *The command prompts above are formatting for readability; each value was returned separately through `test.sh`.*
 
-We now had a credible Kubernetes API endpoint and a Service Account token available to the application process. This did **not** prove that the identity could read Secrets: token availability and authorization are different questions.
+We now had a credible Kubernetes API endpoint and a Service Account token available to the application process. This did **not** prove that the identity could read Secrets: token availability and authorisation are different questions.
 
 The addresses are consistent with common K3s defaults. Later, a `k3s.cattle.io` annotation in the Secret response supplied direct evidence of the K3s deployment tooling; the IP ranges alone did not.
 
@@ -413,11 +413,11 @@ Response:
 }
 ```
 
-That was useful rather than disappointing. The API was reachable; HTTPS certificate validation worked; and the server rejected the unauthenticated request. A `401` concerns authentication. A `403` usually means that an authenticated request failed authorization. Neither status by itself proves a Kubernetes vulnerability.
+That was useful rather than disappointing. The API was reachable; HTTPS certificate validation worked; and the server rejected the unauthenticated request. A `401` concerns authentication. A `403` usually means that an authenticated request failed authorisation. Neither status by itself proves a Kubernetes vulnerability.
 
 #### 7. Asking Kubernetes what the Service Account can do
 
-Kubernetes exposes `SelfSubjectRulesReview`, an authorization API that reports the effective resource and non-resource rules for the calling identity within a namespace.
+Kubernetes exposes `SelfSubjectRulesReview`, an authorisation API that reports the effective resource and non-resource rules for the calling identity within a namespace.
 
 The request body was:
 
@@ -490,7 +490,7 @@ For clarity, the relevant part of the **observed** `SelfSubjectRulesReview` outp
 
 This is where the investigation turned. We had expected to look for `get` or `list` on Secrets, but the original identity did **not** advertise those direct permissions. Instead, it could impersonate a particular Service Account: `secrets-viewer`.
 
-This is not just a naming curiosity. Kubernetes permits an authenticated caller to request another identity through an `Impersonate-User` header, provided the caller is authorized to impersonate it. The API then evaluates the requested operation as that identity.
+This is not just a naming curiosity. Kubernetes permits an authenticated caller to request another identity through an `Impersonate-User` header, provided the caller is authorised to impersonate it. The API then evaluates the requested operation as that identity.
 
 **Impersonation is therefore a privilege-escalation edge:** a seemingly constrained identity can acquire the *effective* rights of the account it is allowed to represent. We still had to test what `secrets-viewer` could actually do.
 
@@ -539,7 +539,7 @@ Relevant excerpt from the response, with the unrelated password field omitted:
 
 The original response also included an `admin-password` entry and K3s deployment annotations. The password was not required to complete the objective and is intentionally not reproduced. The annotations referenced `k3s.cattle.io/v1`, supporting the identification of the environment as K3s-managed.
 
-A Kubernetes Secret's `data` values are Base64-encoded byte strings. Base64 **is not encryption**. Being authorized to read the Secret means being able to recover its contents.
+A Kubernetes Secret's `data` values are Base64-encoded byte strings. Base64 **is not encryption**. Being authorised to read the Secret means being able to recover its contents.
 
 #### 9. Decoding the recovered value
 
@@ -568,14 +568,14 @@ The solution required two distinct failures, neither of which should be conflate
 | HTTP request → operating system | `shell=True` with untrusted `satellite` input; injected `echo` returned output | In-band OS command injection (CWE-78) |
 | Pod → Kubernetes control plane | Service Account token, `impersonate` on `secrets-viewer`, successful `SecretList` response | Unauthorized access to Kubernetes Secrets through excessive RBAC delegation |
 
-**The important lesson is not that the container ran as root. It did not.** The web process ran as UID 1000. The privilege escalation was at the Kubernetes authorization layer, where the mounted Service Account could assume an identity with greater effective permissions.
+**The important lesson is not that the container ran as root. It did not.** The web process ran as UID 1000. The privilege escalation was at the Kubernetes authorisation layer, where the mounted Service Account could assume an identity with greater effective permissions.
 
 From a defensive perspective, the controls are equally distinct:
 
 - **Application:** validate the submitted destination against an exact server-side allowlist and run subprocesses with a fixed argument array and `shell=False`. Escaping the HTML response is not a substitute for securing command construction.
 - **Workload:** maintain a non-root runtime and restrictive filesystem permissions, but do not treat those controls as protection against Kubernetes API misuse. If an application does not need the API, set `automountServiceAccountToken: false` on its Pod or Service Account.
 - **Kubernetes RBAC:** apply least privilege to both direct resource access and **impersonation**. Review who can impersonate sensitive Service Accounts, because that permission can indirectly grant the target identity's rights.
-- **Detection:** where audit logs are available, correlate `impersonate`-authorized API calls, `Impersonate-User` usage and access to Secret resources. The observed attack used the normal API, so looking only for new Pods, privilege changes or root execution would miss the relevant activity.
+- **Detection:** where audit logs are available, correlate `impersonate`-authorised API calls, `Impersonate-User` usage and access to Secret resources. The observed attack used the normal API, so looking only for new Pods, privilege changes or root execution would miss the relevant activity.
 
 A more defensive implementation of the ping operation would separate an exact allowlist from shell execution:
 
@@ -596,6 +596,12 @@ subprocess.run(
 ```
 
 That example is illustrative, not a patch tested against the challenge service. It deliberately retains the challenge's loopback simulation.
+
+## Customer assessment
+
+**Finding and impact.** Untrusted form input reached a shell command, and the Pod's Service Account could impersonate a Secrets-reading identity. The first failure provided code execution; the second converted that foothold into Kubernetes Secret access. Running the container as a non-root UID did not prevent the RBAC escalation.
+
+**Recommendation.** Replace shell interpolation with a structured library call, validate the satellite identifier, avoid unnecessary Service Account token mounting and remove broad impersonation rights. Test the web endpoint with metacharacters and test the Pod identity against the Kubernetes authorisation API. Treat successful Secret listing as the decisive control-plane evidence.
 
 ## NPC closing words
 

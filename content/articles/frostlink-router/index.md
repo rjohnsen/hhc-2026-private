@@ -1,7 +1,7 @@
 +++
-title = 'Frostlink Router'
+title = 'FrostLink Router'
 date = 2026-12-02T08:33:22+01:00
-draft = true
+draft = false
 description = 'Investigating a satellite relay through SPI flash acquisition, firmware reconstruction and offline FLNK traffic decryption.'
 summary = 'From a simulated hardware extraction bench to an encrypted satellite beacon: a controlled firmware investigation with evidence at each step.'
 tags = ['HHC2026']
@@ -475,6 +475,12 @@ The interesting part of this challenge is the chain of trust boundaries. Physica
 From a defender's perspective, CRC32 is not an adequate authenticity control. Signed firmware with a protected trust anchor, carefully managed device-specific keys, authenticated encryption, restricted management access and controlled physical debug interfaces would address different parts of the observed chain. The absence of a visible MAC in the codec is distinct from the failure to protect key material; fixing one does not automatically fix the other.
 
 The baseline experiment was especially useful. It converted a potentially ambiguous boot failure into a controlled comparison, and demonstrated why a firmware investigation should account for file metadata as well as file contents. That is the part of this challenge I would carry into other investigations.
+
+## Customer assessment
+
+**Finding and impact.** The firmware image disclosed the relay implementation and decryption material needed to recover a repeated satellite directive from captured traffic. Acceptance of the recovered flag verifies the challenge result, while the recurring packet content supports the broadcast interpretation.
+
+**Recommendation.** Do not embed a shared, recoverable fleet key in extractable firmware. Use device-specific keys or hardware-backed protection where the deployment permits it, rotate exposed material, and authenticate firmware updates with a clear trust root. In review, compare file metadata as well as contents: the article's reconstruction shows why a bootable replacement image can still behave differently. The server-side fleet design was outside the available evidence.
 
 ## NPC closing words
 

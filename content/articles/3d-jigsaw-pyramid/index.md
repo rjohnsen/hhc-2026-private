@@ -1,7 +1,7 @@
 +++
 title = '3D Jigsaw Pyramid'
 date = 2026-11-30T09:25:03+01:00
-draft = true
+draft = false
 description = 'Completing the impossible ninth pyramid by tracing a hidden client-side builder, recovering an exposed HMAC key, and forging a plausible signed result.'
 summary = 'The ninth pyramid cannot be solved within the timer by hand. The client, however, contains both an automatic builder and everything needed to sign a result the server will accept.'
 tags = ['HHC2026']
@@ -275,6 +275,12 @@ The solution depends on two client-side capabilities that become much more power
 2. The result-signing secret is distributed with the untrusted client.
 
 The first capability produces a model that satisfies the game's local geometry checks. The second lets the player replace the implausibly short runtime with any value accepted by the server. Neither observation alone is the full solution; the bypass is the chain between them.
+
+## Customer assessment
+
+**Finding and impact.** The client exposed both an automatic builder and the HMAC key used to sign a reported result. The accepted ten-minute submission demonstrates that a plausible signed result was accepted without a corresponding manual solve. A signature does not prove an event occurred when the reporting client can produce that signature.
+
+**Recommendation.** Keep the signing key on the server, measure elapsed time there and bind each result to an issued attempt. Recalculate or independently verify the puzzle state before recording a completion. A regression test should submit a correctly formatted but synthetic client result and confirm rejection. The observed API response proves acceptance in this challenge instance; it does not reveal every server-side validation rule.
 
 ## NPC closing words
 

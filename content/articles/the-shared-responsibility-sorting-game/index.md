@@ -1,7 +1,7 @@
 +++
 title = 'The Shared Responsibility Sorting Game'
 date = 2026-11-20T09:52:31+01:00
-draft = true
+draft = false
 description = 'Reverse engineering Cloud Trail and automating the shared responsibility challenge through its REST API.'
 summary = 'An investigation of Cloud Trail, its React application and REST API, culminating in an automated solver that successfully completes the challenge.'
 tags = ['HHC2026']
@@ -436,7 +436,7 @@ The solver would attempt to complete the game using one profile. If the project 
 
 The search was deliberately bounded to six attempts, preventing the script from running indefinitely.
 
-This was a relatively simple optimization strategy, but it was sufficient for the challenge.
+This was a relatively simple optimisation strategy, but it was sufficient for the challenge.
 
 #### The final Cloud Trail solver
 
@@ -972,6 +972,12 @@ In this case, the real challenge was not clicking the correct buttons. It was de
 Ribb wanted every problem to land with the proper owner.
 
 I decided to let JavaScript handle the paperwork.
+
+## Customer assessment
+
+**Finding and impact.** Cloud Trail required more than labelling each event correctly: investment choices affected whether the project reached a successful outcome. The first solver completed twelve turns with eleven correct assignments yet did not meet the final goal; the revised solver used server feedback and achieved 100%. That distinction is a useful warning against treating a high intermediate score as a complete result.
+
+**Recommendation.** In a real shared-responsibility programme, document ownership for each control, assign funding and escalation paths, and test the complete operating model rather than a classification quiz alone. For automation, keep a record of learned answers, fallback decisions and the final server result so a correct-looking plan can be audited.
 
 ## NPC closing words
 
