@@ -25,24 +25,49 @@ theme = 'blowfish'
   showCards = true
 
 [[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "Story"
+  pageRef = "field-guide/story"
+  weight = 2
+
+[[menus.main]]
+  name = "Map"
+  pageRef = "field-guide/map"
+  weight = 3
+
+[[menus.main]]
+  name = "Objectives"
+  pageRef = "articles"
+  weight = 4
+
+[[menus.main]]
+  name = "Items"
+  pageRef = "field-guide/items"
+  weight = 5
+
+[[menus.main]]
+  name = "Hints"
+  pageRef = "field-guide/hints"
+  weight = 6
+
+[[menus.main]]
+  name = "Achievements"
+  pageRef = "field-guide/achievements"
+  weight = 7
+
+[[menus.main]]
   name = "Report"
   pageRef = "report"
-  weight = 1
+  weight = 8
 
 [[menus.main]]
   name = "Methodology"
   pageRef = "methodology"
-  weight = 5
-
-[[menus.main]]
-  name = "Field guide"
-  pageRef = "field-guide"
-  weight = 7
-
-[[menus.main]]
-  name = "Articles"
-  pageRef = "articles"
-  weight = 10
+  weight = 9
 
 [markup.goldmark.extensions.passthrough]
 enable = true

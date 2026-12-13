@@ -171,3 +171,157 @@ main h1 { color: #123c63; }
   .expedition-hero .expedition-title { font-size: 2.55rem; }
   .prose table { display: block; overflow-x: auto; }
 }
+
+/* Badge interface: the expedition report is presented as the game's field book. */
+html, html:not(.dark), html.dark { background: #f7f5ec; color-scheme: light; }
+body, .dark body {
+  display: block !important;
+  width: 100%;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #142117 !important;
+  background: #f7f5ec !important;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+body > header, .dark body > header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  width: 210px;
+  overflow-y: auto;
+  border: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .13) 2px 3px),
+    linear-gradient(145deg, #084a19, #003c13 55%, #002d0e) !important;
+  box-shadow: 5px 0 24px rgba(0, 40, 16, .16);
+}
+.badge-sidebar { display: flex; flex-direction: column; min-height: 100%; color: #fff; }
+.badge-brand {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding: 1.45rem 1rem 1.2rem;
+  border-bottom: 1px solid rgba(215, 249, 205, .35);
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.1;
+}
+.badge-brand:hover { color: #fff; }
+.badge-brand-kicker, .badge-nav-divider {
+  color: #b5eabd;
+  font: 700 .66rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: .12em;
+}
+.badge-brand-title { margin-top: .15rem; font: 800 1.85rem/1.05 Georgia, serif; letter-spacing: -.04em; }
+.badge-brand-title b { color: #ffe386; font-weight: 800; }
+.badge-brand-subtitle { color: #e9f7e7; font: 700 .78rem/1.4 ui-monospace, Consolas, monospace; }
+.badge-site-nav { display: flex; flex-direction: column; padding: 1rem 0 0; }
+.badge-site-nav a {
+  display: block;
+  padding: .58rem 1rem;
+  border-left: 4px solid transparent;
+  color: #fff;
+  font: 700 .92rem/1.4 ui-monospace, Consolas, monospace;
+  text-decoration: none;
+}
+.badge-site-nav a:hover, .badge-site-nav a:focus-visible,
+.badge-site-nav a[aria-current="page"] {
+  color: #fff;
+  background: rgba(49, 161, 68, .55);
+  border-left-color: #e8d86e;
+}
+.badge-site-nav a:focus-visible { outline: 2px solid #ffe386; outline-offset: -3px; }
+.badge-nav-divider { display: block; margin: 1.1rem 1rem .35rem; padding-top: .85rem; border-top: 1px solid rgba(215, 249, 205, .35); }
+.badge-sidebar-note { margin: auto 1rem 1.4rem; padding-top: 1.8rem; color: #d6efd7; font: .7rem/1.55 ui-monospace, Consolas, monospace; }
+.badge-sidebar-note strong { color: #fff; }
+body > div.relative {
+  min-height: 100vh;
+  margin-left: 210px;
+  background: repeating-linear-gradient(0deg, #fbfaf5 0 1px, #f2f0e8 1px 2px);
+}
+main, .dark main {
+  width: min(100%, 1320px);
+  max-width: none !important;
+  min-height: calc(100vh - 100px);
+  margin: 0 auto;
+  padding: clamp(1.4rem, 3vw, 3rem) clamp(1.25rem, 4vw, 4rem) 4rem;
+  color: #142117;
+}
+main > header, article > header { border: 0; background: none; }
+article .max-w-prose, article .prose, article .article-content,
+main section .max-w-prose, main .max-w-prose { max-width: 100% !important; }
+main h1, main header h1, .dark main h1, main .prose h1 {
+  color: #086123 !important;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+main h1 { margin-bottom: .7em; }
+.prose h2, .dark .prose h2 { padding: 0 0 .22rem; border: 0; border-bottom: 2px solid #b7d1a7; color: #145a28; font-family: Georgia, serif; }
+.prose h3, .dark .prose h3 { color: #17592b; font-family: Georgia, serif; }
+.prose, .dark .prose { color: #17231a; }
+.prose a, .dark .prose a { color: #064f1c; text-decoration-color: #61a56d; text-underline-offset: .16em; }
+.prose a:hover, .dark .prose a:hover { color: #a22b2b; }
+.prose blockquote, .dark .prose blockquote { border-left: 4px solid #a93a38; background: rgba(229, 240, 216, .72); color: #243527; }
+.prose img, .dark .prose img { border: 2px solid #96bd96; border-radius: .12rem; box-shadow: 5px 5px 0 rgba(30, 85, 37, .12); }
+.prose table, .dark .prose table { border: 1px solid #7ca27a; border-radius: 0; }
+.prose th, .dark .prose th { background: #d5e8ca; color: #173f22; }
+.prose tr:nth-child(even), .dark .prose tr:nth-child(even) { background: rgba(205, 228, 196, .45); }
+.prose pre, .dark .prose pre { border: 2px solid #47794c; border-radius: .1rem; }
+.toc { border-left: 3px solid #87ad7c; }
+.toc a { color: #27502e; }
+#site-footer, .dark #site-footer { border-top: 2px solid #9dba94; color: #32523a; }
+.expedition-hero {
+  min-height: 27rem;
+  border: 3px solid #1d6530;
+  border-radius: .1rem;
+  box-shadow: 8px 8px 0 rgba(27, 87, 39, .18);
+  color: #1a321d;
+  background: linear-gradient(90deg, rgba(249, 250, 235, .98) 0%, rgba(249, 250, 235, .92) 37%, rgba(249, 250, 235, .08) 77%), url('/images/hhc26-map-ship.webp') center 50% / cover;
+}
+.expedition-hero::before { background: repeating-linear-gradient(90deg, #af3030 0 34px, #f0d064 34px 68px, #176c37 68px 102px); }
+.expedition-hero::after { display: none; }
+.expedition-hero .expedition-kicker { color: #a33231; }
+.expedition-hero .expedition-title { color: #0c5724; font-family: Georgia, serif; }
+.expedition-hero .expedition-subtitle { color: #244b31; }
+.expedition-links a, .expedition-links a:hover { border: 2px solid #17642f; border-radius: 0; color: #174a27 !important; background: #f6f4e6; }
+.expedition-links a:first-child { border-color: #0d5928; color: #fff !important; background: #0d5928; }
+.expedition-links a:first-child:hover { background: #26743a; color: #fff !important; }
+.guide-card, .dark .guide-card { border: 2px solid #8bad7d; border-radius: 0; background: rgba(250, 249, 239, .92); box-shadow: 5px 5px 0 rgba(35, 98, 39, .13); }
+.guide-card::before { background: #0a5b24; }
+.guide-card h2 a, .dark .guide-card h2 a { color: #0b5925; }
+.pyramid-map-scroll { border: 3px solid #246c39; border-radius: 0; box-shadow: 6px 6px 0 rgba(35, 98, 39, .13); }
+.pyramid-map figcaption, .dark .pyramid-map figcaption { color: #416347; }
+
+/* The four photographed objects appear as entries in the player's badge. */
+.item-register { display: grid; gap: 1.4rem; margin: 2rem 0; }
+.item-entry { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 1.15rem; padding: 1rem 0 1.4rem; border-bottom: 1px solid #a4b99e; }
+.item-entry img { width: 76px; max-height: 100px; object-fit: contain; border: 0; box-shadow: none; }
+.item-entry h2 { margin: 0 0 .4rem; padding: 0; border: 0; }
+.item-entry p { margin: .25rem 0 .5rem; }
+
+@media (max-width: 900px) {
+  body > header, .dark body > header { position: sticky; inset: auto; width: 100%; overflow: visible; }
+  .badge-brand { padding: .6rem 1rem; border-bottom: 0; }
+  .badge-brand-kicker, .badge-brand-subtitle, .badge-sidebar-note, .badge-nav-divider { display: none; }
+  .badge-brand-title { font-size: 1.3rem; }
+  .badge-site-nav { flex-direction: row; overflow-x: auto; padding: 0 .4rem .4rem; }
+  .badge-site-nav { scrollbar-width: none; }
+  .badge-site-nav::-webkit-scrollbar { display: none; }
+  .badge-site-nav a { flex: none; padding: .5rem .8rem; border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .badge-site-nav a:hover, .badge-site-nav a:focus-visible, .badge-site-nav a[aria-current="page"] { border-bottom-color: #e8d86e; }
+  body > div.relative { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .expedition-hero { background: linear-gradient(90deg, rgba(249, 250, 235, .97), rgba(249, 250, 235, .78)), url('/images/hhc26-map-ship.webp') center / cover; }
+  .item-entry { grid-template-columns: 56px minmax(0, 1fr); gap: .8rem; }
+  .item-entry img { width: 54px; }
+}
+@media print {
+  body > header { display: none; }
+  body > div.relative { margin-left: 0; background: #fff; }
+  main { padding: 0; }
+}

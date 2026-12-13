@@ -1,0 +1,7 @@
+<article class="item-entry" id="{{ .Get "id" }}">
+  <img src="{{ .Get "image" }}" alt="{{ .Get "alt" }}" loading="lazy">
+  <div>
+    <h2>{{ .Get "title" }}</h2>
+    {{ .Inner | markdownify }}
+  </div>
+</article>
