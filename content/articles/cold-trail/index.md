@@ -540,6 +540,19 @@ This is the value to enter in the Holiday Hack badge. The screenshots document c
 > 
 > The alerts are still red, but now they're useful red. Is that progress? I'll take it.
 
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Follow the First Bell](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintMicrosoft1)** · *From Bow Ninecandle*
+
+> Don't chase every red alert. Group the alerts into the incident they belong to, and sort them by time. The earliest one usually names the account or device everything else is about.
+
+
+**[Ask the Logs Directly](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintMicrosoft2)** · *From Bow Ninecandle*
+
+> When the dashboard summary runs out, query the raw events. Filter on the account or device you found and line them up by timestamp. The gaps in the story tell you where to look next.
+
 ## Extras
 
 ### Indicators and investigation pivots

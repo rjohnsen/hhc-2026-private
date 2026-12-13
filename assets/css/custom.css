@@ -201,12 +201,6 @@ main h1 { color: #244f64; }
 .item-entry h2 { margin: 0 0 .35rem; padding: 0; border: 0; color: #26546a; }
 .item-entry p { margin: 0; }
 
-/* In-game hints are scanned as individual records, like the badge. */
-.hint-entry { padding: 1.1rem 1.25rem; margin: 0 0 .9rem; border: 1px solid #c1d9dd; border-left: 4px solid #48afc1; border-radius: .4rem; background: rgba(255, 255, 255, .88); }
-.hint-entry h3 { margin: 0 0 .2rem; padding: 0; border: 0; font-size: 1.25rem; }
-.hint-entry .hint-meta { margin: 0 0 .55rem; color: #527384; font-size: .88rem; }
-.hint-entry p:last-child { margin-bottom: 0; }
-
 /* Seven glyph records are visible at a glance in the Story. */
 .glyph-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
 .glyph-gallery figure { margin: 0; padding: .75rem; border: 1px solid #bed7dc; border-radius: .5rem; background: #fff; box-shadow: 0 8px 22px rgba(43, 93, 110, .08); }
@@ -298,15 +292,13 @@ img.pyramid-panorama {
 .guide-card h2 a, .dark .guide-card h2 a { color: #29474a; }
 .guide-card h2 a:hover { color: #a93448; }
 .guide-card p { color: #4a5d60; }
-.home-route, .dark .home-route, .hint-entry, .dark .hint-entry, .glyph-gallery figure, .dark .glyph-gallery figure {
+.home-route, .dark .home-route, .glyph-gallery figure, .dark .glyph-gallery figure {
   background: #fff;
   border-color: #d7e3e0;
   color: #33484b;
 }
 .home-route strong, .report-facts strong, .item-entry h2 { color: #29474a; }
 .home-route:hover, .home-route:focus-visible { color: #29474a; border-color: #8dc7c6; }
-.hint-entry { border-left-color: #43aeb4; }
-.hint-entry .hint-meta { color: #506b6d; }
 .glyph-gallery figcaption { color: #415c5c; }
 
 .expedition-hero { border-color: #d1dfdd; box-shadow: 0 18px 45px rgba(31, 66, 64, .10); }

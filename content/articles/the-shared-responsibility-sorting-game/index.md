@@ -987,3 +987,16 @@ I decided to let JavaScript handle the paperwork.
 > Clear ownership. That's all security ever really asks for.
 >
 > I've filed the pyramid under "shared responsibility." It seemed the most honest category. Some of the elves have gone out to share the responsibility in person: the trail past the stage runs right to it.
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Which Layer?](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSorting1)** · *From Ribb Bonbowford*
+
+> Before you choose an owner, ask where the trouble lives: hardware, platform, or your own app and data. Then ask who controls that layer in the model you picked.
+
+
+**[Pack for the Trail](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSorting2)** · *From Ribb Bonbowford*
+
+> What you buy before you leave matters. Staff, training, and tools change your odds when trouble finds you.

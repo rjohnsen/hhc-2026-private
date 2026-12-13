@@ -298,3 +298,16 @@ Apparently Angel ran away, and I was left to talk with Jewel Loggins:
 > Angel ran on ahead to Cold Storage: out to the Corridor, then down through Assembly. She said 'treasure' and 'launch' in the same breath, which is never a good sign.
 >
 > Cold Storage. Corridor, then Assembly, then the cold door. Angel's there. I'll stay here and take notes on the rumbling. Somebody has to.
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[One Symbol, One Idea](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintAltar1)** · *From Angel Candysalt*
+
+> The altar's five symbols each appeared somewhere in the seven glyphs. Find each symbol in the translations in your Story tab and write down the single idea it stood for there, left to right.
+
+
+**[Say It Like a Sentence](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintAltar2)** · *From Angel Candysalt*
+
+> Read your five ideas as a sentence: a thing that does something to another thing. Exact wording doesn't matter; the meaning and the order do.

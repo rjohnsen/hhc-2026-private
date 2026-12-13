@@ -626,3 +626,76 @@ The following dialogue was provided in the challenge material, including guidanc
 > Two explorers, one thoroughly outwitted AI! Splendid teamwork. If you fancy a sterner test, return alone and see what the spectral apparatus keeps in memory.
 >
 > Earlier chambers can be shared, but keep that final chamber a solo expedition from the moment it starts. Even a visitor puts a second name in its log.
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Two Hands, One Goal](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal1)** · *From Alabaster Snowball*
+
+> Bring a friend for the gentler expedition: create a room, share its code, and divide the work between portals and pressure plates. Both explorers must gather at each exit. A lone explorer will need a much less ordinary way through.
+
+
+**[Beyond the Safety Stop](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal7)** · *From Alabaster Snowball*
+
+> In ReClass, use Set to current address on a matching result and interpret the row as a Double. Confirm it shows the current ghost reading, then change it in memory to 0.95. The console limits what it will accept, but the underlying regulator can cross into full phase instability.
+
+
+**[Double the Precision](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal5)** · *From Alabaster Snowball*
+
+> Set ghost to a distinctive permitted reading and search for that reading as a Double (8 bytes). A four-byte Float scan won't identify this regulator correctly. If decimal matching is troublesome, use the scanner's approximate or rounded comparison option.
+
+
+**[Someone Must Stay Behind](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal12)** · *From Alabaster Snowball*
+
+> A frost cube can hold a pressure plate while you explore. Match the numbered machinery, keep the moving platform powered, and let your partner handle the other end. If a door closes when you leave, it needs a dependable weight.
+
+
+**[A Panel Beneath Escape](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal2)** · *From Alabaster Snowball*
+
+> The chamber has a maintenance console. The backtick key beneath Escape opens it; try help. Look closely at ghost and its warning about phase instability. The direct fly command is disabled.
+
+
+**[An Eye for the Furnace](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal10)** · *From Alabaster Snowball*
+
+> The guardian's own launchers can knock its eyes loose. Each launcher gets one successful strike, so use all three. Collect the fallen eyes and feed them to the incinerator; knocking them down is only half the job.
+
+
+**[Follow the Changing Reading](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal6)** · *From Alabaster Snowball*
+
+> Try ghost 0.1 and run a First Scan for 0.1. Change it to ghost 0.25, then run a Next Scan for 0.25. Repeat with ghost 0.35. Narrow the existing results each time; the regulator's address must follow every change.
+
+
+**[The Right Workshop](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal4)** · *From Alabaster Snowball*
+
+> A browser runs many separate processes. Open its Browser Task Manager, find the tab running Holiday Portal, and note its process ID. Attach ReClass to the matching browser process; attaching to another window's process will send you hunting through the wrong workshop.
+
+
+**[A New Chamber, a New Address](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal8)** · *From Alabaster Snowball*
+
+> When a new chamber loads, the spectral apparatus may occupy a different memory address. If your old edit no longer changes the ghost reading, begin a fresh search and narrow it with distinct permitted values again. An address from the previous chamber isn't a permanent map.
+
+
+**[Catch a Little Power](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal14)** · *From Alabaster Snowball*
+
+> A crystal sphere carries power to its matching catcher. Use portals to guide it past the obstacles and into the catcher rather than chasing it around the chamber. The powered machinery is your clue that it arrived.
+
+
+**[The Long Way Across](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal11)** · *From Alabaster Snowball*
+
+> Portals cling to suitable ice surfaces, not stone. A long fall builds speed, and a linked portal can turn that speed into a leap across a gap. Sentry snowballs can take a portal shortcut too; choose their destination carefully.
+
+
+**[An Expedition Toolkit](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal3)** · *From Alabaster Snowball*
+
+> The spectral apparatus keeps its live settings in memory. Pick up the ready-to-run compiled Windows build from the ReClass.NET_Next releases; no compiling required. Cheat Engine is another memory scanner that can do the same work. This field demonstration shows the ReClass process. You need a memory scanner, not just the maintenance console.
+
+
+**[One Name in the Final Log](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal13)** · *From Alabaster Snowball*
+
+> The more daring distinction belongs to a lone explorer in the final chamber. A second explorer joining that chamber makes it a joint expedition, even if they leave before the end. You may work together earlier, then start a fresh solo run of the final chamber.
+
+
+**[Steering a Specter](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPortal9)** · *From Alabaster Snowball*
+
+> While phased, use WASD to travel, Space to rise, Ctrl to descend, and Shift for speed. Close the maintenance console so movement controls work. Return ghost to 0.0 when you want solid footing near an exit; the same address can be edited from your scanner.

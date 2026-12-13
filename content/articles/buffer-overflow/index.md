@@ -373,3 +373,16 @@ The exploit depends on several conditions being true at the same time. Removing 
 | Reusable indirect branch | Redirects execution to attacker-controlled stack data | Apply control-flow protection and reduce useful gadgets |
 
 The useful lesson is not simply that 200 `A` bytes crash a process. It is the progression from observation to control. A defensible exploit writeup should show where each important value came from, what it proves, and which assumption the next step relies on.
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Ride a Jump That's Already There](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintBuffer2)** · *From Ginger Breddie*
+
+> You don't have to guess where your input lands. The binary already contains an instruction that jumps to the stack pointer. Point the return address at it, and put your shellcode right behind.
+
+
+**[Count the Wave](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintBuffer1)** · *From Ginger Breddie*
+
+> Answer the program's setup prompts the same way that unlocked Poinsettia's debug path. Then find exactly how many bytes reach the saved return address: a cyclic pattern turns the crash address into an exact offset.

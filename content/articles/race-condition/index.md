@@ -747,3 +747,21 @@ The objective is not to use the most sophisticated tool available. The objective
 - [CWE-377: Insecure Temporary File](https://cwe.mitre.org/data/definitions/377.html)
 - [CWE-362: Concurrent Execution using Shared Resource with Improper Synchronization](https://cwe.mitre.org/data/definitions/362.html)
 - [OWASP: Race Conditions](https://owasp.org/www-community/pages/vulnerabilities/race_conditions)
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Watch the Directory](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintRace1)** · *From Rose Mold*
+
+> Run the decryptor on one of the allowed files. While it's "Decrypting...", check what new files appear in the directory.
+
+
+**[Programs Have Manners, Briefly](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintRace2)** · *From Rose Mold*
+
+> Programs sometimes create temporary files while they work. Watch closely while it runs, and think about whether anything appears just for a moment.
+
+
+**[Contents Can Change](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintRace3)** · *From Rose Mold*
+
+> Temporary files can influence what a program does next. If you find one, inspect its contents and consider what happens if those contents change before the program finishes.

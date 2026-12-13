@@ -312,6 +312,19 @@ showing the actual Jack/completion flags once captured. Do not invent values. --
 >
 > Back for another round? You really are determined to get the most out of that nap. Tell me if the dream changes!
 
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[A Fair Fight Isn't Coming](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintHHZ1)** · *From Garland Candlesticks*
+
+> If a boss fight feels mathematically unwinnable, it probably is. Look at what the game trusts about your save data, not at your combo timing.
+
+
+**[The Signature Lives Nearby](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintHHZ2)** · *From Garland Candlesticks*
+
+> Whatever checks your save's signature ships inside the game itself. A packaged web game keeps its assets somewhere extractable.
+
 ## Extras
 
 ### Tools and reproducibility

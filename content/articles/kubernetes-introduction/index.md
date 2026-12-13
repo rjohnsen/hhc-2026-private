@@ -613,3 +613,16 @@ That example is illustrative, not a patch tested against the challenge service. 
 > Angel's up next, and she's waiting for you. I'm not nervous. I'm celebrating nervously.
 >
 > I reorganized the pods by flavor. Kubernetes didn't ask, but the pods seem happier.
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[It Trusts What You Type](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintK8s1)** · *From Morcel Nougat*
+
+> The pinger passes your selection somewhere it probably shouldn't. Try making it run something other than a ping.
+
+
+**[Every Pod Carries a Badge](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintK8s2)** · *From Morcel Nougat*
+
+> Once you're inside, look for the credentials the pod itself was given. Ask what that identity can do, and whether it can pretend to be someone with more access.

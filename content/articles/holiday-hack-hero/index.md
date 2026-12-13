@@ -333,3 +333,20 @@ Noel needed somebody with faster fingers. It turned out that a few lines of Java
 >
 > Encore any time! The stage is polished, the timing is checked, and the shadow is... still coming. I've moved the speakers back a foot.
 
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Tireless Hands](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintHero1)** · *From Noel Boetie*
+
+> When a job is too fast for human hands, ask what else in your browser can press buttons. The page is more than what's drawn on screen.
+
+
+**[Feel the Rhythm](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintHero3)** · *From Noel Boetie*
+
+> The game may care when each note arrives, not just whether it does. A performance that's impossibly perfect can look just as wrong as a sloppy one.
+
+
+**[Backstage Pass](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintHero2)** · *From Noel Boetie*
+
+> Your browser's developer tools show what the game keeps in memory and what it reports when a song ends. Anything the game can do, you can do too.

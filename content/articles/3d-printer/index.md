@@ -443,5 +443,16 @@ The investigation also illustrates a broader lesson: diagnostic data should be a
 >
 > The farm's stopped. I kept one of the finned thingies. For evidence. Don't tell anyone.
 
-<!-- Optional: ## Hints -->
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Read the Firmware](https://2026.holidayhackchallenge.com/badge?section=hint&id=hint3dPrinter1)** · *From Piney Sappington*
+
+> The firmware behind a device often names APIs the dashboard never shows you. Pull it apart and read what it says about itself.
+
+
+**[Watch and Listen](https://2026.holidayhackchallenge.com/badge?section=hint&id=hint3dPrinter2)** · *From Piney Sappington*
+
+> A hidden device might have its own camera feed, and whatever passes over its wires can be captured. Between what you see and what you capture, a credential is bound to show up.
 <!-- Optional: ## Extras -->

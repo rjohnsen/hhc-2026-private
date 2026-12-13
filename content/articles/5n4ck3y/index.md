@@ -418,3 +418,16 @@ For an application handling untrusted JSON, the defensive lesson is to validate 
 > Snack secured. And while you worked, I finally cracked the glyph. It reads: "Beneath the mountain, the winter vessel is locked away." I've recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen's Chamber.
 >
 > The machine's behaving. I'm keeping the maintenance key in my pocket. Trust is earned, especially by appliances.
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[It's Not Silent](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSnackey1)** · *From Fitzy Shortstack*
+
+> The panel responds to what you enter, just not in words. Watch its lights closely, and think about older ways of sending a message with only on and off.
+
+
+**[Borrowed Privilege](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSnackey2)** · *From Fitzy Shortstack*
+
+> The maintenance terminal trusts data it shouldn't. Think about what happens when an object picks up properties nobody meant to give it.

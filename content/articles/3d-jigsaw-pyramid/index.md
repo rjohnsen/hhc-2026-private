@@ -294,3 +294,16 @@ The first capability produces a model that satisfies the game's local geometry c
 > Another expedition success, comrade! I can finally translate this glyph. It reads: "The artifact reveals the sealed gaze." I've recorded that translation in your Story tab. Collect all seven, then take your notes to the altar in the Queen's Chamber.
 >
 > I've marked "something bigger, below" on our expedition map. Nobody wants to volunteer for that corner, chief.
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Never Race the Clock](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintJigsaw1)** · *From Eve Snowshoes*
+
+> If a timer looks impossible, it probably is, by design. Look at what happens after a level ends rather than trying to beat the countdown.
+
+
+**[The Key Ships With the Page](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintJigsaw2)** · *From Eve Snowshoes*
+
+> The code that signs a result has to run somewhere the browser can reach, which means it has to ship somewhere the browser can read. Source maps and bundled files are worth a look.

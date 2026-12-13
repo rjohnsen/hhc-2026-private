@@ -176,3 +176,15 @@ From a security perspective, this challenge also serves as a reminder that infor
 >
 > The digits are safe with me. Safe-ish. Safe-adjacent.
 
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Two of a Kind](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintDTMF2)** · *From Shifty McShuffles*
+
+> Every keypad button sings two notes at once. Find the pairs, and a standard telephone table will tell you which button made them.
+
+
+**[Too Quiet to Hear](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintDTMF1)** · *From Shifty McShuffles*
+
+> Some evidence never shows up by ear, however loud you turn it. Audio tools can show you a recording, not just play it.

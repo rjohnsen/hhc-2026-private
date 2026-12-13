@@ -314,3 +314,15 @@ Security findings are starting points for investigation, not substitutes for und
 >
 > ClausCode sent a thank-you note. I'm using your patch as an example in my next class.
 
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Read the Label](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSarif1)** · *From Wunorse Openslae*
+
+> A SARIF finding doesn't just name a problem. It points at a file, a line, and a rule. Start where it points.
+
+
+**[Fix, Don't Hide](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSarif2)** · *From Wunorse Openslae*
+
+> Deleting the flagged line or wrapping it in a try block isn't a fix. Ask what safe version of that operation the language already offers.

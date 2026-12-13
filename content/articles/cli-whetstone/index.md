@@ -553,3 +553,21 @@ Find all regular files (not directories or links) under /var/log
 Completed command: `find /var/log -type f`
 
 ![Question 12 — correct answer](/images/cli-whetstone-question-12-reveal.png)
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Hone Before You Duel](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintWhetstone1)** · *From Bubble Lightington*
+
+> The stone's Sharpen mode drills the same find skills on its Competent stone, with no clock and no predictors breathing down your neck. A few laps there and the trial will feel like familiar ground.
+
+
+**[Four Edges of Find](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintWhetstone2)** · *From Bubble Lightington*
+
+> The trial sticks to four basics: matching names (-name, -iname), picking a file type (-type), choosing how results print (-print, -print0), and spotting empty files and folders (-empty). man find covers all four.
+
+
+**[Outpace the Predictors](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintWhetstone3)** · *From Bubble Lightington*
+
+> Augur and Echo don't need to be perfect, just quick. Correct answers score more the sooner they land, so once you know it, click it. A loss costs nothing, and the stone always lets you try again.

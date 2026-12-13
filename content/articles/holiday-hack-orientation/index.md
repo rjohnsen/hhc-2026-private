@@ -83,6 +83,12 @@ This opening task establishes the challenge workflow rather than a security find
 > 
 > Still human? Wonderful. Me too, I'm fairly sure. Remember: answers go in your badge, under Objectives. Off you go!
 
-<!-- Optional: ## Hints -->
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Honesty Is the Best Policy](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintOrientation1)** · *From Jingle Ringford*
+
+> The screening only wants the photos that actually show a human. Look closely before you click, and don't select anything that isn't there.
 <!-- Optional: ## Extras -->
 

@@ -376,3 +376,16 @@ One additional finding deserves a note: the binary contains a function named `fu
 - [MITRE CWE-121: Stack-based Buffer Overflow](https://cwe.mitre.org/data/definitions/121.html)
 - [MITRE CWE-120: Buffer Copy without Checking Size of Input](https://cwe.mitre.org/data/definitions/120.html)
 - [Ghidra — NSA's software reverse engineering framework](https://github.com/NationalSecurityAgency/ghidra)
+
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Measure Both Boxes](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintReverse2)** · *From Poinsettia McMittens*
+
+> When a function copies one buffer into another, compare the sizes on each side. A copy that never checks the length is exactly what you're hunting for.
+
+
+**[Follow Your Choice](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintReverse1)** · *From Poinsettia McMittens*
+
+> Start where the program reads your input, then follow what it does with it. A hidden path usually sits behind a small piece of math: work out what happens to your number and what the result is compared against.

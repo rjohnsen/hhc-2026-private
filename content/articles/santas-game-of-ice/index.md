@@ -447,3 +447,20 @@ Chimney was right about the record book. The judges did not need a new scoring s
 >
 > Judges, a ruling from the bench: check the request that gets sent when a performance ends, not just what lights up on your screen.
 
+## Hints
+
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Eyes on the Wire](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSantaIce3)** · *From Chimney Scissorsticks*
+
+> An intercepting proxy shows every request the game makes along the way. Attempts, activity, and official records may not all tell the same story.
+
+
+**[Instant Replay](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSantaIce2)** · *From Chimney Scissorsticks*
+
+> Records can be re-checked after the fact. Think about everything that happens between a performance and its final entry, and which parts of that trip you control.
+
+
+**[Scoreboard vs. Record Book](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSantaIce1)** · *From Chimney Scissorsticks*
+
+> What your screen shows and what the Workshop records aren't always the same thing. Keep an eye on both.
