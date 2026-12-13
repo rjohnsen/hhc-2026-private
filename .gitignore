@@ -1,0 +1,9 @@
+# Hugo output and local caches belong to a build, not the source report.
+/public/
+/dist/
+/resources/
+/.hugo_build.lock
+
+# Local editor and operating-system files.
+.DS_Store
+Thumbs.db
