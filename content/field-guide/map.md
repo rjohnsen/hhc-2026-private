@@ -1,35 +1,40 @@
 ---
 title: "Expedition map"
-description: "Discovered fast-travel regions and the investigated route through the Pyramid and FrostShip"
+description: "The original Holiday Hack Challenge map with the discovered region markers from the badge HTML"
 weight: 1
 date: 2026-12-13
+layout: "atlas"
 ---
 
-The badge's **Map** tab unlocks fast travel to discovered regions. This schematic records the markers visible to **reedphish** on 12 December 2026. It is a reading aid, not a scale drawing or a claim that each neighbouring marker is joined by a direct door. The badge still displayed one **undiscovered room**.
+The game's **Map** tab provides fast travel between discovered regions. This page uses the [original ship-state map artwork](https://2026.holidayhackchallenge.com/images/map/hhc26-map-ship.webp) and places the markers at the percentages recorded in the player's saved badge HTML. The background is the game's illustration; the labels are an HTML overlay in this report. Marker proximity on the illustration does not establish a direct route between rooms.
 
-![Schematic expedition map showing the castle, pyramid and FrostShip regions](/images/expedition-map.svg)
+On a phone, swipe across the map to see all the ship areas.
 
-*Figure 1. The discovered map markers, arranged as the expedition's route. The dotted path denotes reading order; travel is performed from the game's Map tab.*
+{{< pyramid-map >}}
 
-[Open the map at full size](/images/expedition-map.svg).
+[Open the unlabelled map image at full size](/images/hhc26-map-ship.webp).
 
-| Map marker | Role in the expedition |
-| --- | --- |
-| Orientation | Arrival and the first objective. |
-| Castle Entry | Route back to Santa after the launch is stopped. |
-| Castle Approach | The exterior route between the castle and the ice pyramid. |
-| Pyramid | Entrance to the glyph investigation and the early challenges. |
-| Corridor | The FrostShip's central route after the pyramid changes. |
-| Constellation Command | Launch and sabotage investigation. |
-| Surveillance Station | The transformed Queen's Chamber and its surveillance equipment. |
-| Cockpit | A discovered FrostShip travel marker. |
-| Satellite Assembly | The satellite production area. |
-| Cold Storage | The route to Angel and the later FrostLink work. |
-| Undiscovered room | Still marked `???` on the observed map; no location or contents inferred. |
+## Markers in the saved badge
+
+| Region | Position in image | Investigative role |
+| --- | --- | --- |
+| Orientation | 5%, 69% | Arrival and the [first objective](/articles/holiday-hack-orientation/). |
+| Castle Entry | 13.6%, 54.5% | Route back to Santa in [End Game](/articles/end-game/). |
+| Castle Approach | 22.2%, 63.5% | Exterior approach and the [DTMF investigation](/articles/dtmf/). |
+| Pyramid | 33.5%, 58.5% | Entrance to the glyphs and early challenges. |
+| Corridor | 54.1%, 55.5% | Main FrostShip travel route after the pyramid changes. |
+| Constellation Command | 64.6%, 37% | Launch-control area in [FrostLink Sabotage](/articles/frostlink-sabotage/). |
+| Surveillance Station | 70.3%, 46.5% | The transformed Queen's Chamber in [The Eighth Glyph](/articles/the-eight-glyph/). |
+| Vestibule | 72.5%, 26.2% | A visited upper-ship marker in the supplied HTML. |
+| Cockpit | 82%, 26.2% | A visited upper-ship marker. |
+| Satellite Assembly | 62.8%, 88.5% | Satellite production area. |
+| Cold Storage | 86.1%, 87.2% | Route to Angel and later FrostLink work. |
+
+An earlier live view showed the marker near the Cockpit as **???**. The saved HTML supplied afterwards identifies it as **Vestibule: Travel here**. This page follows that later, more specific observation; it does not treat the room as undiscovered.
 
 ## Inside the pyramid
 
-The regional map does not show every room. The seven inscriptions were recorded in this order in the Story tab; their associated elves and challenges are listed in the [translation journal](/field-guide/journal/).
+The regional map does not show every interior room. The seven inscriptions were recorded in the Story tab; their associated elves and challenges are listed in the [translation journal](/field-guide/journal/).
 
 | Room | Reference inscription(s) | Investigative role |
 | --- | --- | --- |
@@ -40,4 +45,6 @@ The regional map does not show every room. The seven inscriptions were recorded 
 | King's Chamber | 7 | The Race Condition translation. |
 | Queen's Chamber | 8 | Angel Candysalt's altar; the final inscription is inferred from the seven references. |
 
-The [eighth-glyph investigation](/articles/the-eight-glyph/) shows how the Queen's Chamber became the Surveillance Station. [End Game](/articles/end-game/) records the return to Santa. The [objective index](/articles/) follows the manual playthrough order.
+The [eighth-glyph investigation](/articles/the-eight-glyph/) documents the Queen's Chamber's transformation into the Surveillance Station. The [objective index](/articles/) follows the manual playthrough order.
+
+*Map artwork: SANS Holiday Hack Challenge 2026. Marker labels and positions: saved badge HTML supplied by the player.*

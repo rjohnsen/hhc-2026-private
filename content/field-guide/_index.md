@@ -10,4 +10,4 @@ layout: "guide"
 
 {{< guide-grid >}}
 
-This guide combines the **rjohnsen** manual writeups with the **reedphish** badge inspected on 12–13 December 2026. A visible item or achievement is evidence about that account at that moment. The map is a schematic of discovered markers, and the hints are paraphrased so the game text remains separate from our analysis. The [report](/report/) and [methodology](/methodology/) explain how those observations became security findings.
+This guide combines the **rjohnsen** manual writeups with the **reedphish** badge inspected on 12–13 December 2026. A visible item or achievement is evidence about that account at that moment. The [map](/field-guide/map/) uses the game's original artwork and marker positions from the supplied badge HTML; the hints are paraphrased so the game text remains separate from our analysis. The [report](/report/) and [methodology](/methodology/) explain how those observations became security findings.

@@ -8,8 +8,8 @@ theme = 'blowfish'
 
 [params]
   mainSections = ["articles"]
-  colorScheme = "frostship"
-  defaultAppearance = "dark"
+  colorScheme = "pyramid"
+  defaultAppearance = "light"
   autoSwitchAppearance = false
 
 [params.homepage]
