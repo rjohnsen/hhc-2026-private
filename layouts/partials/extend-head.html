@@ -1,0 +1,40 @@
+<script>
+  // Blowfish honours an older visitor choice even when the site's default is light.
+  // This report has one intentionally white appearance.
+  try { localStorage.setItem('appearance', 'light'); } catch (_) {}
+  document.documentElement.classList.remove('dark');
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.main-menu .nested-menu').forEach(function (menu) {
+      var trigger = menu.querySelector('[aria-haspopup="true"]');
+      if (!trigger) return;
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        var open = !menu.classList.contains('is-open');
+        document.querySelectorAll('.main-menu .nested-menu.is-open').forEach(function (other) {
+          other.classList.remove('is-open');
+          var link = other.querySelector('[aria-haspopup="true"]');
+          if (link) link.setAttribute('aria-expanded', 'false');
+        });
+        menu.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.main-menu .nested-menu')) return;
+      document.querySelectorAll('.main-menu .nested-menu.is-open').forEach(function (menu) {
+        menu.classList.remove('is-open');
+        var trigger = menu.querySelector('[aria-haspopup="true"]');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('.main-menu .nested-menu.is-open').forEach(function (menu) {
+        menu.classList.remove('is-open');
+        var trigger = menu.querySelector('[aria-haspopup="true"]');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  });
+</script>

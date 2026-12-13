@@ -234,3 +234,86 @@ main h1 { color: #244f64; }
   .item-entry img { width: 56px; }
   .glyph-gallery { grid-template-columns: 1fr; }
 }
+
+/* The report is deliberately white, even for returning visitors whose browser
+   remembers Blowfish's old dark appearance. Accents come from the game's pool,
+   ice masonry, red trim and warm lights. */
+html, html.dark { background: #fff !important; color-scheme: light; }
+body, .dark body { background: #fff !important; background-image: none !important; color: #293a3d; }
+body > header, .dark body > header {
+  background: #fff !important;
+  border-top: 4px solid #b83e4e;
+  border-bottom: 1px solid #e1e7e5;
+  box-shadow: 0 10px 30px rgba(37, 59, 58, .045);
+}
+main h1, main h2, main h3, .dark main h1, .dark main h2 { color: #253a3e; }
+main h1 { letter-spacing: -.045em; }
+.prose { color: #334348; }
+.prose a, .dark .prose a { color: #126f75; text-decoration-color: #85c3c3; }
+.prose a:hover, .dark .prose a:hover { color: #a93448; }
+.prose h2 { border-left-color: #3ab5bb; }
+.prose h3, .dark .prose h3 { color: #29474a; }
+.prose blockquote, .dark .prose blockquote { background: #f9f8f4; border-left-color: #b83e4e; }
+.prose th, .dark .prose th { background: #f0f4f2; color: #283e40; }
+.prose tr:nth-child(even), .dark .prose tr:nth-child(even) { background: #fbfcfb; }
+#site-footer, .dark #site-footer { border-top-color: #e0e7e5; }
+::selection { background: #c6efed; color: #203a3a; }
+
+/* Readable navigation and a dropdown that opens by click as well as hover. */
+.main-menu a, .main-menu button, .main-menu label { color: #263d40; }
+.main-menu a:hover, .main-menu a:focus-visible { color: #a92e43; }
+.nested-menu.is-open .menuhide { opacity: 1; visibility: visible; }
+.nested-menu .menuhide > div {
+  background: #fff !important;
+  border: 1px solid #cbdad8 !important;
+  box-shadow: 0 20px 45px rgba(37, 59, 58, .16);
+}
+.nested-menu .menuhide a { color: #263d40 !important; font-weight: 600; }
+.nested-menu .menuhide a:hover, .nested-menu .menuhide a:focus-visible {
+  color: #a92e43 !important;
+  background: #f5fbf9;
+  border-radius: .35rem;
+}
+#mobile-menu-dialog { background: #fff !important; color: #263d40; }
+#mobile-menu-dialog a, #mobile-menu-dialog label { color: #263d40 !important; }
+#mobile-menu-dialog a:hover, #mobile-menu-dialog a:focus-visible { color: #a92e43 !important; }
+
+/* White cards and an uninterrupted panorama from the actual game scene. */
+.prose figure:has(img.pyramid-panorama) { margin: 1.4rem 0 2.1rem; }
+img.pyramid-panorama {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d5e1df;
+  border-radius: .8rem;
+  box-shadow: 0 16px 34px rgba(35, 66, 64, .09);
+}
+.prose figure:has(img.pyramid-panorama) figcaption { color: #677b7b; font-size: .82rem; margin-top: .55rem; }
+.guide-card, .dark .guide-card {
+  background: #fff;
+  border-color: #d7e3e0;
+  box-shadow: 0 10px 26px rgba(35, 66, 64, .06);
+}
+.guide-card::before { background: linear-gradient(90deg, #bf4555 0 22%, #edc565 22% 34%, #70c4c6 34% 100%); }
+.guide-card h2 a, .dark .guide-card h2 a { color: #29474a; }
+.guide-card h2 a:hover { color: #a93448; }
+.guide-card p { color: #4a5d60; }
+.home-route, .dark .home-route, .hint-entry, .dark .hint-entry, .glyph-gallery figure, .dark .glyph-gallery figure {
+  background: #fff;
+  border-color: #d7e3e0;
+  color: #33484b;
+}
+.home-route strong, .report-facts strong, .item-entry h2 { color: #29474a; }
+.home-route:hover, .home-route:focus-visible { color: #29474a; border-color: #8dc7c6; }
+.hint-entry { border-left-color: #43aeb4; }
+.hint-entry .hint-meta { color: #506b6d; }
+.glyph-gallery figcaption { color: #415c5c; }
+
+.expedition-hero { border-color: #d1dfdd; box-shadow: 0 18px 45px rgba(31, 66, 64, .10); }
+.expedition-hero .expedition-title { color: #263c40; }
+.expedition-hero .expedition-subtitle { color: #425a5e; }
+.expedition-links a:not(:first-child) { border-color: #6ab3b6; color: #235c60 !important; }
+.expedition-links a:not(:first-child):hover { background: #eaf8f6; color: #214b4d !important; }
+@media (max-width: 640px) {
+  img.pyramid-panorama { height: 11rem; object-fit: cover; object-position: 51% center; }
+}

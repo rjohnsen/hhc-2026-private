@@ -24,6 +24,12 @@ theme = 'blowfish'
 [params.list]
   showCards = true
 
+[params.footer]
+  showAppearanceSwitcher = false
+
+[params.header]
+  mobileMenuStyle = "dropdown"
+
 [[menus.main]]
   name = "Home"
   pageRef = "/"
@@ -39,37 +45,43 @@ theme = 'blowfish'
   name = "Story"
   parent = "game"
   pageRef = "field-guide/story"
+  weight = 2
+
+[[menus.main]]
+  name = "Game world overview"
+  parent = "game"
+  pageRef = "field-guide"
   weight = 1
 
 [[menus.main]]
   name = "Map"
   parent = "game"
   pageRef = "field-guide/map"
-  weight = 2
+  weight = 3
 
 [[menus.main]]
   name = "Glyphs"
   parent = "game"
   pageRef = "field-guide/journal"
-  weight = 3
+  weight = 4
 
 [[menus.main]]
   name = "Items"
   parent = "game"
   pageRef = "field-guide/items"
-  weight = 4
+  weight = 5
 
 [[menus.main]]
   name = "Hints"
   parent = "game"
   pageRef = "field-guide/hints"
-  weight = 5
+  weight = 6
 
 [[menus.main]]
   name = "Achievements"
   parent = "game"
   pageRef = "field-guide/achievements"
-  weight = 6
+  weight = 7
 
 [[menus.main]]
   name = "Objectives"
