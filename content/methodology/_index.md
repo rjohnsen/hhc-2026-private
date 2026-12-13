@@ -50,6 +50,14 @@ The most convincing AI contribution is a transparent improvement over a manual r
 
 Other articles show different kinds of collaboration: [DTMF](/articles/dtmf/) tests AI-led audio analysis against visible frequency evidence; [Cold Trail](/articles/cold-trail/) uses AI for correlation but retains analyst control of response actions; [FrostLink Sabotage](/articles/frostlink-sabotage/) demonstrates why a model's wording must be checked against actual routing and tool results.
 
+## A human correction that changed the report
+
+The first field-guide draft captured only **22 hints** and listed achievement titles without their badge detail. I noticed the omission when comparing the report with the in-game profile and supplied screenshots of the Items panel and the pyramid setting. That review changed both the evidence collection and the visual design.
+
+Codex then attached to the signed-in **reedphish** Chrome tab through the project's borrowed browser-session layer. A generic browser connector was offline and the UI helper could not start, so the existing CDP connection provided a read-only route. The audit opened the badge's Items, Hints, Achievements and Story sections, followed every hint and achievement record, and compared their identifiers with the final pages. The result was **four collected items, 79 hints across 22 objectives, 30 achievements and seven story chapters**. A separately observed FrostShip note from the manual writeup is labelled as such; it is not silently added to the reedphish inventory.
+
+The published [Hints](/field-guide/hints/) page paraphrases the game text, identifies each speaker and links back to the live record. The [Achievements](/field-guide/achievements/) page links all 30 badge records. A local check reconciled **79 of 79 hint identifiers** and **30 of 30 achievement identifiers** against the captured profile. Hugo built the site, and desktop and mobile previews were inspected before committing the report. This was documentation and validation work: no objective answer was submitted during the badge audit.
+
 ## Evidence grades
 
 - **Source code, firmware or protocol trace:** establishes a code path or format in the inspected version; it cannot establish that the server accepted a result.
