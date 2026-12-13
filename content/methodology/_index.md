@@ -4,13 +4,13 @@ description: "How the two Holiday Hack Challenge 2026 playthroughs were investig
 showTableOfContents: true
 ---
 
-{{< lead >}}How I used ChatGPT, Codex, specialist tools and direct verification without confusing a proposed answer with a solved objective.{{< /lead >}}
+{{< lead >}}How a security analyst used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist tools and direct verification to investigate the challenge.{{< /lead >}}
 
 ## Roles and chronology
 
-**rjohnsen** is my manual player identity and the source of the original writeups. I drove the interfaces, spoke to NPCs, formed hypotheses, ran tools and recorded screenshots. ChatGPT assisted with analysis in several of those investigations; *manual* here describes who controlled and verified the playthrough, not an absence of AI assistance.
+**rjohnsen** is my manual player identity and the source of the original writeups. As a security analyst, I drove the interfaces, spoke to NPCs, formed hypotheses, ran tools and recorded screenshots. I used **ChatGPT Daybreak Blue** to assist with analysis in several investigations; *manual* describes who controlled and verified the playthrough, not an absence of AI assistance.
 
-**reedphish** is the later AI-assisted player identity. I used ChatGPT and Codex to inspect code, develop solvers, automate repeatable interactions and compare alternative methods with the original writeups. A solver using information learned from an existing writeup is not evidence that an agent independently discovered that solution. I identify such a dependency rather than presenting answer submission as autonomous problem solving.
+**reedphish** is the later AI-assisted player identity. I used **Daybreak Blue in ChatGPT and Codex** to inspect code, develop solvers, automate repeatable interactions and compare alternative methods with the original writeups. A solver using information learned from an existing writeup is not evidence that an agent independently discovered that solution. I identify such a dependency rather than presenting answer submission as autonomous problem solving.
 
 ## Investigation loop
 
@@ -48,7 +48,7 @@ Where only the last row is available, the report claims completion but does not 
 
 The most convincing AI contribution is a transparent improvement over a manual route. In [Holiday Portal](/articles/holiday-portal/), the manual account explains the spectral regulator and the nine-chamber expedition. The later investigation examined the completion protocol and constructed fast repeatable runs. The leaderboard capture is evidence of a recorded result, while the recovered client source explains only the client side of the protocol. Neither establishes the server's full timing rules.
 
-Other articles show different kinds of collaboration: [DTMF](/articles/dtmf/) tests AI-led audio analysis against visible frequency evidence; [Cold Trail](/articles/cold-trail/) uses AI for correlation but retains analyst control of response actions; [FrostLink Sabotage](/articles/frostlink-sabotage/) demonstrates why a model's wording must be checked against actual routing and tool results.
+The original writeups and agent repo show several distinct AI roles, which earlier report drafts compressed too much. In [DTMF](/articles/dtmf/), two simple ChatGPT exchanges recovered the digits and produced a spectrogram that could be checked against the frequency pairs. In [CLI Whetstone](/articles/cli-whetstone/), ChatGPT assisted HAR and WebSocket analysis and a JavaScript proof of concept. In [Holiday Portal](/articles/holiday-portal/), it helped trace recovered Godot source, while later Codex work tested a faster protocol route. [Race Condition](/articles/race-condition/) used ChatGPT for hypotheses and experiment design, with commands executed directly in the challenge. [Cold Trail](/articles/cold-trail/) used AI for correlation under analyst control. [FrostLink Sabotage](/articles/frostlink-sabotage/) demonstrates why a model's wording must be checked against actual routing and tool results.
 
 ## A human correction that changed the report
 

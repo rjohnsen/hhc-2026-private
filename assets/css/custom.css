@@ -5,22 +5,22 @@
 }
 .prose .mermaid svg { max-width: 100%; height: auto; }
 
-/* Snow, ice and bright sky from The Pyramid on the Ice. */
-html:not(.dark) { background: #e9f4fb; }
+/* Snow, ice stone and reflected pool light from the pyramid exterior. */
+html:not(.dark) { background: #f3f9fb; }
 html.dark { background: #123450; }
 body {
-  background-color: #f9fcff;
+  background-color: #fcfefd;
   background-image:
-    radial-gradient(circle at 92% 5%, rgba(105, 194, 225, .28), transparent 26rem),
-    radial-gradient(circle at 6% 28%, rgba(255, 255, 255, .98), transparent 30rem),
-    repeating-linear-gradient(135deg, transparent 0 94px, rgba(42, 139, 190, .035) 94px 95px);
+    radial-gradient(circle at 92% 6%, rgba(115, 205, 222, .22), transparent 30rem),
+    radial-gradient(circle at 7% 25%, rgba(255, 255, 255, .98), transparent 34rem),
+    repeating-linear-gradient(135deg, transparent 0 110px, rgba(77, 143, 159, .025) 110px 111px);
   background-attachment: fixed;
 }
 .dark body { background-color: #123450; background-image: radial-gradient(circle at 86% 6%, rgba(90, 207, 207, .14), transparent 30rem); }
 body > header {
-  border-top: 4px solid #bd3851;
-  border-bottom: 1px solid #b8dce9;
-  background: rgba(255, 255, 255, .86);
+  border-top: 4px solid #bf3e50;
+  border-bottom: 1px solid #bed6db;
+  background: rgba(255, 255, 255, .94);
 }
 .dark body > header { background: rgba(17, 49, 76, .88); border-bottom-color: #4d8ba7; }
 .main-menu { padding-block: .65rem; }
@@ -28,14 +28,14 @@ body > header {
 .main-menu a:hover, .main-menu a:focus-visible { color: #b02846; }
 main { padding-top: 1.3rem; }
 main h1, main h2, main h3 { letter-spacing: -.025em; }
-main h1 { color: #123c63; }
+main h1 { color: #244f64; }
 .dark main h1, .dark main h2 { color: #edfaff; }
-.prose a { color: #0d689e; }
+.prose a { color: #0a728c; }
 .prose a:hover { color: #ad2d47; }
 .dark .prose a { color: #8bdcf0; }
 .dark .prose a:hover { color: #ffd57e; }
-.prose h2 { border-left: 4px solid #38a6d4; padding-left: .8rem; }
-.prose h3 { color: #1b678d; }
+.prose h2 { border-left: 4px solid #4ab8c9; padding-left: .8rem; }
+.prose h3 { color: #2a647a; }
 .dark .prose h3 { color: #9de3f0; }
 .prose blockquote {
   border-left-color: #c33b55;
@@ -54,7 +54,7 @@ main h1 { color: #123c63; }
 #site-footer { border-top: 1px solid #c3e0ec; }
 .dark #site-footer { border-top-color: #4a87a4; }
 
-/* The original game map supplies the homepage illustration. */
+/* The actual pyramid exterior supplies the homepage panorama. */
 .expedition-hero {
   position: relative;
   isolation: isolate;
@@ -66,20 +66,20 @@ main h1 { color: #123c63; }
   gap: .65rem;
   margin: 1rem 0 2rem;
   padding: clamp(1.5rem, 5vw, 3.4rem);
-  border: 1px solid #97cce1;
+  border: 1px solid #a6cdd5;
   border-radius: .8rem;
-  box-shadow: 0 18px 48px rgba(31, 107, 150, .14);
-  color: #163c5d;
+  box-shadow: 0 18px 48px rgba(45, 92, 115, .13);
+  color: #24465b;
   background:
-    linear-gradient(90deg, rgba(251, 254, 255, .98) 0%, rgba(249, 253, 255, .92) 39%, rgba(247, 252, 255, .14) 76%),
-    url('/images/hhc26-map-ship.webp') center 51% / cover;
+    linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(252, 254, 253, .92) 36%, rgba(249, 253, 253, .16) 73%),
+    url('/images/pyramid-exterior.png') 58% 52% / cover;
 }
 .expedition-hero::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   height: 6px;
-  background: linear-gradient(90deg, #bb324b 0 30%, #f0b74f 30% 48%, #37adcd 48% 100%);
+  background: linear-gradient(90deg, #b93749 0 24%, #f2d16e 24% 35%, #41b2ce 35% 100%);
 }
 .expedition-hero::after {
   content: '';
@@ -88,7 +88,7 @@ main h1 { color: #123c63; }
   height: 12rem;
   left: -5rem;
   bottom: -7rem;
-  border: 1.2rem solid rgba(160, 215, 235, .25);
+  border: 1.2rem solid rgba(160, 215, 225, .22);
   transform: rotate(45deg);
   z-index: -1;
 }
@@ -103,30 +103,30 @@ main h1 { color: #123c63; }
 .expedition-hero .expedition-title {
   max-width: 16ch;
   margin: 0;
-  color: #123e65;
+  color: #244f64;
   font-size: clamp(2.25rem, 4.8vw, 3.9rem);
   font-weight: 800;
   line-height: 1.05;
   text-wrap: balance;
 }
-.expedition-hero .expedition-subtitle { max-width: 48ch; margin: 0; color: #2b5875; font-size: 1.05rem; }
+.expedition-hero .expedition-subtitle { max-width: 48ch; margin: 0; color: #355d6a; font-size: 1.05rem; }
 .expedition-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .65rem; }
 .expedition-links a {
   display: inline-block;
   padding: .55rem .9rem;
-  border: 1px solid #1b719f;
+  border: 1px solid #397f94;
   border-radius: .35rem;
-  color: #13517a !important;
+  color: #215d74 !important;
   text-decoration: none;
   font-size: .92rem;
   font-weight: 700;
-  background: rgba(255, 255, 255, .88);
+  background: rgba(255, 255, 255, .92);
 }
-.expedition-links a:first-child { color: #fff !important; background: #b5324a; border-color: #b5324a; }
+.expedition-links a:first-child { color: #fff !important; background: #b73749; border-color: #b73749; }
 .expedition-links a:hover, .expedition-links a:focus-visible { background: #d9f2fb; color: #113b60 !important; }
 .expedition-links a:first-child:hover, .expedition-links a:first-child:focus-visible { background: #8d2037; color: #fff !important; }
 
-/* Field-guide cards echo ice tiles and festive trim. */
+/* Guide cards echo the stone blocks and festive trim around the pyramid. */
 .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
 .guide-card {
   position: relative;
@@ -166,162 +166,71 @@ main h1 { color: #123c63; }
     min-height: 29rem;
     background:
       linear-gradient(90deg, rgba(251, 254, 255, .98), rgba(251, 254, 255, .83)),
-      url('/images/hhc26-map-ship.webp') 65% center / cover;
+      url('/images/pyramid-exterior.png') 61% center / cover;
   }
   .expedition-hero .expedition-title { font-size: 2.55rem; }
   .prose table { display: block; overflow-x: auto; }
 }
 
-/* Badge interface: the expedition report is presented as the game's field book. */
-html, html:not(.dark), html.dark { background: #f7f5ec; color-scheme: light; }
-body, .dark body {
-  display: block !important;
-  width: 100%;
-  max-width: none !important;
-  min-height: 100vh;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: #142117 !important;
-  background: #f7f5ec !important;
-  font-size: 1rem;
-  line-height: 1.65;
-}
-body > header, .dark body > header {
-  position: fixed;
-  inset: 0 auto 0 0;
-  z-index: 50;
-  width: 210px;
-  overflow-y: auto;
-  border: 0;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .13) 2px 3px),
-    linear-gradient(145deg, #084a19, #003c13 55%, #002d0e) !important;
-  box-shadow: 5px 0 24px rgba(0, 40, 16, .16);
-}
-.badge-sidebar { display: flex; flex-direction: column; min-height: 100%; color: #fff; }
-.badge-brand {
+/* Clear routes from the homepage into the three parts of the report. */
+.home-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0 2.2rem; }
+.home-route {
   display: flex;
   flex-direction: column;
-  gap: .15rem;
-  padding: 1.45rem 1rem 1.2rem;
-  border-bottom: 1px solid rgba(215, 249, 205, .35);
-  color: #fff;
-  text-decoration: none;
-  line-height: 1.1;
-}
-.badge-brand:hover { color: #fff; }
-.badge-brand-kicker, .badge-nav-divider {
-  color: #b5eabd;
-  font: 700 .66rem/1.4 ui-monospace, Consolas, monospace;
-  letter-spacing: .12em;
-}
-.badge-brand-title { margin-top: .15rem; font: 800 1.85rem/1.05 Georgia, serif; letter-spacing: -.04em; }
-.badge-brand-title b { color: #ffe386; font-weight: 800; }
-.badge-brand-subtitle { color: #e9f7e7; font: 700 .78rem/1.4 ui-monospace, Consolas, monospace; }
-.badge-site-nav { display: flex; flex-direction: column; padding: 1rem 0 0; }
-.badge-site-nav a {
-  display: block;
-  padding: .58rem 1rem;
-  border-left: 4px solid transparent;
-  color: #fff;
-  font: 700 .92rem/1.4 ui-monospace, Consolas, monospace;
+  gap: .45rem;
+  min-height: 11rem;
+  padding: 1.2rem;
+  border: 1px solid #bfd7dc;
+  border-top: 4px solid #46b5c8;
+  border-radius: .55rem;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 10px 28px rgba(48, 105, 123, .08);
+  color: #315769;
   text-decoration: none;
 }
-.badge-site-nav a:hover, .badge-site-nav a:focus-visible,
-.badge-site-nav a[aria-current="page"] {
-  color: #fff;
-  background: rgba(49, 161, 68, .55);
-  border-left-color: #e8d86e;
-}
-.badge-site-nav a:focus-visible { outline: 2px solid #ffe386; outline-offset: -3px; }
-.badge-nav-divider { display: block; margin: 1.1rem 1rem .35rem; padding-top: .85rem; border-top: 1px solid rgba(215, 249, 205, .35); }
-.badge-sidebar-note { margin: auto 1rem 1.4rem; padding-top: 1.8rem; color: #d6efd7; font: .7rem/1.55 ui-monospace, Consolas, monospace; }
-.badge-sidebar-note strong { color: #fff; }
-body > div.relative {
-  min-height: 100vh;
-  margin-left: 210px;
-  background: repeating-linear-gradient(0deg, #fbfaf5 0 1px, #f2f0e8 1px 2px);
-}
-main, .dark main {
-  width: min(100%, 1320px);
-  max-width: none !important;
-  min-height: calc(100vh - 100px);
-  margin: 0 auto;
-  padding: clamp(1.4rem, 3vw, 3rem) clamp(1.25rem, 4vw, 4rem) 4rem;
-  color: #142117;
-}
-main > header, article > header { border: 0; background: none; }
-article .max-w-prose, article .prose, article .article-content,
-main section .max-w-prose, main .max-w-prose { max-width: 100% !important; }
-main h1, main header h1, .dark main h1, main .prose h1 {
-  color: #086123 !important;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 800;
-  letter-spacing: -.035em;
-}
-main h1 { margin-bottom: .7em; }
-.prose h2, .dark .prose h2 { padding: 0 0 .22rem; border: 0; border-bottom: 2px solid #b7d1a7; color: #145a28; font-family: Georgia, serif; }
-.prose h3, .dark .prose h3 { color: #17592b; font-family: Georgia, serif; }
-.prose, .dark .prose { color: #17231a; }
-.prose a, .dark .prose a { color: #064f1c; text-decoration-color: #61a56d; text-underline-offset: .16em; }
-.prose a:hover, .dark .prose a:hover { color: #a22b2b; }
-.prose blockquote, .dark .prose blockquote { border-left: 4px solid #a93a38; background: rgba(229, 240, 216, .72); color: #243527; }
-.prose img, .dark .prose img { border: 2px solid #96bd96; border-radius: .12rem; box-shadow: 5px 5px 0 rgba(30, 85, 37, .12); }
-.prose table, .dark .prose table { border: 1px solid #7ca27a; border-radius: 0; }
-.prose th, .dark .prose th { background: #d5e8ca; color: #173f22; }
-.prose tr:nth-child(even), .dark .prose tr:nth-child(even) { background: rgba(205, 228, 196, .45); }
-.prose pre, .dark .prose pre { border: 2px solid #47794c; border-radius: .1rem; }
-.toc { border-left: 3px solid #87ad7c; }
-.toc a { color: #27502e; }
-#site-footer, .dark #site-footer { border-top: 2px solid #9dba94; color: #32523a; }
-.expedition-hero {
-  min-height: 27rem;
-  border: 3px solid #1d6530;
-  border-radius: .1rem;
-  box-shadow: 8px 8px 0 rgba(27, 87, 39, .18);
-  color: #1a321d;
-  background: linear-gradient(90deg, rgba(249, 250, 235, .98) 0%, rgba(249, 250, 235, .92) 37%, rgba(249, 250, 235, .08) 77%), url('/images/hhc26-map-ship.webp') center 50% / cover;
-}
-.expedition-hero::before { background: repeating-linear-gradient(90deg, #af3030 0 34px, #f0d064 34px 68px, #176c37 68px 102px); }
-.expedition-hero::after { display: none; }
-.expedition-hero .expedition-kicker { color: #a33231; }
-.expedition-hero .expedition-title { color: #0c5724; font-family: Georgia, serif; }
-.expedition-hero .expedition-subtitle { color: #244b31; }
-.expedition-links a, .expedition-links a:hover { border: 2px solid #17642f; border-radius: 0; color: #174a27 !important; background: #f6f4e6; }
-.expedition-links a:first-child { border-color: #0d5928; color: #fff !important; background: #0d5928; }
-.expedition-links a:first-child:hover { background: #26743a; color: #fff !important; }
-.guide-card, .dark .guide-card { border: 2px solid #8bad7d; border-radius: 0; background: rgba(250, 249, 239, .92); box-shadow: 5px 5px 0 rgba(35, 98, 39, .13); }
-.guide-card::before { background: #0a5b24; }
-.guide-card h2 a, .dark .guide-card h2 a { color: #0b5925; }
-.pyramid-map-scroll { border: 3px solid #246c39; border-radius: 0; box-shadow: 6px 6px 0 rgba(35, 98, 39, .13); }
-.pyramid-map figcaption, .dark .pyramid-map figcaption { color: #416347; }
+.home-route:first-child { border-top-color: #bd3e50; }
+.home-route:last-child { border-top-color: #e1b862; }
+.home-route:hover, .home-route:focus-visible { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(48, 105, 123, .15); color: #245268; }
+.home-route-number { color: #a33948; font: 700 .7rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.home-route strong { color: #264f63; font-size: 1.2rem; }
+.home-route span:last-child { line-height: 1.5; }
 
-/* The four photographed objects appear as entries in the player's badge. */
-.item-register { display: grid; gap: 1.4rem; margin: 2rem 0; }
-.item-entry { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 1.15rem; padding: 1rem 0 1.4rem; border-bottom: 1px solid #a4b99e; }
-.item-entry img { width: 76px; max-height: 100px; object-fit: contain; border: 0; box-shadow: none; }
-.item-entry h2 { margin: 0 0 .4rem; padding: 0; border: 0; }
-.item-entry p { margin: .25rem 0 .5rem; }
+/* Compact object catalogue, using the original game artwork. */
+.item-entry { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 1.1rem; padding: 1.2rem 0; border-bottom: 1px solid #c6dce0; }
+.item-entry img { width: 82px; max-height: 108px; object-fit: contain; border: 0; border-radius: 0; box-shadow: none; }
+.item-entry h2 { margin: 0 0 .35rem; padding: 0; border: 0; color: #26546a; }
+.item-entry p { margin: 0; }
 
-@media (max-width: 900px) {
-  body > header, .dark body > header { position: sticky; inset: auto; width: 100%; overflow: visible; }
-  .badge-brand { padding: .6rem 1rem; border-bottom: 0; }
-  .badge-brand-kicker, .badge-brand-subtitle, .badge-sidebar-note, .badge-nav-divider { display: none; }
-  .badge-brand-title { font-size: 1.3rem; }
-  .badge-site-nav { flex-direction: row; overflow-x: auto; padding: 0 .4rem .4rem; }
-  .badge-site-nav { scrollbar-width: none; }
-  .badge-site-nav::-webkit-scrollbar { display: none; }
-  .badge-site-nav a { flex: none; padding: .5rem .8rem; border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
-  .badge-site-nav a:hover, .badge-site-nav a:focus-visible, .badge-site-nav a[aria-current="page"] { border-bottom-color: #e8d86e; }
-  body > div.relative { margin-left: 0; }
+/* In-game hints are scanned as individual records, like the badge. */
+.hint-entry { padding: 1.1rem 1.25rem; margin: 0 0 .9rem; border: 1px solid #c1d9dd; border-left: 4px solid #48afc1; border-radius: .4rem; background: rgba(255, 255, 255, .88); }
+.hint-entry h3 { margin: 0 0 .2rem; padding: 0; border: 0; font-size: 1.25rem; }
+.hint-entry .hint-meta { margin: 0 0 .55rem; color: #527384; font-size: .88rem; }
+.hint-entry p:last-child { margin-bottom: 0; }
+
+/* Seven glyph records are visible at a glance in the Story. */
+.glyph-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.glyph-gallery figure { margin: 0; padding: .75rem; border: 1px solid #bed7dc; border-radius: .5rem; background: #fff; box-shadow: 0 8px 22px rgba(43, 93, 110, .08); }
+.glyph-gallery img { display: block; width: 100%; height: 12rem; object-fit: cover; object-position: center 56%; border: 0; border-radius: .2rem; box-shadow: none; background: #edf4f5; }
+.glyph-gallery figcaption { margin-top: .65rem; color: #34566a; font-size: .89rem; line-height: 1.5; }
+.glyph-gallery figcaption strong { color: #a33848; }
+
+/* Report facts are deliberately legible without game UI chrome. */
+.report-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.2rem 0 2rem; }
+.report-facts div { padding: 1rem; border: 1px solid #bfd7dc; border-radius: .4rem; background: #fff; }
+.report-facts span { display: block; color: #547282; font-size: .82rem; }
+.report-facts strong { display: block; color: #264e62; font-size: 1rem; }
+.finding-summary { margin-bottom: 1.3rem; }
+.finding-summary th:first-child { min-width: 6rem; }
+
+.nested-menu .menuhide > div { border-color: #c0dce0; background: rgba(255, 255, 255, .98); }
+
+@media (max-width: 860px) {
+  .home-routes { grid-template-columns: 1fr; }
+  .home-route { min-height: 0; }
+  .report-facts { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .expedition-hero { background: linear-gradient(90deg, rgba(249, 250, 235, .97), rgba(249, 250, 235, .78)), url('/images/hhc26-map-ship.webp') center / cover; }
-  .item-entry { grid-template-columns: 56px minmax(0, 1fr); gap: .8rem; }
-  .item-entry img { width: 54px; }
-}
-@media print {
-  body > header { display: none; }
-  body > div.relative { margin-left: 0; background: #fff; }
-  main { padding: 0; }
+  .item-entry { grid-template-columns: 58px minmax(0, 1fr); gap: .75rem; }
+  .item-entry img { width: 56px; }
+  .glyph-gallery { grid-template-columns: 1fr; }
 }

@@ -1,0 +1,12 @@
+<div class="glyph-gallery" aria-label="Seven learned inscriptions">
+  {{ $places := slice "Passageway" "Grand Gallery" "Subterranean Chamber" "Grand Gallery" "Passageway" "Antechamber" "King's Chamber" }}
+  {{ $ideas := slice "The growing mountain" "The locked winter vessel" "The sealed gaze" "The launched vessel" "The watchers around Earth" "The opened watch" "The watcher crowned" }}
+  {{ range $i, $place := $places }}
+    {{ $num := add $i 1 }}
+    {{ $image := printf "/images/the-eight-glyph-%d.png" (add $i 2) }}
+    <figure>
+      <a href="{{ $image }}"><img src="{{ $image }}" alt="Inscription {{ $num }} and its recorded translation from {{ $place }}" loading="lazy"></a>
+      <figcaption><strong>{{ $num }} · {{ $place }}</strong><br>{{ index $ideas $i }}. <a href="/field-guide/journal/#the-seven-learned-inscriptions">Read the translation</a></figcaption>
+    </figure>
+  {{ end }}
+</div>

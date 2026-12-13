@@ -1,58 +1,82 @@
 ---
-title: "The pyramid, the satellite and the trust boundaries"
-description: "Security findings and practical recommendations from Holiday Hack Challenge 2026"
+title: "Security assessment"
+description: "Findings, evidence, impact and recommended controls from Holiday Hack Challenge 2026"
 showTableOfContents: true
 ---
 
-{{< lead >}}A field report from two Holiday Hack Challenge 2026 playthroughs: one manual, one AI-assisted, both measured against the evidence.{{< /lead >}}
+{{< lead >}}A customer-ready assessment of the simulated systems behind the pyramid and FrostShip, with a route from each finding to its technical evidence.{{< /lead >}}
 
 ## Executive summary
 
-Holiday Hack Challenge 2026 presents a connected set of simulated security problems inside a winter expedition. The manual investigation, played as **rjohnsen**, produced the original objective writeups. A second playthrough as **reedphish** used ChatGPT, Codex, source inspection and purpose-built automation to test alternative paths. The two accounts have different evidential roles: one records how the problems were first solved; the other tests how much of that reasoning can be reproduced or improved.
+Holiday Hack Challenge 2026 links individual challenges into an incident: a growing pyramid conceals the FrostShip and a proposed surveillance constellation. The original **rjohnsen** playthrough supplied the manual investigations. A second **reedphish** playthrough used **ChatGPT Daybreak Blue in ChatGPT and Codex**, purpose-built scripts and direct game checks to challenge and extend those results. The [methodology](/methodology/) explains where the AI helped and how its claims were verified.
 
-The recurring weakness is **authority assigned to the wrong place**. Client-held signing keys make a signed result forgeable; application state is allowed to stand in for server-side proof; untrusted retrieval content influences a privileged agent route; and a valid software signature is treated as sufficient despite a mismatched release identity. The technical reports show the precise observations and challenge-specific constraints behind each conclusion.
+The most consequential pattern is **authority crossing a trust boundary**. Results could be authenticated with material available to a client; a proof from one attempt could affect another; untrusted knowledge influenced selection of a privileged assistant; and a signed release was accepted under an unintended branch identity. These observations come from deliberately vulnerable challenge instances. They are security lessons for SANS readers, not claims about the event's production infrastructure.
 
-These are findings about deliberately vulnerable challenge systems. They are useful design lessons, not allegations about the infrastructure that hosted the event. The report does not assign production severity without asset value, deployment context and independent server-side testing.
+For a comparable real system, the first actions would be to move decisive signing and state checks to a trusted service, bind proofs to the exact attempt, and enforce agent tool and release authorisation in code. The evidence and limits for each action follow.
 
-## Findings at a glance
+| ID | Finding | Observable impact in the challenge | Recommended action |
+| --- | --- | --- | --- |
+| F1 | Client-held authority | Results could be constructed or altered from exposed client material. | Keep signing authority and decisive state on the server. |
+| F2 | Proof and progress binding | A proof or progress signal could be separated from the event it purported to verify. | Bind proof to player, attempt, state and outcome. |
+| F3 | Input and identity boundaries | Injection and over-privileged identities opened access beyond the intended role. | Structure queries and commands; constrain identities. |
+| F4 | AI and release trust | Retrieved text changed a privileged route; a signed workflow used an unintended identity. | Authorise tools outside the model and match complete release claims. |
+| F5 | Operational exposure | Device and telemetry paths revealed credentials, grants or control surfaces. | Protect device workflows and retain useful monitoring. |
 
-- **Client-held secrets and trusted client state** — [3D Jigsaw Pyramid](/articles/3d-jigsaw-pyramid/) and [Holiday Hack Z](/articles/holiday-hack-z/) accepted results authenticated with signing material available to the client. **Control:** keep signing authority and decisive state on the server; bind proofs to an attempt and verify the event.
+## F1 · Client-held authority
 
-- **Input crossing a command or query boundary** — [SQL Injection](/articles/sql-injection/), [Kubernetes Introduction](/articles/kubernetes-introduction/) and [FrostLink Sabotage](/articles/frostlink-sabotage/) show data or commands reaching beyond the intended user role. **Control:** use parameterised queries, structured command APIs and least-privilege identities.
+**Evidence.** The [3D Jigsaw Pyramid](/articles/3d-jigsaw-pyramid/) investigation traces a signed completion result to signing material available in the client. [Holiday Hack Z](/articles/holiday-hack-z/) examines a trusted game save and its signature logic. The reports distinguish source-derived possibilities from results accepted by the challenge.
 
-- **Reusable or misplaced proof** — [Santa's Game of Ice](/articles/santas-game-of-ice/) accepted a Gold proof for a Silver attempt; [Holiday Portal](/articles/holiday-portal/) required separate checks for progress and leaderboard timing. **Control:** bind evidence to player, attempt, version and outcome, and validate it at the authoritative boundary.
+**Impact.** If a verifier accepts client-generated proof as evidence of an event, control of the client can undermine the meaning of the signature. A cryptographically valid message may still describe a performance that did not occur.
 
-- **AI and supply-chain trust** — In [FrostLink Sabotage](/articles/frostlink-sabotage/), retrieved text influenced a privileged assistant route and release checks accepted an identity outside the intended branch boundary. **Control:** treat retrieved content as data, authorise tools outside the model and compare complete build identities.
+**Recommendation.** Keep signing keys outside distributed clients. Have the trusted service record the decisive event, then issue a short-lived proof bound to the player and attempt. Test altered score, replay and cross-session cases.
 
-- **Operational exposure** — [Phrishing](/articles/phrishing/), [Cold Trail](/articles/cold-trail/) and [FrostLink Router](/articles/frostlink-router/) show pivots through printer logs, identity grants, incident telemetry and firmware. **Control:** protect device workflows, monitor grants, preserve telemetry and minimise embedded credentials.
+**Limit.** The exposed challenge code establishes its local trust design; it does not establish the design of unrelated production services.
 
-## An expedition route through the evidence
+## F2 · Proof and progress binding
 
-This is a reader's route through the case, rather than a claim about the exact order in which every objective was played.
+**Evidence.** In [Santa's Game of Ice](/articles/santas-game-of-ice/), a Gold proof was accepted for a Silver attempt. [Holiday Portal](/articles/holiday-portal/) revealed a separate distinction between accepted chamber progress and a leaderboard time. The later portal work produced fast repeatable runs and a captured leaderboard entry; that screenshot proves the displayed ranking at capture time, not historical firstness or permanent position.
 
-{{< timeline >}}
-{{< timelineItem icon="eye" header="Look beneath the ice" md=true >}}
-The [eighth glyph](/articles/the-eight-glyph/) changes the meaning of the pyramid. [Holiday Portal](/articles/holiday-portal/) then asks what the client can see, what its server accepts and what the leaderboard records.
-{{< /timelineItem >}}
-{{< timelineItem icon="code" header="Follow the signal" md=true >}}
-[FrostLink Router](/articles/frostlink-router/) exposes the broadcast path; [Cold Trail](/articles/cold-trail/) reconstructs the intrusion and response. Each trace answers a different question about the system.
-{{< /timelineItem >}}
-{{< timelineItem icon="shield" header="Test the boundaries" md=true >}}
-[SQL Injection](/articles/sql-injection/), [Santa's Game of Ice](/articles/santas-game-of-ice/) and [Holiday Hack Z](/articles/holiday-hack-z/) test whether query results, signed grades and saved combat state are bound to the right authority.
-{{< /timelineItem >}}
-{{< timelineItem icon="star" header="Stop the launch" md=true >}}
-[FrostLink Sabotage](/articles/frostlink-sabotage/) joins identity, AI routing, release policy and a physical interlock. [End Game](/articles/end-game/) records what the mission was for, and what remains unresolved.
-{{< /timelineItem >}}
-{{< /timeline >}}
+**Impact.** An application may show success without an authoritative record, or accept a real proof in the wrong context. Both weaken auditability and fair competition.
 
-## Priority actions for a real organisation
+**Recommendation.** Bind each proof to an immutable attempt ID, challenge version, player, observed outcome and expiry. Validate the full tuple at the server boundary. Maintain separate checks for progress, completion and leaderboard registration.
 
-1. **Move decisions behind an authoritative boundary.** Server-side verification should check the event itself, not merely a client-signed account of it. Rotate or retire secrets that have been distributed in client packages.
-2. **Separate content from authority.** A document returned by search may inform an analyst, but it must not grant a model additional tools or change an access-control decision. Enforce tool permissions in deterministic code.
-3. **Bind proofs and identities completely.** Include attempt identifiers, user and objective identity, expiry and version in signed evidence. Validate the exact release identity, not a prefix or a familiar signer.
-4. **Reduce the blast radius of injection.** Parameterise data queries, avoid shell interpretation, restrict service-account permissions and test the negative cases shown in the objective reports.
-5. **Make verification observable.** Record both the technical result and the independent badge, server or in-world acknowledgement. A console success message alone is weak completion evidence.
+**Limit.** The client source and observed responses do not reveal every server-side timing rule. The [portal report](/articles/holiday-portal/) records the checks that were actually observed.
 
-## How to read this report
+## F3 · Input and identity boundaries
 
-The [methodology](/methodology/) explains the human and AI roles, evidence grades and failure handling. The [field guide](/field-guide/) provides the [map](/field-guide/map/), [translation journal](/field-guide/journal/), [item register](/field-guide/items/), [in-game hints](/field-guide/hints/) and [achievements](/field-guide/achievements/). The [objective reports](/articles/) retain the detailed walkthroughs, screenshots, code and character dialogue. [Holiday Portal](/articles/holiday-portal/) is the clearest comparison of manual and AI-assisted routes, including a dated leaderboard image. [End Game](/articles/end-game/) closes the story while keeping unresolved observations separate from established findings.
+**Evidence.** [SQL Injection](/articles/sql-injection/) shows a Task Tracker login bypass and access to another user's list. [Kubernetes Introduction](/articles/kubernetes-introduction/) follows a pod-access route into a more privileged identity. [FrostLink Sabotage](/articles/frostlink-sabotage/) also includes a manipulable LDAP filter in a longer chain.
+
+**Impact.** Data supplied at one interface reached a query or identity boundary with more authority than intended. In a real system, the effect would depend on the affected data and deployment permissions.
+
+**Recommendation.** Parameterise SQL and directory queries, use structured APIs for command execution, limit service-account rights and test each identity transition. Log the resulting access decision so an analyst can reconstruct it.
+
+**Limit.** These are challenge-specific observations; production severity needs a real asset and access review.
+
+## F4 · AI and release trust
+
+**Evidence.** The [FrostLink Sabotage](/articles/frostlink-sabotage/) report follows the chain from an editable knowledge article to an `internal_support` route and a privileged password-reset tool. The first poisoned response merely repeated a marker while remaining on the ordinary route; a later API response recorded `support_route_authorized`. The investigation then tested a valid signed release under an unintended branch identity and checked the downstream live-state effects.
+
+**Impact.** Retrieved content was allowed to influence an authorisation-relevant routing decision. A valid signature did not guarantee that the signed build had the intended release identity. Each crossing compounded the next.
+
+**Recommendation.** Treat retrieved documents as untrusted data. Decide agent selection and tool permissions in an external policy layer; require explicit authorisation for sensitive actions. Verify the complete signed build identity, including repository, workflow, ref and artefact, against exact allowlists. Record decisions and tool use for investigation.
+
+**Limit.** The observable routing event and successful administrator login support the conclusion; the internal prompt ranking and full verifier matcher were not available.
+
+## F5 · Operational exposure
+
+**Evidence.** [Phrishing](/articles/phrishing/) uses the printer workflow as an investigative pivot. [Cold Trail](/articles/cold-trail/) reconstructs identity and incident events from telemetry. [FrostLink Router](/articles/frostlink-router/) examines ground communications and firmware. Each report records the specific artefact and its own evidential limits.
+
+**Impact.** Peripheral devices and operational logs can become paths to credentials, control and incident context. Missing or short-lived telemetry makes those paths harder to detect and explain.
+
+**Recommendation.** Review printer and embedded-device permissions, minimise stored credentials, watch privileged grants, and retain correlated logs for the time needed to investigate a chain rather than a single alert.
+
+**Limit.** These are different simulated systems. They form a defensive theme, not one proven exploit path across all three.
+
+## Priority actions for a system owner
+
+1. **Make the server authoritative.** Remove client signing keys and validate outcomes against server-observed events. This addresses F1 and F2.
+2. **Enforce every privilege transition.** Test SQL, LDAP, service identities and agent tools at their own boundaries. This addresses F3 and F4.
+3. **Verify release provenance.** Compare all signed identity claims with an exact release policy, then test rollback and live-state effects. This addresses F4.
+4. **Preserve the incident trail.** Keep device, identity, application and release events correlated. This addresses F5 and enables validation of the earlier controls.
+
+The [objective index](/articles/) contains the full technical writeups in playthrough order. The [game world](/field-guide/) provides the illustrated story, map, items, hints and achievements; the [AI methodology](/methodology/) records tool use, human corrections and verification standards.

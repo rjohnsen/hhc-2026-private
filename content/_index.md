@@ -1,12 +1,16 @@
 ---
 title: "Holiday Hack Challenge 2026"
-description: "A security expedition from two playthroughs, with evidence, objective reports and an in-game field guide"
+description: "A security assessment, objective reports and illustrated guide to the pyramid on the ice"
 ---
 
 {{< expedition-hero >}}
 
-## The expedition in three routes
+## Start here
 
-The **[report](/report/)** brings the security findings together for a reader who needs impact, evidence and practical controls. The **[objective articles](/articles/)** retain the full investigation, from the manual **rjohnsen** run to the AI-assisted **reedphish** validation. The **[field guide](/field-guide/)** records the game's story, geography, translations, items, all 79 visible hints and 30 achievements.
+{{< home-routes >}}
 
-These are deliberately vulnerable challenge systems. The report keeps the story and the security conclusions together while marking what was directly observed, independently verified or still uncertain.
+## A security analyst's journey
+
+The original writeups follow the manual **rjohnsen** playthrough. A second run as **reedphish** used **ChatGPT Daybreak Blue** in ChatGPT and Codex, purpose-built tools and direct checks against the game. The [AI methodology](/methodology/) distinguishes a suggested method from an executed one and a challenge result from a recorded achievement.
+
+The game is a fictional training environment. The [security assessment](/report/) translates its findings into lessons a customer can use; the [objective reports](/articles/) preserve the technical evidence behind each conclusion.

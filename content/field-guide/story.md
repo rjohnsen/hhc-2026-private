@@ -1,37 +1,43 @@
 ---
 title: "Story"
-description: "The seven narrative chapters shown in the reedphish badge"
+description: "The seven chapters and seven illustrated inscriptions from the game"
 weight: 1
 date: 2026-12-13
 showTableOfContents: true
 ---
 
-The **Story** tab in the **reedphish** badge contained seven chapters and a **7 of 7** translation journal on 13 December 2026. This page follows the order of the [live narrative](https://2026.holidayhackchallenge.com/badge?section=narrative). It paraphrases the game story and links the moments that were investigated in the objective reports. For the inscriptions themselves, see the [translation journal](/field-guide/journal/).
+The [Story tab in the game](https://2026.holidayhackchallenge.com/badge?section=narrative) presents seven chapters and a translation journal. The chapter headings and sequence below follow that record. The linked game page preserves its original wording; these notes explain the events and connect them to the investigations.
 
-## 1. The Pyramid on the Ice
+## The Pyramid on the Ice
 
-An unexplained ice pyramid has been growing near Santa's castle since the previous Christmas. The Story tab puts its rate at **fifteen inches a day** and says it will exceed the Great Pyramid of Giza by Christmas Eve. Santa has sent elves to investigate. The [map](/field-guide/map/) sets out the route from the approach to the interior chambers.
+A pyramid has been rising beside Santa's castle since the previous Christmas, growing fifteen inches each day. By Christmas Eve it will be taller than the Great Pyramid of Giza. Santa asks the elves to find out who built it and why.
 
-## 2. Inside the Pyramid
+## Inside the Pyramid
 
-The apparently ancient structure houses machinery: verified new blocks, an active print farm and a portal facility. Frost-marked work suggests an organiser behind it. The corresponding investigations include [3D Jigsaw Pyramid](/articles/3d-jigsaw-pyramid/), [3D Printer](/articles/3d-printer/) and [Holiday Portal](/articles/holiday-portal/).
+The structure contains machinery rather than an ancient tomb: new blocks are checked, a print farm operates, and a portal facility trains crews. The [3D Jigsaw Pyramid](/articles/3d-jigsaw-pyramid/), [3D Printer](/articles/3d-printer/) and [Holiday Portal](/articles/holiday-portal/) reports examine those systems.
 
-## 3. Seven Glyphs
+## Seven Glyphs
 
-Seven inscriptions are distributed through the pyramid. Helping the elves beside them unlocks their translations, which together make the eighth inscription at the Queen's Chamber altar readable. The [journal](/field-guide/journal/) records each place, speaker and meaning; [The Eighth Glyph](/articles/the-eight-glyph/) tests the final interpretation.
+Seven inscriptions appear throughout the pyramid; an eighth sits above the Queen's Chamber altar. Helping the elves beside the first seven adds their translations to the journal. Their meanings make the final inscription readable. The [translation journal](/field-guide/journal/) records the locations, elves, translations and interpretation.
 
-## 4. The Altar Answers
+### The inscriptions
 
-The eighth glyph reveals a launch code and a watcher. The altar's response shakes the structure, cuts the lights and wakes machinery below. This is the story's pivot from archaeological mystery to a contemporary security incident. The altar report separates the inferred translation from the observed game response.
+These seven images show the glyph records captured during the investigation. Open an image to inspect it at full size.
 
-## 5. The FrostShip
+{{< glyph-gallery >}}
 
-The pyramid is exposed as the tip of a ship rising through the ice. Jack Frost's **FrostLink** plan already has satellites in orbit and proposes **125,000 more** on Christmas Eve. The Story tab directs the player to Angel Candysalt in Cold Storage. [FrostLink Router](/articles/frostlink-router/) investigates ground communications; [FrostLink Sabotage](/articles/frostlink-sabotage/) follows the attempt to prevent launch.
+## The Altar Answers
 
-## 6. Grounded
+Reading the eighth glyph activates the altar. The floor shakes, the lights go out and machinery wakes below the chamber. The [eighth-glyph report](/articles/the-eight-glyph/) distinguishes the inferred reading from the observed response.
 
-After the sabotage, the badge says the Command Core remained on the pad and FrostLink stayed dark. Santa is waiting at the castle. The [FrostLink Sabotage](/articles/frostlink-sabotage/) report records the technical and in-game checks behind the objective; this chapter is the game's narrative account of their outcome.
+## The FrostShip
 
-## 7. Home for Cocoa
+The story reveals that the pyramid is the tip of a vessel rising through the ice. Jack Frost has satellites in orbit and plans to launch **125,000 more** on Christmas Eve as FrostLink, an always-on surveillance constellation. The next destination is Angel Candysalt in Cold Storage. See [FrostLink Router](/articles/frostlink-router/) and [FrostLink Sabotage](/articles/frostlink-sabotage/).
 
-The ice pyramid has stopped growing. Wombley continues to count. The [End Game](/articles/end-game/) article documents the castle conversation, credits and later observations, including what the ending does and does not establish about optional content.
+## Grounded
+
+After the launch is stopped, the Command Core remains on the pad and FrostLink stays dark. The story directs the player back to Santa at the castle. The sabotage report records the technical checks behind that outcome.
+
+## Home for Cocoa
+
+The pyramid stops growing and Wombley continues counting. The [End Game](/articles/end-game/) report covers the castle conversation and credits.

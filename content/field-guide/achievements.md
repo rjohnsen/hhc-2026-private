@@ -1,12 +1,12 @@
 ---
 title: "Achievements"
-description: "All thirty achievement records displayed in the reedphish badge"
+description: "All thirty game achievement records, with links to the investigations"
 weight: 5
 date: 2026-12-13
 showTableOfContents: true
 ---
 
-The **reedphish** badge displayed **30 achievements** on 13 December 2026: **21 challenge records, seven translation milestones, one discovery and the ending**. Each title below opens its record in the [live Achievements tab](https://2026.holidayhackchallenge.com/badge?section=achievement). The descriptions paraphrase what the badge says. A badge is evidence of the game's recorded state; the linked reports show the investigation behind it.
+The game's [Achievements tab](https://2026.holidayhackchallenge.com/badge?section=achievement) records **30 achievements**: **21 challenge records, seven translation milestones, one discovery and the ending**. Each title below opens its game record. The summaries describe the recorded outcome, and the linked objective reports show the investigation behind it.
 
 ## Challenge records
 
