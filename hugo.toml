@@ -1,4 +1,5 @@
-baseURL = 'https://example.org/'
+# Local preview only. Production builds must pass --baseURL with the final HTTPS URL.
+baseURL = 'http://localhost:1314/'
 locale = 'en-GB'
 title = 'Holiday Hack Challenge 2026'
 theme = 'blowfish'

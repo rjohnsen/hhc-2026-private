@@ -51,7 +51,7 @@ I've seen such verification prompts before. Simply ticking off a box and you are
 
 ### Investigation
 
-After ticking the checkbox the system prompted we with a classical CAPTCHA. However, it asked to identify all humans displayed. But there was none. I proceeded clicking on the "VERIFY" button directly.
+After I ticked the checkbox, the system presented a CAPTCHA asking me to select every image of a human. None of the images showed one, so I left them unselected and clicked **VERIFY**.
 
 ![Human verification prompt step 2 - captcha](/images/orientation-3.png)
 

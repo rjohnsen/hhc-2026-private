@@ -1,6 +1,6 @@
 ---
-title: "Articles"
-description: "Challenge writeups and the narrative conclusion in manual playthrough order"
+title: "Objective reports"
+description: "Technical investigations and the narrative conclusion in manual playthrough order"
 orderByWeight: true
 ---
 

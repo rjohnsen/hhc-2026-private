@@ -81,4 +81,4 @@ The altar combined five familiar ideas in a new order. Angel's in-game hints adv
 
 > The launched artifact opens the winter watch.
 
-This was **verified by the altar response and the room's transformation**. The phrase is a solved interpretation, not an eighth translation learned from an elf. The [map](/field-guide/map/) and [eighth-glyph report](/articles/the-eight-glyph/) show what the chamber became and why that mattered to the FrostLink story.
+The altar accepted this phrase and the room transformed. The phrase is the tested interpretation, not an eighth translation learned from an elf. The [Story tab](/field-guide/story/#the-altar-answers) narrates the same event as “the launch code reveals the winter watcher”; that is the game's narrative wording, rather than the answer entered at the altar. The [map](/field-guide/map/) and [eighth-glyph report](/articles/the-eight-glyph/) show what the chamber became and why that mattered to the FrostLink story.

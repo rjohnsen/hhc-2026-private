@@ -21,6 +21,14 @@ For a comparable real system, the first actions would be to move decisive signin
 | F3 | Input and identity boundaries | Injection and over-privileged identities opened access beyond the intended role. | Structure queries and commands; constrain identities. |
 | F4 | AI and release trust | Retrieved text changed a privileged route; a signed workflow used an unintended identity. | Authorise tools outside the model and match complete release claims. |
 | F5 | Operational exposure | Device and telemetry paths revealed credentials, grants or control surfaces. | Protect device workflows and retain useful monitoring. |
+| F6 | Check/use race | A validated file was replaced before the decryptor used it. | Make validation and use atomic; test competing operations. |
+| F7 | Memory safety | An unchecked copy led to an exploitable stack overwrite. | Bound input and enable exploit mitigations. |
+
+## Scope and assurance
+
+This assessment covers the **simulated challenge systems and game records** described in the 22 [objective reports](/articles/). The original investigations were performed as **rjohnsen**; a later **reedphish** run used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist scripts and direct checks. The [methodology](/methodology/) identifies where a lifecycle record reports a distinct technical result and where it only imports badge completion.
+
+The finding IDs group recurring control failures. They are **not a claim that every objective represents a vulnerability** or that the same defect exists in SANS production infrastructure. The game deliberately combines exploitation, defensive exercises, analysis puzzles and narrative milestones. Findings below cite the specific challenge evidence that supports them. Severity is not assigned to fictional assets without an owner, deployment context or business impact assessment; the action order reflects the observed trust boundaries.
 
 ## F1 · Client-held authority
 
@@ -44,11 +52,11 @@ For a comparable real system, the first actions would be to move decisive signin
 
 ## F3 · Input and identity boundaries
 
-**Evidence.** [SQL Injection](/articles/sql-injection/) shows a Task Tracker login bypass and access to another user's list. [Kubernetes Introduction](/articles/kubernetes-introduction/) follows a pod-access route into a more privileged identity. [FrostLink Sabotage](/articles/frostlink-sabotage/) also includes a manipulable LDAP filter in a longer chain.
+**Evidence.** [SQL Injection](/articles/sql-injection/) shows a Task Tracker login bypass and access to another user's list. [Kubernetes Introduction](/articles/kubernetes-introduction/) follows a pod-access route into a more privileged identity. [5n4ck3y](/articles/5n4ck3y/) shows guest-controlled configuration changing an authorisation decision. [FrostLink Sabotage](/articles/frostlink-sabotage/) also includes a manipulable LDAP filter in a longer chain. [SARIF](/articles/sarif/) documents a defensive repair exercise for hardcoded secrets and unsafe SQL and command construction.
 
 **Impact.** Data supplied at one interface reached a query or identity boundary with more authority than intended. In a real system, the effect would depend on the affected data and deployment permissions.
 
-**Recommendation.** Parameterise SQL and directory queries, use structured APIs for command execution, limit service-account rights and test each identity transition. Log the resulting access decision so an analyst can reconstruct it.
+**Recommendation.** Parameterise SQL, build LDAP filters with correctly escaped values, use structured APIs for command execution, reject prototype-sensitive configuration keys, and limit service-account rights. Test each identity transition and log the resulting access decision.
 
 **Limit.** These are challenge-specific observations; production severity needs a real asset and access review.
 
@@ -72,11 +80,50 @@ For a comparable real system, the first actions would be to move decisive signin
 
 **Limit.** These are different simulated systems. They form a defensive theme, not one proven exploit path across all three.
 
+## F6 · Check/use race
+
+**Evidence.** [Race Condition](/articles/race-condition/) reconstructed how the Santa Secure Decryptor checked metadata and then used a shared temporary path. A competing operation changed the file between those steps. The run recovered the protected plaintext, and the challenge accepted the result.
+
+**Impact.** Validation of a filename or metadata snapshot is ineffective if the object subsequently opened can be replaced. In a comparable service, the effect depends on the process identity, accessible files and timing.
+
+**Recommendation.** Open and validate the same object through a retained file descriptor or other atomic mechanism. Avoid predictable shared temporary paths. Add a concurrency test that swaps the candidate after validation and confirms the protected content remains inaccessible.
+
+**Limit.** The demonstrated exploit and accepted result establish the race in the challenge instance. They do not establish the frequency or feasibility of the same interleaving in another deployment.
+
+## F7 · Memory safety
+
+**Evidence.** [Reversing Introduction](/articles/reversing-introduction/) identified an unchecked `strcpy` into a fixed-size buffer during a guided binary analysis. [Buffer Overflow](/articles/buffer-overflow/) then demonstrated a controlled stack overwrite, return-address redirection and a shell in its own challenge binary. The second result establishes exploitability in that instance; the first identifies a defect but does not include an exploit claim.
+
+**Impact.** An unchecked copy can turn untrusted input into control-flow redirection when the process and build conditions permit it. The observed shell shows the effect in the challenge instance.
+
+**Recommendation.** Replace unbounded copies with explicit length checks and reject oversized input before it reaches fixed buffers. Compile with stack protection, address randomisation and non-executable memory where supported, then fuzz the input path and confirm a crafted payload cannot redirect execution.
+
+**Limit.** The guided diagnostic and the exploited binary are separate programmes. Their observations must not be combined into a single claimed exploit chain.
+
+## Coverage map
+
+The links below show how the technical and non-technical objectives relate to the assessment. A report may support more than one theme; each appears here under its primary role.
+
+| Primary role | Objective reports |
+| --- | --- |
+| F1 · Client-held authority | [3D Jigsaw Pyramid](/articles/3d-jigsaw-pyramid/), [Holiday Hack Z](/articles/holiday-hack-z/) |
+| F2 · Proof and progress binding | [Santa's Game of Ice](/articles/santas-game-of-ice/), [Holiday Portal](/articles/holiday-portal/), [Holiday Hack Hero](/articles/holiday-hack-hero/) |
+| F3 · Input and identity boundaries | [SQL Injection](/articles/sql-injection/), [Kubernetes Introduction](/articles/kubernetes-introduction/), [5n4ck3y](/articles/5n4ck3y/), [SARIF](/articles/sarif/) |
+| F4 · AI and release trust | [FrostLink Sabotage](/articles/frostlink-sabotage/) |
+| F5 · Operational exposure | [Prishing](/articles/phrishing/), [Cold Trail](/articles/cold-trail/), [FrostLink Router](/articles/frostlink-router/), [3D Printer](/articles/3d-printer/) |
+| F6 · Check/use race | [Race Condition](/articles/race-condition/) |
+| F7 · Memory safety | [Buffer Overflow](/articles/buffer-overflow/), [Reversing Introduction](/articles/reversing-introduction/) |
+| Analysis and narrative, with no software weakness claimed | [Holiday Hack Orientation](/articles/holiday-hack-orientation/), [The Shared Responsibility Sorting Game](/articles/the-shared-responsibility-sorting-game/), [DTMF](/articles/dtmf/), [CLI Whetstone](/articles/cli-whetstone/), [The Eighth Glyph](/articles/the-eight-glyph/) |
+
 ## Priority actions for a system owner
 
 1. **Make the server authoritative.** Remove client signing keys and validate outcomes against server-observed events. This addresses F1 and F2.
 2. **Enforce every privilege transition.** Test SQL, LDAP, service identities and agent tools at their own boundaries. This addresses F3 and F4.
 3. **Verify release provenance.** Compare all signed identity claims with an exact release policy, then test rollback and live-state effects. This addresses F4.
 4. **Preserve the incident trail.** Keep device, identity, application and release events correlated. This addresses F5 and enables validation of the earlier controls.
+5. **Close the race window.** Validate the exact object used and exercise the check/use boundary under concurrent changes. This addresses F6.
+6. **Harden binary input.** Bound copies, enable exploit mitigations and fuzz the exposed input path. This addresses F7.
+
+For acceptance, the owner should demonstrate the negative cases in a test environment: synthetic client results and replayed proofs are rejected; injected query and command input cannot change access; retrieved documents cannot grant agent tools; a correctly signed build with the wrong identity is refused; device and identity events can be reconstructed; a file swap after validation cannot expose protected plaintext; and an oversized binary input cannot redirect execution. These are testable control outcomes derived from the challenge evidence, not assertions about the existing SANS platform.
 
 The [objective index](/articles/) contains the full technical writeups in playthrough order. The [game world](/field-guide/) provides the illustrated story, map, items, hints and achievements; the [AI methodology](/methodology/) records tool use, human corrections and verification standards.

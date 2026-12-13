@@ -67,11 +67,11 @@ I started by looking at the login functionality.
 
 ![Login page](/images/sql-injection-1.png)
 
-Given the name of the challenge, SQL injection seemed like a reasonable place to start. Rather than attempting to guess the password, I wanted to see whether I could influence the SQL statement used to authenticate the user. The very first thing I did was to enter a single `'` into the password fifile to provoke database error(s):
+Given the name of the challenge, SQL injection seemed like a reasonable place to start. Rather than guessing the password, I tested whether input could influence the authentication query. The first probe was a single `'` in the password field, to see whether it produced a database error:
 
-![Login page vulnarble to SQL injection](/images/sql-injection-2.png)
+![Login page showing the SQL injection error](/images/sql-injection-2.png)
 
-The password field was indeed vulnerable to SQL Injection attack. The following payload in the password field allowed me to log in:
+The error indicated that input reached a SQL query. The following payload in the password field allowed me to log in:
 
 ```sql
 ') OR 1=1 --
@@ -87,7 +87,7 @@ I did not have access to the server-side source code, so the exact authenticatio
 
 Getting into the application was only half the job. I still needed to retrieve the to-do list belonging to the other user.
 
-The search functionality uses the `/api/todo` endpoint, passing the search term as a query parameter. I found that this parameter was also susceptible to SQL injection. I started by supplying a single quote (`'`) and then proceeded to investigate the structure of the underlying query. Sure enough, by inspecting the response in network tab confirmed by theory:
+The search functionality uses the `/api/todo` endpoint, passing the search term as a query parameter. I tested that input with a single quote (`'`) and inspected the response in the browser's Network panel. The error supported the hypothesis that the search parameter reached a SQL query:
 
 ![Search field was also vulnerable to SQL Injection attack](/images/sql-injection-4.png)
 
@@ -297,10 +297,21 @@ Upon logging out from the todo portal a confirmation message was shown I have co
 
 ## Hints
 
-1. The sign-up form tells you if a username is already taken. Maybe there's a way to use that with the list of elf names?
-2. The username field checks itself carefully. The password field is far more trusting. See what happens when you make the database say yes no matter what you typed.
-3. Sometimes you can't easily use -- in SQL injection without balancing other parts of the query. Balancing the quotes without using -- may be your easiest option.
-4. A search filter built from raw input can be bent to look past its intended boundary. Think about what else lives in that same table.
+These hints were recorded in the game badge. Each title opens its original record.
 
+**[The Password Field Believes You](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSqlInjection1)** · *From Sparkle Redberry*
 
+> The username field checks itself carefully. The password field is far more trusting. See what happens when you make the database say yes no matter what you typed.
+
+**[Balance the Quotes](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSqlInjection4)** · *From Sparkle Redberry*
+
+> Sometimes you can't easily use -- in SQL injection without balancing other parts of the query. Balancing the quotes without using -- may be your easiest option.
+
+**[Is Anybody Home?](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSqlInjection3)** · *From Sparkle Redberry*
+
+> The sign-up form tells you if a username is already taken. Maybe there's a way to use that with the list of elf names?
+
+**[The Search Box Remembers Everyone](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintSqlInjection2)** · *From Sparkle Redberry*
+
+> A search filter built from raw input can be bent to look past its intended boundary. Think about what else lives in that same table.
 

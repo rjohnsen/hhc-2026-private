@@ -121,7 +121,7 @@ The resource recovery involved two distinct operations: reconstructing the binar
 
 The reconstruction approach developed during the investigation was to retrieve the manifest, process its chunks in index order, decode gzip content where necessary, validate each decoded length and offset, and concatenate the resulting bytes into `index.pck`. The final size and SHA-256 digest could then be compared against the manifest. The loader itself uses the same principles; HTTP clients may already decode gzip content when the server supplies the appropriate `Content-Encoding` header, so decompressing every response unconditionally would be incorrect.
 
-For reproducibility, I prepared a separate reference implementation, [reconstruct_pck.py](reconstruct_pck.py), using the collected [manifest](index.pck.manifest.json). This is a retrospective implementation, not the original extraction script. It works on locally downloaded fragments and uses only Python's standard library. The manifest identifies the fragment names relative to the configured storage origin; save those fragments in a directory named `chunks`, retaining their filenames.
+For reproducibility, I prepared a separate reference implementation, [reconstruct_pck.py](/resources/holiday-portal/reconstruct_pck.py), using the collected [manifest](/resources/holiday-portal/index.pck.manifest.json). This is a retrospective implementation, not the original extraction script. It works on locally downloaded fragments and uses only Python's standard library. The manifest identifies the fragment names relative to the configured storage origin; save those fragments in a directory named `chunks`, retaining their filenames.
 
 ```shell
 python reconstruct_pck.py index.pck.manifest.json chunks --output index.pck
@@ -377,7 +377,6 @@ I placed the cube on the nearby switch, enabled flight mode and flew through the
 
 This was where the two-player approach became particularly useful. One player could operate the machinery while the other moved into position. The scene defines a jump pad and multiple switches connected to the powered machinery.
 
-<!-- Image not found in PDF export; restore if available: ![The starting area, with a cube positioned on a switch.](leap-of-faith.png) -->
 
 I initially attempted to fly while carrying a cube to the elevated switch. This did not work. The source explained the observation: flight bypasses the normal carried-object physics update. I abandoned that approach and used the second participant to operate the switches instead.
 
@@ -416,7 +415,6 @@ I used a pair of portals to guide the second player into the final room. A third
 
 The next chamber replaced sentry projectiles with moving ice spheres. The purpose was to redirect the spheres into their receivers using portals.
 
-<!-- Image not found in PDF export; restore if available: ![The first receiver and the jump pad in Bouncing Crystals.](bouncing-crystals.png) -->
 
 The scene file helped establish the relationship between the receivers and the objects they powered:
 
@@ -563,7 +561,7 @@ The game advanced through its normal completion flow, and Alabaster acknowledged
 
 There is also a separate solo distinction described in the NPC dialogue. Because I retained the guest participant in the final chamber, I do not claim that this expedition qualified for that distinction.
 
-#### Security considerations
+#### Client-side security observations
 
 Although this was a game, the investigation illustrates a familiar security principle: restrictions implemented in an untrusted client should not be mistaken for security boundaries.
 
@@ -594,6 +592,14 @@ I then used purpose-built browser and WebSocket instrumentation to observe the `
 *Figure: My 7 December 2026 capture of the validated-player leaderboard. The page displayed `reedphish` (player ID suffix `7befb773`) alone in the Overall table at that moment. I observed this as the first overall listing, but a single screenshot cannot prove that no earlier entry existed or that the rank persisted. The per-level columns also contain other players; the claim concerns the Overall table only.*
 
 This second route has a different security implication from the spectral regulator bypass. A server that accepts a completion packet based on client-controlled level state and an exit coordinate risks treating a synthetic traversal as a genuine one. The observed accepted response supports that narrower statement. Without server code or controlled negative tests for every validation rule, I cannot say exactly which server-side check was absent. Nor should a low leaderboard time be equated with a human-played puzzle solve. For a real service, the fix would be to derive level identity and completion state on the server, bind each proof to the player's current attempt, and measure time using an authoritative clock.
+
+## Customer assessment
+
+**Finding and impact.** The manual expedition showed that the console's spectral limit did not constrain the underlying runtime value. The later instrumented run obtained accepted completion results and new progress proofs through a synthetic traversal route, then appeared on the official Overall leaderboard. A service that equates these client-controlled signals with a genuine puzzle traversal risks recording an unearned completion or time.
+
+**Recommendation.** Keep decisive level state, exit conditions and elapsed time on an authoritative server. Bind each progress proof to the player, level version and attempt. Test a synthetic completion packet, a replayed proof and a client clock change; none should produce a leaderboard result without a server-observed finish.
+
+**Limit.** The recovered source explains the client protocol, while the accepted responses show what happened in tested runs. The server implementation and complete validation policy were unavailable. The dated screenshot establishes the displayed ranking at capture time, not a lasting position or historical firstness.
 
 ## NPC closing words
 

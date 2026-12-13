@@ -44,6 +44,17 @@ Describe the initial observations, investigation, commands, evidence, and soluti
 
 > Insert the NPC's closing dialogue after completing the challenge.
 
-<!-- Optional: ## Hints -->
+## Customer assessment
+
+**Finding and impact.** Describe only what the evidence demonstrates and why it would matter in a comparable system.
+
+**Recommendation.** Name the control and one test that would show it works.
+
+**Limit.** State what the challenge evidence cannot establish.
+
+## Hints
+
+List the in-game hints and their speakers, with links to the badge records. Keep them separate from the executed method.
+
 <!-- Optional: ## Extras -->
 

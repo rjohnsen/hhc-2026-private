@@ -497,11 +497,21 @@ The baseline experiment was especially useful. It converted a potentially ambigu
 
 ## Hints
 
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[The Flash Remembers](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintRouter1)** · *From Tangle Coalbox*
+
 > The firmware living on the flash chip is the real router, header and all. Extract it, and look for what it validates before it trusts a new image.
+
+**[Give Yourself a Key](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintRouter2)** · *From Tangle Coalbox*
+
+> Once you can modify what's inside, you can also modify who's allowed in. From there, listen to what crosses the wire, and look for what's decrypting it.
+
+**[Same Files, Different Story](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintRouter4)** · *From Tangle Coalbox*
 
 > A router rebuilt by hand can boot and still wake up missing something it had before. The files may be identical and still not be the same: a filesystem remembers more about each file than its contents. Compare the image you built with the one you took apart.
 
-> The traffic is encrypted, but whatever decrypts it on the router side needs the same key you do. Everything after that is just patience and a packet capture.
+**[One Key, Many Envelopes](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintRouter3)** · *From Tangle Coalbox*
 
-> Once you can modify what's inside, you can also modify who's allowed in. From there, listen to what crosses the wire, and look for what's decrypting it.
+> The traffic is encrypted, but whatever decrypts it on the router side needs the same key you do. Everything after that is just patience and a packet capture.
 

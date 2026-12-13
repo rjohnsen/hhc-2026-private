@@ -461,15 +461,27 @@ The original inspiration was [Kyle Parrish's *Don't Say It...Prishing?*](https:/
 
 ## Hints
 
-> Once you have a foothold, look for devices on the internal network nobody bothers to secure. Their default logins are rarely changed.
->
-> Printers plus phishing. Kyle Parrish wrote up a real engagement that followed this path, from default printer credentials to print logs to a QR-code device-code phish: [Don't Say It...Prishing?](https://kyleparrish.com/posts/prishing-printer-phishing/)
->
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Bring Your Own Browser](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPrishingProxy)** · *From Tinsel Upatree*
+
+> No need to live in the web terminal. SSH to your attack node from your own machine (password attacker) with -L 1080:localhost:1080, then set your browser's SOCKS5 proxy to localhost:1080. Your own links are under Services; Frost Tower's sign-in and Graph Explorer are under Bookmarks.
+
+**[An Invitation, Printed](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPrishing2)** · *From Tinsel Upatree*
+
 > A compromised device can be made to produce something an employee would trust and scan. From there, think about what a legitimate-looking sign-in flow could hand you.
->
-> No need to live in the web terminal. SSH to your attack node from your own machine (password `attacker`) with `-L 1080:localhost:1080`, then set your browser's SOCKS5 proxy to `localhost:1080`. Your own links are under Services; Frost Tower's sign-in and Graph Explorer are under Bookmarks.
->
-> nmap through proxychains crawls: a SOCKS proxy can't carry SYN packets, so every probe becomes a full proxied connection. From your attack node, `ssh -p 2222 user@localhost` lands you on the pivot host inside the network, and its nmap can sweep the whole subnet in seconds.
+
+**[Never Reconfigured](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPrishing1)** · *From Tinsel Upatree*
+
+> Once you have a foothold, look for devices on the internal network nobody bothers to secure. Their default logins are rarely changed.
+
+**[Don't Say It...Prishing?](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPrishingIntro)** · *From Tinsel Upatree*
+
+> Printers plus phishing. Kyle Parrish wrote up a real engagement that followed this path, from default printer credentials to print logs to a QR-code device-code phish: Don't Say It...Prishing?
+
+**[Scan From the Inside](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintPrishingScan)** · *From Tinsel Upatree*
+
+> nmap through proxychains crawls: a SOCKS proxy can't carry SYN packets, so every probe becomes a full proxied connection. From your attack node, ssh -p 2222 user@localhost lands you on the pivot host inside the network, and its nmap can sweep the whole subnet in seconds.
 
 ## Extras
 

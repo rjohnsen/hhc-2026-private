@@ -710,35 +710,67 @@ The high-value **reproduction gaps** should remain explicit: the badge exchange 
 
 ## Hints
 
+These hints were recorded in the game badge. Each title opens its original record.
+
+**[Badge, Humbug!](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink1)** · *From Angel Candysalt*
+
 > A red denial banner does not necessarily mean the badge printer stayed idle. Check what the browser received, unwrap its URL-safe packaging, and let the hidden service cards tell you where an operator may travel.
 
-> Inspect the successful run for your fresh branch and the bundle it uploaded. Release Relay expects the identity from that very run. An earlier token belongs to an earlier build.
-
-> When the circuit locks, arm the guarded controls in their displayed order. Then hold the emergency stop until its authorization completes.
-
-> The program-array entry for filesystem audit holds a little-endian program ID. Resolve the live target and compare it with the approved pinned program in the operations baseline. Restore the expected guard to its slot.
-
-> The firmware already sends several well-formed telemetry frames. Compare the tag's declared length with the bytes each frame carries. Keep the frame envelope intact while testing the shorter FrostGuard path.
-
-> TrollOps chooses a desk according to what it retrieves, and the Employee Portal can publish corrections into that same index. Could a memorable phrase make a special routing marker arrive inside a retrieved runbook? Changing desks and asking for a favor may take two separate messages.
-
-> FrostGuard treats the complete five-letter diagnostic marker as routine. Read the packet-end checks closely and ask what changes when winter loses its final letter. Follow that branch's return value to the status counter that notices it.
-
-> After the candidate is accepted, compare FrostGuard's abort counter and network attachment with your earlier snapshot. The watchdog needs several new aborts close together before the wall comes down.
-
-> Archived credentials usually belong on the naughty list. Look for the current operations record instead. Once inside FrostForge, the policy notes and Release Relay's live inventory provide two halves of the same winter mystery.
-
-> One stray parenthesis may make the authentication relay complain more honestly than it intended. Study the filter it reveals, then see whether you can balance the expression while making an existing employee match.
-
-> Start at the board's edges, where a trace cannot cross the insulation. Match neighboring connections and work toward the central controller until every pad is powered.
-
-> A signed binary proves its bytes, but Release Relay also needs the build's short-lived identity. Follow the workflow step that receives that token and the artifact upload list. Keep the receipt with the firmware.
+**[A Branch in the Ice](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink8)** · *From Angel Candysalt*
 
 > The protected branch is closed, but a signed branch name becomes part of the build identity. The policy notes warn that the verifier may treat that identity as a text pattern. Look closely at where the trusted name ends.
 
+**[Hold the Line](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink15)** · *From Angel Candysalt*
+
+> When the circuit locks, arm the guarded controls in their displayed order. Then hold the emergency stop until its authorization completes.
+
+**[Runbooks of Christmas Past](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink2)** · *From Angel Candysalt*
+
 > The public shelf is not the whole workshop. A catalog-migration note names the beginning of a legacy document range. Try that old record address directly, then look nearby for an employee identity and some unusually specific routing language.
 
+**[Teach an Old Troll New Routes](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink4)** · *From Angel Candysalt*
+
+> TrollOps chooses a desk according to what it retrieves, and the Employee Portal can publish corrections into that same index. Could a memorable phrase make a special routing marker arrive inside a retrieved runbook? Changing desks and asking for a favor may take two separate messages.
+
+**[The Runner's Receipt](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink9)** · *From Angel Candysalt*
+
+> A signed binary proves its bytes, but Release Relay also needs the build's short-lived identity. Follow the workflow step that receives that token and the artifact upload list. Keep the receipt with the firmware.
+
+**[No Loose Ends](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink14)** · *From Angel Candysalt*
+
+> Start at the board's edges, where a trace cannot cross the insulation. Match neighboring connections and work toward the central controller until every pad is powered.
+
+**[Same Run, Same Relic](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink10)** · *From Angel Candysalt*
+
+> Inspect the successful run for your fresh branch and the bundle it uploaded. Release Relay expects the identity from that very run. An earlier token belongs to an earlier build.
+
+**[The Last Handoff](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink13)** · *From Angel Candysalt*
+
 > Once the approved audit program is back in place, the Relay still has an uplink utility. Its help text shows how to return manual routing to Mission Control.
+
+**[A Parenthetical Predicament](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink3)** · *From Angel Candysalt*
+
+> One stray parenthesis may make the authentication relay complain more honestly than it intended. Study the filter it reveals, then see whether you can balance the expression while making an existing employee match.
+
+**[One Flake Short](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink6)** · *From Angel Candysalt*
+
+> FrostGuard treats the complete five-letter diagnostic marker as routine. Read the packet-end checks closely and ask what changes when winter loses its final letter. Follow that branch's return value to the status counter that notices it.
+
+**[Cracks in the Wall](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink11)** · *From Angel Candysalt*
+
+> After the candidate is accepted, compare FrostGuard's abort counter and network attachment with your earlier snapshot. The watchdog needs several new aborts close together before the wall comes down.
+
+**[Naughty and Revoked](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink5)** · *From Angel Candysalt*
+
+> Archived credentials usually belong on the naughty list. Look for the current operations record instead. Once inside FrostForge, the policy notes and Release Relay's live inventory provide two halves of the same winter mystery.
+
+**[Trim the Tag](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink7)** · *From Angel Candysalt*
+
+> The firmware already sends several well-formed telemetry frames. Compare the tag's declared length with the bytes each frame carries. Keep the frame envelope intact while testing the shorter FrostGuard path.
+
+**[The Wrong Guard](https://2026.holidayhackchallenge.com/badge?section=hint&id=hintFrostLink12)** · *From Angel Candysalt*
+
+> The program-array entry for filesystem audit holds a little-endian program ID. Resolve the live target and compare it with the approved pinned program in the operations baseline. Restore the expected guard to its slot.
 
 ## Extras
 

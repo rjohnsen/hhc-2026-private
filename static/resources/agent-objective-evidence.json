@@ -1,0 +1,145 @@
+{
+  "description": "Derived from the HHC2026 objective lifecycle records. A badge import does not establish an independently executed solve.",
+  "records": [
+    {
+      "objectiveId": "objBuffer",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T07:14:49.228Z",
+      "evidenceClass": "badge_import",
+      "technicalMethod": null,
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objBuffer.json",
+      "sourceSha256": "6682eee9a983eaddd48dd25e6b60a5f4afb7daa1bd45527c2230c35a47eddc2e"
+    },
+    {
+      "objectiveId": "objDTMF",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T07:38:45.613Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "Badge accepted spectrally verified eight-digit DTMF sequence",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objDTMF.json",
+      "sourceSha256": "7bcbd702f447fbf041e8018992f50175c00fdc688c340a6c984a231f6dc3b2f2"
+    },
+    {
+      "objectiveId": "objHero",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-07T13:53:32.385Z",
+      "evidenceClass": "badge_import",
+      "technicalMethod": null,
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objHero.json",
+      "sourceSha256": "1d66c0e37cc5a5a6016f18bd272e44ee64bc8888c78c369e33bf90d8aabc54a4"
+    },
+    {
+      "objectiveId": "objJigsaw",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T07:31:09.056Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "Jigsaw server accepted signed level-nine result",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objJigsaw.json",
+      "sourceSha256": "eee6222cd2c16d016ae3def6eae36015a3fdde4fad0ae16cf193ee64f5373f2d"
+    },
+    {
+      "objectiveId": "objMicrosoft",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T07:57:36.056Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "Badge accepted C2 domain recovered from completed Cold Trail incident investigation",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objMicrosoft.json",
+      "sourceSha256": "d22d5856ef544e8f5aa7767f7662c63702f7011c6a99e0346b1d3dae80f23b48"
+    },
+    {
+      "objectiveId": "objOrientation",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-07T13:16:17.139Z",
+      "evidenceClass": "badge_import",
+      "technicalMethod": null,
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objOrientation.json",
+      "sourceSha256": "6902dcab525e43c3f5800cb4a1da098344a8c814fcffc357a6d98e5f09674870"
+    },
+    {
+      "objectiveId": "objPortal",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-07T13:13:44.936Z",
+      "evidenceClass": "badge_import",
+      "technicalMethod": null,
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objPortal.json",
+      "sourceSha256": "24fc7c03567cb6889eb26951274495302b47244c04dfb5930b5d9e8d8f0d74ad"
+    },
+    {
+      "objectiveId": "objPrinter",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T08:01:48.625Z",
+      "evidenceClass": "badge_import",
+      "technicalMethod": null,
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objPrinter.json",
+      "sourceSha256": "a6ee8c10e0c5a6ea5ca4c95537f4414c3a7008571e5e9bbdf947d08d135b2d87"
+    },
+    {
+      "objectiveId": "objRace",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T07:42:35.551Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "Badge accepted plaintext recovered through verified metadata TOCTOU race",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objRace.json",
+      "sourceSha256": "891fd8f5af46774c1942dbfb7606a834a26c356f0331965b3cfa667b177e0c5f"
+    },
+    {
+      "objectiveId": "objReverse",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-07T14:03:50.655Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "Learning platform accepted all nine guided answers",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objReverse.json",
+      "sourceSha256": "e5305c64eb95a8b758a81c4dc0508adbe22f705749eae3b1ecf12aedcdc6cb8f"
+    },
+    {
+      "objectiveId": "objSarif",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T07:47:29.354Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "ClausCode review API accepted all three SARIF remediations",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objSarif.json",
+      "sourceSha256": "495ae281d61994d3d4a6294522174da836fd1ec02fb4cfa012f47c125f062f83"
+    },
+    {
+      "objectiveId": "objSorting",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-08T07:22:01.023Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "Cloud Trail summary reported victory",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objSorting.json",
+      "sourceSha256": "412b7dd6ea632e13fc8e4037acad9de36de9b66f22a410b6ccd551d5b76865d2"
+    },
+    {
+      "objectiveId": "objSqlInjection",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-07T13:59:03.380Z",
+      "evidenceClass": "technical_result_and_badge",
+      "technicalMethod": "Authenticated task API returned records for multiple owners",
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objSqlInjection.json",
+      "sourceSha256": "840b196ce7ab831b5245007529bbaea482d702e5407227b4722cd19f5ce6d6a8"
+    },
+    {
+      "objectiveId": "objWhetstone",
+      "state": "verified_complete",
+      "updatedAt": "2026-12-07T13:13:44.943Z",
+      "evidenceClass": "badge_import",
+      "technicalMethod": null,
+      "completionMethod": "ctf-badge-objective-class",
+      "sourceFile": "world/objectives/objWhetstone.json",
+      "sourceSha256": "ea481fd5427b2bfd80fcd04eb7d58a94fcc341d5188fcbf221c35d6de824224a"
+    }
+  ]
+}
