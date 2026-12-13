@@ -8,10 +8,13 @@ theme = 'blowfish'
 
 [params]
   mainSections = ["articles"]
+  colorScheme = "frostship"
+  defaultAppearance = "dark"
+  autoSwitchAppearance = false
 
 [params.homepage]
   layout = "page"
-  showRecent = true
+  showRecent = false
   recentLimit = 12
 
 [params.article]
@@ -30,6 +33,11 @@ theme = 'blowfish'
   name = "Methodology"
   pageRef = "methodology"
   weight = 5
+
+[[menus.main]]
+  name = "Field guide"
+  pageRef = "field-guide"
+  weight = 7
 
 [[menus.main]]
   name = "Articles"

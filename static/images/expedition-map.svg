@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Holiday Hack Challenge 2026 expedition map</title>
+  <desc id="desc">A schematic route from Orientation, Castle Entry and Castle Approach to the Pyramid, then into the FrostShip's Corridor, Constellation Command, Surveillance Station, Cockpit, Satellite Assembly and Cold Storage. One room remains undiscovered.</desc>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#071522"/><stop offset=".65" stop-color="#123047"/><stop offset="1" stop-color="#102838"/></linearGradient>
+    <linearGradient id="aurora" x2="1" y2=".2"><stop stop-color="#47bcae" stop-opacity="0"/><stop offset=".5" stop-color="#73e8c7" stop-opacity=".32"/><stop offset="1" stop-color="#59aae7" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#d4f5ed"/><stop offset="1" stop-color="#6daab3"/></linearGradient>
+    <pattern id="stars" width="167" height="139" patternUnits="userSpaceOnUse"><circle cx="20" cy="34" r="1.4" fill="#d9f7ed" opacity=".6"/><circle cx="130" cy="17" r="1.1" fill="#d9f7ed" opacity=".5"/><circle cx="91" cy="98" r="1.5" fill="#d9f7ed" opacity=".65"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#f8f1d7}
+      .kicker{font:700 20px Consolas,monospace;letter-spacing:4px;fill:#e7b960}
+      .title{font-size:47px;font-weight:800;letter-spacing:-1.5px}
+      .section{font:700 19px Consolas,monospace;letter-spacing:2px;fill:#83e0cf}
+      .node{fill:#123448;stroke:#8bd9ce;stroke-width:2}
+      .node.gold{stroke:#e8b660;fill:#35402f}
+      .node.unknown{stroke:#92a7a9;stroke-dasharray:7 7;fill:#19313c}
+      .marker{fill:#0e2937;stroke:#f0c16f;stroke-width:4}
+      .label{font-size:18px;font-weight:700}
+      .small{font-size:15px;fill:#bad6d2}
+      .route{fill:none;stroke:#e9c079;stroke-width:3;stroke-dasharray:5 12;stroke-linecap:round;opacity:.8}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#night)"/>
+  <rect width="1440" height="900" fill="url(#stars)"/>
+  <path d="M0 230 Q210 120 360 206 T720 176 T1120 128 T1440 176" fill="none" stroke="url(#aurora)" stroke-width="95" filter="url(#glow)"/>
+  <path d="M0 755 Q180 713 345 747 T730 712 T1090 745 T1440 695 L1440 900 H0Z" fill="#d4f5ed" opacity=".12"/>
+  <path d="M0 812 Q190 773 380 805 T750 795 T1140 790 T1440 765 L1440 900 H0Z" fill="#bfece5" opacity=".14"/>
+  <text x="74" y="77" class="kicker">FIELD GUIDE / 01</text>
+  <text x="74" y="139" class="title">Across the ice</text>
+  <text x="74" y="175" class="small">Discovered fast-travel markers · schematic, not to scale</text>
+
+  <path class="route" d="M190 377 C310 335 348 355 420 403 S590 427 668 410 S853 404 956 411 S1084 335 1190 315"/>
+  <path class="route" d="M958 411 C1008 515 1084 563 1184 605"/>
+
+  <text x="76" y="267" class="section">CASTLE GROUNDS</text>
+  <path d="M97 333 V304 H116 V285 H139 V304 H151 V271 H173 V304 H190 V287 H213 V304 H232 V334Z" fill="url(#ice)" opacity=".75"/>
+  <rect x="83" y="354" width="225" height="55" rx="10" class="node gold"/>
+  <circle cx="107" cy="381" r="8" class="marker"/>
+  <text x="128" y="388" class="label">Orientation</text>
+  <rect x="83" y="426" width="225" height="55" rx="10" class="node"/>
+  <circle cx="107" cy="453" r="8" class="marker"/>
+  <text x="128" y="460" class="label">Castle Entry</text>
+  <rect x="83" y="498" width="225" height="55" rx="10" class="node"/>
+  <circle cx="107" cy="525" r="8" class="marker"/>
+  <text x="128" y="532" class="label">Castle Approach</text>
+
+  <text x="415" y="267" class="section">THE PYRAMID</text>
+  <path d="M477 347 L572 238 L667 347Z" fill="url(#ice)" opacity=".8"/>
+  <path d="M497 347 L572 259 L647 347Z" fill="#284d62" opacity=".9"/>
+  <path d="M572 259 V347 M545 289 H599 M522 317 H623" stroke="#75cbd0" stroke-width="3" opacity=".65"/>
+  <rect x="414" y="354" width="267" height="55" rx="10" class="node gold"/>
+  <circle cx="439" cy="381" r="8" class="marker"/>
+  <text x="461" y="388" class="label">Pyramid</text>
+  <text x="417" y="453" class="small">Passageway · Gallery · Chambers</text>
+  <text x="417" y="480" class="small">Seven translations lead to the eighth</text>
+
+  <text x="780" y="267" class="section">THE FROSTSHIP</text>
+  <path d="M776 310 H1348 L1303 338 H812Z" fill="#5b8f9e" opacity=".75"/>
+  <path d="M807 309 L860 270 H1275 L1325 309Z" fill="#3a687d"/>
+  <path d="M840 285 H1286" stroke="#89e6e0" stroke-width="5" opacity=".8"/>
+  <rect x="770" y="354" width="272" height="55" rx="10" class="node gold"/>
+  <circle cx="795" cy="381" r="8" class="marker"/>
+  <text x="817" y="388" class="label">Corridor</text>
+  <rect x="1060" y="354" width="286" height="55" rx="10" class="node"/>
+  <circle cx="1085" cy="381" r="8" class="marker"/>
+  <text x="1107" y="388" class="label">Constellation Command</text>
+  <rect x="770" y="428" width="272" height="55" rx="10" class="node"/>
+  <circle cx="795" cy="455" r="8" class="marker"/>
+  <text x="817" y="462" class="label">Surveillance Station</text>
+  <rect x="1060" y="428" width="286" height="55" rx="10" class="node"/>
+  <circle cx="1085" cy="455" r="8" class="marker"/>
+  <text x="1107" y="462" class="label">Cockpit</text>
+  <rect x="770" y="502" width="272" height="55" rx="10" class="node"/>
+  <circle cx="795" cy="529" r="8" class="marker"/>
+  <text x="817" y="536" class="label">Satellite Assembly</text>
+  <rect x="1060" y="502" width="286" height="55" rx="10" class="node"/>
+  <circle cx="1085" cy="529" r="8" class="marker"/>
+  <text x="1107" y="536" class="label">Cold Storage</text>
+  <rect x="1060" y="579" width="286" height="55" rx="10" class="node unknown"/>
+  <circle cx="1085" cy="606" r="8" fill="#19313c" stroke="#9fb7b5" stroke-width="3"/>
+  <text x="1107" y="613" class="label">??? · Undiscovered</text>
+
+  <path d="M77 703 H1363" stroke="#83d9ce" stroke-width="1" opacity=".5"/>
+  <text x="77" y="752" class="section">HOW TO TRAVEL</text>
+  <text x="77" y="791" class="small">Open the in-game Map tab and choose a lit marker. The dotted line is this report's reading route.</text>
+  <text x="77" y="825" class="small">Observed in the reedphish badge on 12 December 2026. One room remained undiscovered.</text>
+</svg>

@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <header>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+  </header>
+  <section class="mt-8 prose max-w-full dark:prose-invert">
+    {{ .Content }}
+  </section>
+{{ end }}
