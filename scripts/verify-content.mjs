@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const failures = [];
 const read = file => fs.readFileSync(file, 'utf8');
@@ -25,9 +26,30 @@ if (achievementIds.length !== 30 || new Set(achievementIds).size !== 30)
   failures.push(`expected 30 distinct achievement links, found ${achievementIds.length} links and ${new Set(achievementIds).size} identifiers`);
 
 const ledger = JSON.parse(read('static/resources/agent-objective-evidence.json'));
-if (ledger.records.length !== 14 || ledger.records.filter(record => record.evidenceClass === 'badge_import').length !== 6)
+const imports = ledger.records.filter(record => record.evidenceClass === 'badge_import');
+if (ledger.records.length !== 14 || imports.length !== 6)
   failures.push('agent evidence ledger must contain 14 records, including six badge imports');
+const reverification = JSON.parse(read('static/resources/agent-technical-reverification.json'));
+const expectedImports = new Set(imports.map(record => record.objectiveId));
+if (reverification.records.length !== 6 || new Set(reverification.records.map(record => record.objectiveId)).size !== 6)
+  failures.push('technical reverification ledger must have six distinct records');
+for (const record of reverification.records) {
+  if (!expectedImports.has(record.objectiveId)) failures.push(`unexpected reverification objective: ${record.objectiveId}`);
+  if (!/^[a-f0-9]{64}$/.test(record.sourceSha256 || '')) failures.push(`${record.objectiveId}: missing source digest`);
+  const evidencePath = path.join('static', (record.publishedEvidence || '').replace(/^\//, ''));
+  if (!record.publishedEvidence?.startsWith('/resources/technical-evidence/') || !fs.existsSync(evidencePath)) {
+    failures.push(`${record.objectiveId}: missing published technical evidence`);
+    continue;
+  }
+  const raw = fs.readFileSync(evidencePath);
+  const evidence = JSON.parse(raw);
+  if (evidence.objectiveId !== record.objectiveId) failures.push(`${record.objectiveId}: mismatched evidence identity`);
+  if (record.evidenceClass.startsWith('fresh-')) {
+    if (evidence.technicalVerified !== true) failures.push(`${record.objectiveId}: fresh run is not technically verified`);
+    if (createHash('sha256').update(raw).digest('hex') !== record.sourceSha256) failures.push(`${record.objectiveId}: published evidence differs from source digest`);
+  }
+}
 
-console.log(`${articles.length} objective reports; ${hintIds.length} hint links; ${achievementIds.length} achievement links; ${ledger.records.length} agent records; ${failures.length} problems`);
+console.log(`${articles.length} objective reports; ${hintIds.length} hint links; ${achievementIds.length} achievement links; ${ledger.records.length} agent records; ${reverification.records.length} technical rechecks; ${failures.length} problems`);
 for (const failure of failures) console.error(failure);
 process.exitCode = failures.length ? 1 : 0;

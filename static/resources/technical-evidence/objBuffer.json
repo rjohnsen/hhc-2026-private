@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "objectiveId": "objBuffer",
+  "at": "2026-12-14T07:35:51.299Z",
+  "initialState": {
+    "currentStep": 0,
+    "completedSteps": 0,
+    "alreadyFinal": false
+  },
+  "result": {
+    "status": "technical-complete",
+    "completed": 9
+  },
+  "finalState": {
+    "currentStep": 9,
+    "completedSteps": 9,
+    "finalMessagePresent": true
+  },
+  "acceptedSteps": [
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 1
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 2
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 3
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 4
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 5
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 6
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 7
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 8
+    },
+    {
+      "type": "buffer_overflow_step_accepted",
+      "step": 9
+    }
+  ],
+  "sourceSha256": "d7c7511b7db40856eb213ae78c5605b41df4761c8e25bd63cc5eb773fbec673f",
+  "technicalVerified": true,
+  "badgePreviouslyComplete": true
+}

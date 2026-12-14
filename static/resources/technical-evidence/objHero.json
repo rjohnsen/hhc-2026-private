@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "objectiveId": "objHero",
+  "at": "2026-12-14T07:47:50.216Z",
+  "result": {
+    "status": "technical-complete",
+    "verification": {
+      "active": true,
+      "currentSong": "winter_oveland_hard",
+      "score": 22425,
+      "hits": {
+        "perfect": 0,
+        "great": 39,
+        "good": 363,
+        "miss": 0
+      },
+      "accuracy": 100,
+      "decided": true,
+      "accepted": true,
+      "resultText": [
+        "CHALLENGE COMPLETE!",
+        "Challenge completed. Great work!"
+      ]
+    },
+    "completionResponses": [
+      {
+        "httpStatus": 200,
+        "success": true,
+        "challengeCompleted": true
+      }
+    ],
+    "autoplayer": {
+      "installed": true,
+      "running": true,
+      "fired": 402,
+      "frames": 4498,
+      "error": null,
+      "playing": false,
+      "noteCount": 0,
+      "hitCount": 0
+    },
+    "expertControl": "Winter Oveland - But Harder",
+    "method": "exact-phaser-control"
+  },
+  "events": [
+    {
+      "type": "challenge_tab_observed"
+    },
+    {
+      "type": "challenge_session_manager_started"
+    },
+    {
+      "type": "challenge_tab_observed"
+    },
+    {
+      "type": "challenge_tab_observed"
+    },
+    {
+      "type": "hero_expert_started",
+      "method": "exact-phaser-control",
+      "label": "Winter Oveland - But Harder"
+    },
+    {
+      "type": "challenge_session_manager_stopped"
+    }
+  ],
+  "sourceSha256": "ee9d6c9df769be3bfe484192301095f1bb0299212caba1ddcd19738c838b913b",
+  "technicalVerified": true,
+  "badgePreviouslyComplete": true
+}

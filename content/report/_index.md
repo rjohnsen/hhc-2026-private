@@ -26,7 +26,7 @@ For a comparable real system, the first actions would be to move decisive signin
 
 ## Scope and assurance
 
-This assessment covers the **simulated challenge systems and game records** described in the 22 [objective reports](/articles/). The original investigations were performed as **rjohnsen**; a later **reedphish** run used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist scripts and direct checks. The [methodology](/methodology/) identifies where a lifecycle record reports a distinct technical result and where it only imports badge completion.
+This assessment covers the **simulated challenge systems and game records** described in the 22 [objective reports](/articles/). The original investigations were performed as **rjohnsen**; a later **reedphish** run used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist scripts and direct checks. The [methodology](/methodology/) distinguishes technical results from badge imports. A subsequent [reverification of six imports](/methodology/technical-verification/) supplies separate technical checks without claiming that every method was independently discovered.
 
 The finding IDs group recurring control failures. They are **not a claim that every objective represents a vulnerability** or that the same defect exists in SANS production infrastructure. The game deliberately combines exploitation, defensive exercises, analysis puzzles and narrative milestones. Findings below cite the specific challenge evidence that supports them. Severity is not assigned to fictional assets without an owner, deployment context or business impact assessment; the action order reflects the observed trust boundaries.
 
@@ -72,13 +72,13 @@ The finding IDs group recurring control failures. They are **not a claim that ev
 
 ## F5 · Operational exposure
 
-**Evidence.** [Phrishing](/articles/phrishing/) uses the printer workflow as an investigative pivot. [Cold Trail](/articles/cold-trail/) reconstructs identity and incident events from telemetry. [FrostLink Router](/articles/frostlink-router/) examines ground communications and firmware. Each report records the specific artefact and its own evidential limits.
+**Evidence.** [3D Printer](/articles/3d-printer/) traces an exposed maintenance feed and a diagnostic USB capture to both administrator factors. A [fresh HomeForge check](/methodology/technical-verification/#fresh-replay-method) recovered the factors from the live capture and observed a server-confirmed emergency stop. [Phrishing](/articles/phrishing/) uses a separate printer workflow as an investigative pivot. [Cold Trail](/articles/cold-trail/) reconstructs identity and incident events from telemetry. [FrostLink Router](/articles/frostlink-router/) examines ground communications and firmware. Each report records its own artefact and evidential limits.
 
 **Impact.** Peripheral devices and operational logs can become paths to credentials, control and incident context. Missing or short-lived telemetry makes those paths harder to detect and explain.
 
 **Recommendation.** Review printer and embedded-device permissions, minimise stored credentials, watch privileged grants, and retain correlated logs for the time needed to investigate a chain rather than a single alert.
 
-**Limit.** These are different simulated systems. They form a defensive theme, not one proven exploit path across all three.
+**Limit.** These are different simulated systems. They form a defensive theme, not one proven exploit path across them. The HomeForge visual interpretation was AI assisted rather than an unattended campaign-adapter run.
 
 ## F6 · Check/use race
 

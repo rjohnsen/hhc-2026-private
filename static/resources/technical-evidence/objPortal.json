@@ -1,0 +1,25 @@
+{
+  "objectiveId": "objPortal",
+  "sourceSha256": "bf9d5d18af0d764463bba602e97b28507f78a914224c922919e8b3bca988877e",
+  "at": "2026-12-12T09:16:31.079Z",
+  "level": 39,
+  "status": "server-accepted",
+  "server": {
+    "accepted": true,
+    "finalComplete": true,
+    "progressTokenIssued": true
+  },
+  "leaderboard": {
+    "found": true,
+    "reedphishRows": [
+      {
+        "rank": "#3",
+        "time": "0.002s"
+      },
+      {
+        "rank": "#4",
+        "time": "0.028s"
+      }
+    ]
+  }
+}

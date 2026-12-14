@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "objectiveId": "objOrientation",
+  "at": "2026-12-14T07:50:40.531Z",
+  "initialTileImagePaths": [
+    "/static/cast/angelcandysalt.png",
+    "/static/cast/poinsettiamcmittens.png",
+    "/static/cast/noelboetie.png",
+    "/static/cast/gingerbreddie.png",
+    "/static/cast/jingleringford.png",
+    "/static/cast/wombleycube.png",
+    "/static/cast/santa.png",
+    "/static/cast/snowman.png"
+  ],
+  "tilesReviewedVisually": true,
+  "selectedTiles": 0,
+  "screenEvidenceSha256": "b6266c7652cc5282d5469a0e0f78820d52999f12e5033c3f50dbd57a7f632427",
+  "verificationClicked": true,
+  "successTextObserved": true,
+  "technicalVerified": true,
+  "badgePreviouslyComplete": true
+}

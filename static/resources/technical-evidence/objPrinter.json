@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "objectiveId": "objPrinter",
+  "at": "2026-12-14T07:55:47.970Z",
+  "execution": "AI-assisted live analysis with visual reading of video and rendered G-code",
+  "discovery": {
+    "hiddenMaintenanceDevice": true,
+    "maintenanceVideoObserved": true,
+    "videoFrameSha256": "ebbd9e594f4298e82d44b0531854399f0cebcd0945c9c14a36be08abf0ecec4f"
+  },
+  "forensics": {
+    "zipBytes": 4455312,
+    "pcapBytes": 26255080,
+    "packetCount": 304117,
+    "hidReports": 60,
+    "usernameCandidates": 10,
+    "passwordCandidates": 1,
+    "selectedUsernameDerived": true,
+    "gcodeBytes": 1676678,
+    "gcodeSha256": "3294ab986fdbe87b0603425062135becddd4f7e6f692a74b66dd038dde01bd81",
+    "extrusionSegments": 55317,
+    "renderLayer": 4.95,
+    "renderSha256": "dca7fcaea0ecf5ed5f4961b8517ba6ba1a51ce1732164be3a22de558665a10b5"
+  },
+  "serverChecks": {
+    "maintenanceAuthenticationAccepted": true,
+    "adminLoginAdvancedToMfa": true,
+    "mfaAdvancedToDashboard": true,
+    "shutdown": {
+      "path": "/admin/shutdown",
+      "httpStatus": 200,
+      "halted": true,
+      "actorNamed": true
+    },
+    "shutdownScreenshotSha256": "109109411d423055b0d54d25a80c58a9e977bcbf6d664997380be62ed2cee260"
+  },
+  "technicalVerified": true,
+  "badgePreviouslyComplete": true,
+  "sourceSha256": "3c0da001dc571b06af4ff9913a592f84fb3df57947c8902cc61289d8f4f63f00"
+}

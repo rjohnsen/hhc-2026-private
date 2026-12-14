@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "description": "Separate technical corroboration for six lifecycle records originally imported from a completed CTF badge. This does not establish independent solution discovery or a fully autonomous campaign.",
+  "generatedAt": "2026-12-14T07:57:37.039Z",
+  "records": [
+    {
+      "objectiveId": "objOrientation",
+      "evidenceClass": "fresh-visual-and-ui-reverification",
+      "at": "2026-12-14T07:50:40.531Z",
+      "observed": {
+        "visualTileReview": true,
+        "selectedTiles": 0,
+        "successTextObserved": true
+      },
+      "limit": "The tile judgement used AI-assisted visual review; the badge was already complete.",
+      "localSource": "runs/reverification/objOrientation-1797234640531.json",
+      "sourceSha256": "038bca96fb33375d6529c0b91334e0977e66962c71f59bf27da46c155bd888c3",
+      "publishedEvidence": "/resources/technical-evidence/objOrientation.json"
+    },
+    {
+      "objectiveId": "objBuffer",
+      "evidenceClass": "fresh-agent-execution",
+      "at": "2026-12-14T07:35:51.299Z",
+      "observed": {
+        "initialSteps": 0,
+        "acceptedSteps": 9,
+        "finalSteps": 9,
+        "finalMessagePresent": true
+      },
+      "limit": "The solver contains challenge-specific programmes and answer constants; this proves execution, not independent discovery.",
+      "localSource": "runs/reverification/objBuffer-1797233751300.json",
+      "sourceSha256": "d9a60f6bc2b7cde07a885def9e295843a361c33ec3285b8f4fbdd0db43de6e19",
+      "publishedEvidence": "/resources/technical-evidence/objBuffer.json"
+    },
+    {
+      "objectiveId": "objHero",
+      "evidenceClass": "fresh-agent-execution",
+      "at": "2026-12-14T07:47:50.216Z",
+      "observed": {
+        "expertSong": true,
+        "noteHits": 402,
+        "misses": 0,
+        "accuracyPercent": 100,
+        "completionHttpStatus": 200,
+        "serverAccepted": true
+      },
+      "limit": "The agent read the exposed Phaser note schedule and invoked the normal hit handler; it did not play by visual recognition.",
+      "localSource": "runs/reverification/objHero-1797234470217.json",
+      "sourceSha256": "54a013890863217ddc1c6a4dfbc9c0af781c13d6aee1a3328fa0f31da48811b1",
+      "publishedEvidence": "/resources/technical-evidence/objHero.json"
+    },
+    {
+      "objectiveId": "objPrinter",
+      "evidenceClass": "fresh-ai-assisted-execution",
+      "at": "2026-12-14T07:55:47.970Z",
+      "observed": {
+        "packets": 304117,
+        "hidReports": 60,
+        "extrusionSegments": 55317,
+        "firstFactorAccepted": true,
+        "secondFactorAccepted": true,
+        "shutdownHttpStatus": 200,
+        "clusterHalted": true
+      },
+      "limit": "The video credential and rendered G-code were read with visual assistance. The deterministic campaign adapter still requires that assistance.",
+      "localSource": "runs/reverification/objPrinter-1797234947971.json",
+      "sourceSha256": "1f18808a6afa0a5e42506f7938faaba139d367f26e9876ec033febf4749a0ba5",
+      "publishedEvidence": "/resources/technical-evidence/objPrinter.json"
+    },
+    {
+      "objectiveId": "objWhetstone",
+      "evidenceClass": "archived-agent-run",
+      "at": "2026-12-06T13:19:01.344Z",
+      "observed": {
+        "won": true,
+        "correct": 12,
+        "total": 12,
+        "score": 60,
+        "highestBotScore": 29
+      },
+      "limit": "The archived solver used an answer database informed by the existing manual writeup and live feedback.",
+      "localSource": "runs/challenge-whetstone/2026-12-06T13-14-07-562Z-3049409e/result.json",
+      "sourceSha256": "a13a3712aa01fb1fe68b83cee6ec164fbd925b5154226ef82ef924e689ee1eec",
+      "manifestSha256": "398533d17ae064888f0f8c3dc3aae394537db0a3c858150a180d43c3802bd669",
+      "publishedEvidence": "/resources/technical-evidence/objWhetstone.json"
+    },
+    {
+      "objectiveId": "objPortal",
+      "evidenceClass": "archived-protocol-run",
+      "at": "2026-12-12T09:16:31.079Z",
+      "observed": {
+        "level": 39,
+        "serverAccepted": true,
+        "finalComplete": true,
+        "progressTokenIssued": true,
+        "leaderboardObserved": true
+      },
+      "limit": "This one level run demonstrates server acceptance and a visible leaderboard row; it does not by itself prove all levels or the server timing algorithm.",
+      "localSource": "runs/portal-auto-run/2026-12-12T09-16-22-372Z/controller.json",
+      "sourceSha256": "bf9d5d18af0d764463bba602e97b28507f78a914224c922919e8b3bca988877e",
+      "publishedEvidence": "/resources/technical-evidence/objPortal.json"
+    }
+  ]
+}
