@@ -9,6 +9,7 @@ theme = 'blowfish'
 
 [params]
   mainSections = ["articles"]
+  images = ["/images/pyramid-exterior.png"]
   colorScheme = "pyramid"
   defaultAppearance = "light"
   autoSwitchAppearance = false

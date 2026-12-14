@@ -21,6 +21,16 @@ for (const file of files) {
   if (canonical?.startsWith('https://example.org/')) problems.push(`${pageUrl}: placeholder canonical URL`);
   if (!allowLocal && canonical && /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(canonical))
     problems.push(`${pageUrl}: local preview URL in production build`);
+  if (pageUrl === '/') {
+    for (const property of ['og:image', 'twitter:image']) {
+      const value = property === 'og:image'
+        ? /<meta property="og:image" content="([^"]+)"/.exec(html)?.[1]
+        : /<meta name="twitter:image" content="([^"]+)"/.exec(html)?.[1];
+      if (!value) problems.push(`/: missing ${property}`);
+      else if (!fs.existsSync(path.join(root, new URL(value).pathname.slice(1))))
+        problems.push(`/: ${property} points to a missing image`);
+    }
+  }
   for (const image of html.matchAll(/<img\b[^>]*>/gs)) {
     if (!/\balt\s*=/.test(image[0])) problems.push(`${pageUrl}: image without alt text`);
   }
