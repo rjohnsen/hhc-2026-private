@@ -1,0 +1,14 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
+const lifecycle=require('./objective-lifecycle.cjs');
+const {ChallengeAdapterRegistry}=require('./challenge-adapters.cjs');
+const campaign=require('./ctf-campaign.cjs');
+const temp=()=>fs.mkdtemp(path.join(os.tmpdir(),'hhc-ctf-campaign-'));
+const snapshot=()=>({mode:'ctf',selected:null,objectives:[{id:'objOrientation',title:'Orientation',completed:true,available:true},{id:'objPortal',title:'Holiday Portal',completed:true,available:true},{id:'objHero',title:'Holiday Hack Hero',completed:false,available:true}]});
+const adapter=(id,objectiveId)=>({id,objectiveIds:[objectiveId],discover:async()=>({status:'found',surface:'fixture'}),execute:async()=>({status:'won'}),verifyTechnicalCompletion:async()=>({verified:true}),verifyObjectiveCompletion:async()=>({verificationKind:'ctf-badge',objectiveVerified:true})});
+
+test('status imports completed badge objectives without solving them',async()=>{const root=await temp(),provider={inspect:async()=>snapshot()},registry=new ChallengeAdapterRegistry([adapter('portal','objPortal')]);const result=await campaign.status(null,root,{provider,adapterRegistry:registry});assert.equal(result.completed,2);assert.equal(result.next.id,'objHero');assert.equal((await lifecycle.load(root,'objPortal')).state,'verified_complete');assert.equal((await lifecycle.load(root,'objOrientation')).state,'verified_complete');});
+test('imported completion records inference provenance and no gameplay marker',async()=>{const root=await temp(),objective=snapshot().objectives[1];await campaign.importCompleted(root,objective,{adapterId:'portal'});const text=await fs.readFile(lifecycle.fileFor(root,'objPortal'),'utf8');assert.match(text,/final completion implies prior technical completion/);assert.equal(/token|cookie|credential/i.test(text),false);});
+test('resume requests research for first visible objective without adapter',async()=>{const root=await temp(),provider={inspect:async()=>snapshot()},registry=new ChallengeAdapterRegistry([adapter('portal','objPortal')]);const result=await campaign.resume(null,root,{provider,adapterRegistry:registry});assert.equal(result.status,'research-required');assert.equal(result.objectiveId,'objHero');});
+test('explicit completed objective never executes adapter',async()=>{const root=await temp();let executions=0;const configured=adapter('portal','objPortal');configured.execute=async()=>{executions++;return {status:'won'};};const result=await campaign.runOne(null,root,'objPortal',{provider:{inspect:async()=>snapshot()},adapterRegistry:new ChallengeAdapterRegistry([configured])});assert.equal(result.status,'already-complete');assert.equal(executions,0);});
+

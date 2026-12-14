@@ -41,5 +41,6 @@ The current theme submodule declares compatibility with Hugo 0.166–0.169 exten
 - `content/field-guide/` holds the game story, map, translation journal, items and achievements.
 - `static/images/`, `static/characters/` and `static/resources/` contain the published visual and supporting artefacts.
 - `static/resources/agent-objective-evidence.json` is a compact, derived ledger of 14 objective lifecycle records from the separate `HHC2026` agent repository. Regenerate it locally with `node scripts/derive-agent-evidence.mjs ../HHC2026` if both repositories are available. Its `badge_import` entries do not establish an independently executed solution.
+- `content/methodology/agent-source.md` explains the selected agent source and offline tests published under `static/resources/agent/`.
 
 The report source is the reviewable artefact. Hugo's generated `public/`, `dist/` and cache files are ignored by Git.

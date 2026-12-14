@@ -37,6 +37,8 @@ The return arrow is as important as the success path: an attractive explanation 
 
 The Codex project contains a browser session layer, world and objective records, CTF-mode discovery, challenge-specific adapters and verification methods. Adapters distinguish *technical completion* from *objective completion*. For Holiday Portal they also distinguish server-accepted progress from leaderboard registration. The portal adapter itself still reports that unattended campaign execution needs a specialist toolchain; the separate portal scripts and observed runs should therefore not be described as one fully autonomous campaign command.
 
+**Model boundary.** Daybreak Blue was used by the analyst in ChatGPT and Codex to investigate, write code and challenge explanations. The CTF campaign runner itself is deterministic Node.js and makes no Daybreak Blue call while it runs. A separate, opt-in Godot inspector can ask a local Ollama model to propose browser experiments; it records that suggestion as `executed: false`. A model proposal becomes evidence only after a tool or human performs the experiment and checks the result. The current implementation is therefore an AI-assisted investigation and toolchain, with specific automated challenge runs, rather than a continuously model-driven autonomous campaign.
+
 The working repository contains **14 objective lifecycle records** marked `verified_complete`. All 14 use an observed CTF badge class as objective-completion evidence. **Eight also record a distinct technical result; six explicitly import completion from an authoritative badge observation.** The [derived evidence ledger](/resources/agent-objective-evidence.json) lists each record's evidence class, recorded method and SHA-256 digest of its source JSON. The source records remain in the agent repository. A lifecycle label alone does not show that an agent discovered or executed the solution. I therefore separate four claims that are easy to conflate:
 
 1. **Proposed method:** a hypothesis, source analysis or plan, labelled as such.
@@ -57,6 +59,20 @@ Where only the last row is available, the report claims completion but does not 
 | [DTMF](/articles/dtmf/) | ChatGPT proposed an eight-digit reading; I compared it with the frequency pairs. | Spectrogram inspection supported the digits and the badge accepted the sequence. | The model accelerated analysis; acoustic evidence and acceptance supplied the check. |
 
 The ledger's six `badge_import` records are **Buffer Overflow, Holiday Hack Hero, Holiday Hack Orientation, Holiday Portal, 3D Printer and CLI Whetstone**. Their writeups may contain substantial manual or AI-assisted investigations, but the imported lifecycle files do not prove that the campaign adapter performed those investigations. This boundary is central to any claim about autonomous coverage.
+
+## Reviewable agent source
+
+The [agent source appendix](/methodology/agent-source/) preserves nine modules and tests from agent repository commit `fe569247e3d9`. The files are an inspection sample; they depend on other project modules and are not a standalone distribution.
+
+| Source | What a reviewer can inspect |
+| --- | --- |
+| [Browser session](/resources/agent/browser-session.cjs) | Borrowed Chrome connection and tab selection without ownership of the user's browser. |
+| [Adapter registry](/resources/agent/challenge-adapters.cjs) | Per-challenge discovery, execution and separate technical and objective checks, including explicit specialist-required states. |
+| [CTF campaign](/resources/agent/ctf-campaign.cjs) | Badge synchronisation and import provenance; completed badge entries are not replayed as newly solved work. |
+| [Objective lifecycle](/resources/agent/objective-lifecycle.cjs) | Allowed state transitions, required evidence and rejection of sensitive evidence fields. |
+| [Godot inspector](/resources/agent/godot-inspector.cjs) | The optional local-model suggestion path and its `executed: false` boundary. |
+
+The associated [test files and TAP result](/methodology/agent-source/) cover these boundaries. On 14 December 2026, `node --test` passed **32 of 32** selected offline tests in the complete agent repository. The tests check code behaviour; they do not substitute for server acceptance, player badge state or a genuine independent solve.
 
 The most convincing AI contribution is a transparent improvement over a manual route. In [Holiday Portal](/articles/holiday-portal/), the manual account explains the spectral regulator and the nine-chamber expedition. The later investigation examined the completion protocol and constructed fast repeatable runs. The leaderboard capture is evidence of a recorded result, while the recovered client source explains only the client side of the protocol. Neither establishes the server's full timing rules.
 
