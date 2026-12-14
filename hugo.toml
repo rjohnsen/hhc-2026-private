@@ -10,6 +10,7 @@ theme = 'blowfish'
 [params]
   mainSections = ["articles"]
   images = ["/images/pyramid-exterior.png"]
+  copyright = "Report and analysis © { year } Roger Johnsen. Game artwork and narrative: SANS Holiday Hack Challenge 2026."
   colorScheme = "pyramid"
   defaultAppearance = "light"
   autoSwitchAppearance = false
