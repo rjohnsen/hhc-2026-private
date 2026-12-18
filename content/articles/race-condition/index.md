@@ -568,7 +568,7 @@ By modifying the metadata between the initial validation and the subsequent decr
 
 The following sequence diagram illustrates the reconstructed execution flow.
 
-```mermaid
+{{< mermaid >}}
 sequenceDiagram
     participant S as Shell
     participant D as Decryptor
@@ -590,7 +590,7 @@ sequenceDiagram
     D->>D: Decrypt file5.enc
     D-->>S: snowcap
     D->>M: Remove metadata file
-```
+{{< /mermaid >}}
 
 The diagram represents a behavioural reconstruction based on the observed evidence. It is not a source-code-level representation of the executable.
 
