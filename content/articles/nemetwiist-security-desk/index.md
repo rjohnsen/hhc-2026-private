@@ -1,4 +1,4 @@
-+++
+﻿+++
 title = 'Nemetwiist: Security Desk'
 subtitle = 'Bonus objective · no points'
 date = 2026-12-20T09:47:40+01:00
@@ -611,6 +611,8 @@ Reconstructed timeline (UTC, 12 December 2026):
 How each answer was verified: every value is derived from a command that can be re-run on the original files (shown in each step). The two numbers most likely to be mis-read, the DLL time zone and the DLL size mapping, are cross-checked against two independent sources (Sysmon timestamps in UTC, and the size pattern of the probes versus the payload). The CVE is cross-checked against several independent vendor write-ups plus the server's own build number and configuration.
 
 **Live validation.** All five fields returned ‘Confirmed.’ The page then said ‘Case closed. Completion recorded at the North Pole’, and the game showed `objNemetwiistSoc_completed`. The objective had been completed previously on this account, so this is a technical replay rather than evidence of first discovery.
+
+![All five Security Desk answers confirmed by the live case](/images/nemetwiist-soc-completed.png)
 
 ## NPC closing words
 
