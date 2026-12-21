@@ -62,15 +62,15 @@ The lifecycle ledger's six `badge_import` records are **Buffer Overflow, Holiday
 
 ## Reviewable agent source
 
-The [agent source appendix](/methodology/agent-source/) preserves nine modules and tests from agent repository commit `fe569247e3d9`. The files are an inspection sample; they depend on other project modules and are not a standalone distribution.
+The [agent source appendix](/methodology/agent-source/) identifies the modules and tests used for the campaign. All executable agent code lives in the separate `HHC2026` repository. A public repository link is pending; this report does not present stale source snapshots as the current agent.
 
 | Source | What a reviewer can inspect |
 | --- | --- |
-| [Browser session](/resources/agent/browser-session.cjs) | Borrowed Chrome connection and tab selection without ownership of the user's browser. |
-| [Adapter registry](/resources/agent/challenge-adapters.cjs) | Per-challenge discovery, execution and separate technical and objective checks, including explicit specialist-required states. |
-| [CTF campaign](/resources/agent/ctf-campaign.cjs) | Badge synchronisation and import provenance; completed badge entries are not replayed as newly solved work. |
-| [Objective lifecycle](/resources/agent/objective-lifecycle.cjs) | Allowed state transitions, required evidence and rejection of sensitive evidence fields. |
-| [Godot inspector](/resources/agent/godot-inspector.cjs) | The optional local-model suggestion path and its `executed: false` boundary. |
+| `Browser session` | Borrowed Chrome connection and tab selection without ownership of the user's browser. |
+| `Adapter registry` | Per-challenge discovery, execution and separate technical and objective checks, including explicit specialist-required states. |
+| `CTF campaign` | Badge synchronisation and import provenance; completed badge entries are not replayed as newly solved work. |
+| `Objective lifecycle` | Allowed state transitions, required evidence and rejection of sensitive evidence fields. |
+| `Godot inspector` | The optional local-model suggestion path and its `executed: false` boundary. |
 
 The associated [test files and TAP result](/methodology/agent-source/) cover these boundaries. On 14 December 2026, `node --test` passed **32 of 32** selected offline tests in the complete agent repository. The tests check code behaviour; they do not substitute for server acceptance, player badge state or a genuine independent solve.
 

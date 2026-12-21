@@ -1,10 +1,10 @@
 +++
-title = 'Nemetwiist'
+title = 'NemetwIISt'
 subtitle = 'Bonus objective · no points'
 date = 2026-12-20T10:49:48+01:00
-draft = true
+draft = false
 description = 'Using the NemesIIS flaw to find and redeem the arcade coupon.'
-summary = 'A public NemesIIS proof of concept provided command execution in IIS. I used it to trace the coupon path, recover a candidate from the application files, and verify it in the storefront.'
+summary = 'Legacy ASP.NET path handling let a request execute in the IIS worker. A configuration-file coupon was then validated through the real storefront, while a forged arcade score was rejected.'
 tags = ['HHC2026']
 categories = ['Challenge']
 showTableOfContents = true
@@ -198,11 +198,13 @@ This gave me a candidate, `BLIZZARDVIP2026FK29Q7`. Since the file is named `rede
 
 ### Final result
 
+I repeated the coupon submission on 21 December 2026 as `reedphish` in an established Story Mode session. The live `POST /redeem` response returned `valid: true`, `discountPercent: 50` and `completed: true`; the game then displayed `objNemetwiist_completed`. This was a replay on an account that had previously finished the objective, not an independent first completion. The code came from the earlier manual write-up; the replay independently checked its current validity and the authoritative completion marker.
+
 I added the Shattered Ice-Orb TwIISt Peppermint Bark ($54) to the bag and applied `BLIZZARDVIP2026FK29Q7`. The storefront displayed “50% OFF UNLOCKED and completion recorded at the North Pole.” It showed a $27 discount and a $27 total. That successful response is the evidence that the recovered candidate was valid.
 
 ![Coupon successfully applied](/images/nemetwIISt-5.png)
 
-I did not beat SantaSlayte; I submitted the recovered code through the storefront's `/redeem` flow.
+I did not beat SantaSlayte; I submitted the recovered code through the storefront's `/redeem` flow. A direct score of 100,000 sent to `/api/redeem` returned `flagged: true`, so the accepted coupon response cannot be explained by a forged arcade score. The example configuration is a weak place to keep a live coupon: its filename suggests a template, yet the turnstile accepted its value. The stronger control would be to keep redeemable codes in a protected store and never ship live values in deployment examples.
 
 ## NPC closing words
 
@@ -218,7 +220,7 @@ I did not beat SantaSlayte; I submitted the recovered code through the storefron
 
 **Finding and impact.** The challenge's legacy ASP.NET request handling allowed remote code execution in the IIS worker process. The POC confirmed execution, and commands in that worker context exposed application files, including a coupon candidate that the storefront accepted. In a comparable deployment, code execution in a web worker could expose application data and reach services available to that worker.
 
-**Recommendation.** Set an explicit secure `httpRuntime targetFramework` of 4.6.2 or later, as the challenge configuration identifies this as the setting that changes the vulnerable legacy path handling. In staging, rerun the NemesIIS POC and verify that it cannot execute attacker-controlled input or return its marker.
+**Recommendation.** Apply the vendor fix for CVE-2026-142748, set `httpRuntime targetFramework` to 4.6.2 or later, remove live coupons from application examples, and rotate any codes readable by the IIS worker. In staging, replay a harmless marker request and confirm there is no code execution or new `App_Web_*.dll`. Microsoft's [mitigation guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) also calls for disabling legacy path handling.
 
 **Limit.** This evidence comes from one intentionally vulnerable challenge instance. It does not establish the configuration, privileges, or reachable services of any production system. The example configuration contained placeholder flag and challenge-hash values; I did not recover or validate those values.
 

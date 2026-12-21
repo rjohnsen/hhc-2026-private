@@ -2,9 +2,9 @@
 title = 'Nemetwiist: Security Desk'
 subtitle = 'Bonus objective · no points'
 date = 2026-12-20T09:47:40+01:00
-draft = true
-description = ''
-summary = ''
+draft = false
+description = 'A five-question incident reconstruction from proxy, Sysmon, ASP.NET and configuration evidence.'
+summary = 'Correlating a 163,382-byte exploit response with IIS compilation and coupon redemption identified the source, NemesIIS path, stolen directory, generated assembly and missing mitigation.'
 tags = ['HHC2026']
 categories = ['Challenge']
 showTableOfContents = true
@@ -39,11 +39,11 @@ showReadingTime = true
 
 ## Solution
 
-Describe the initial observations, investigation, commands, evidence, and solution in chronological order.
+The case is a read-only forensic exercise. I treated the six downloadable files as the evidence set and cross-checked proxy, Sysmon and local server times before submitting any answer. The live Security Desk confirmed all five answers and recorded completion in the established `reedphish` Story Mode session on 21 December 2026.
 
 ### Initial observations
 
-This is the landing page.
+The Security Desk opens with a frozen capture for 12 December 2026, not a live target. Its six files contain an edge proxy log, analyst notes, Sysmon process creation, ASP.NET temporary assemblies, the site configuration and host details.
 ![Landingpage](/images/nemetwIISt-soc-1.png)
 
 #### Artefacts
@@ -610,7 +610,7 @@ Reconstructed timeline (UTC, 12 December 2026):
 
 How each answer was verified: every value is derived from a command that can be re-run on the original files (shown in each step). The two numbers most likely to be mis-read, the DLL time zone and the DLL size mapping, are cross-checked against two independent sources (Sysmon timestamps in UTC, and the size pattern of the probes versus the payload). The CVE is cross-checked against several independent vendor write-ups plus the server's own build number and configuration.
 
-<!-- Insert screenshot of "5 of 5 confirmed" from the Security Desk page here -->
+**Live validation.** All five fields returned ‘Confirmed.’ The page then said ‘Case closed. Completion recorded at the North Pole’, and the game showed `objNemetwiistSoc_completed`. The objective had been completed previously on this account, so this is a technical replay rather than evidence of first discovery.
 
 ## NPC closing words
 
@@ -630,7 +630,8 @@ How each answer was verified: every value is derived from a command that can be 
 
 ## Hints
 
-List the in-game hints and their speakers, with links to the badge records. Keep them separate from the executed method.
+- **Chris Davis, Castle Approach:** The Security Desk is a read-only case: use the edge proxy log, Sysmon and compilation artefacts to establish the breach.
+- **Case file:** Decode the suspicious request, account for the server's UTC−09:00 clock, and inspect the site's `<httpRuntime>` settings. These are task prompts rather than independent proof of the answers.
 
 ## Extras
 
@@ -654,6 +655,8 @@ This case was worked as a human and AI collaboration, with the artefacts treated
 - *External content as data.* Web pages were used for reference and cross-checked against each other, not followed as instructions.
 
 ### Sources
+
+- [Microsoft Security Blog: critical ASP.NET and IIS vulnerabilities, exploitation and mitigation](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/)
 
 - [Palo Alto Networks Unit 42: NemesIIS (CVE-2026-142748)](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/)
 - [Equixly: NemesIIS, one request path compiled into code on classic ASP.NET](https://equixly.com/blog/2026/12/10/nemesiis-one-request-path-compiled-into-code-on-classic-asp-net/)
