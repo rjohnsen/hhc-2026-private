@@ -1,5 +1,5 @@
 ﻿+++
-title = 'Nemetwiist: Security Desk'
+title = 'NemetwIISt: Security Desk'
 subtitle = 'Bonus objective · no points'
 date = 2026-12-20T09:47:40+01:00
 draft = false
@@ -44,115 +44,23 @@ The case is a read-only forensic exercise. I treated the six downloadable files 
 ### Initial observations
 
 The Security Desk opens with a frozen capture for 12 December 2026, not a live target. Its six files contain an edge proxy log, analyst notes, Sysmon process creation, ASP.NET temporary assemblies, the site configuration and host details.
-![Landingpage](/images/nemetwIISt-soc-1.png)
 
-#### Artefacts
+![NemetwIISt Security Desk case overview](/images/nemetwIISt-soc-1.png)
 
-At our disposal are several artefacts for us to use in the investigation. 
+#### Evidence set
 
-##### edge-access.log.txt
+I downloaded the six files before analysing the case. The proxy and Sysmon timestamps are UTC; the ASP.NET assembly listing uses the server's Alaska local time (UTC−09:00). Keeping that distinction visible prevents the later benign compilation from being mistaken for the archive theft.
 
-The access log (`edge-access.log.txt`) from the reverse proxy in front of the store, one full day. Every request, the real client address, and the raw request line exactly as it arrived. Combined log format, UTC, approx. 3,500 lines. Originally available [here](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/edge-access.log.txt).
+| File | Why it matters |
+| --- | --- |
+| [Edge access log](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/edge-access.log.txt) | Original client addresses, raw request paths, response status and byte counts. |
+| [Analyst notes](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/case-notes.txt) | Collection context and initial hypotheses; useful leads, not independent proof. |
+| [Sysmon process creation](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/process-creation.csv) | UTC process tree linking `w3wp.exe` to the Visual Basic compiler. |
+| [ASP.NET temporary assemblies](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/aspnet-temp-files.txt) | Local creation times and names of compiled `App_Web_*.dll` files. |
+| [Site configuration](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/web.config.txt) | The effective `<httpRuntime>` declaration and request routing. |
+| [Host summary](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/host-summary.txt) | Operating system, time zone and `System.Web` version. |
 
-Snippet:
-
-```csv
-192.0.2.10 - - [12/Dec/2026:00:00:18 +0000] "HEAD / HTTP/1.1" 200 0 "-" "Mozilla/5.0 (compatible; UptimeElf/2.3)"
-203.0.113.21 - - [12/Dec/2026:00:00:26 +0000] "GET / HTTP/1.1" 200 25115 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:26 +0000] "GET /assets/site.css HTTP/1.1" 200 31769 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:26 +0000] "GET /assets/store.css HTTP/1.1" 200 24655 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:26 +0000] "GET /assets/store.js HTTP/1.1" 200 48329 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:27 +0000] "GET /assets/images/hero.png HTTP/1.1" 200 1946205 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:27 +0000] "GET /api/config HTTP/1.1" 200 104 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:27 +0000] "GET /api/auth/me HTTP/1.1" 200 40 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:32 +0000] "GET /assets/images/candy-grid.png HTTP/1.1" 200 2026079 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:32 +0000] "GET /assets/images/gifts-a-grid.png HTTP/1.1" 200 2100086 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:00:32 +0000] "GET /assets/images/gifts-b-grid.png HTTP/1.1" 200 2352157 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:01:03 +0000] "GET /api/products/swirl-macarons/reviews HTTP/1.1" 200 371 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-203.0.113.21 - - [12/Dec/2026:00:01:14 +0000] "GET /api/products/reindeer-earmuffs/reviews HTTP/1.1" 200 806 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
-198.51.100.246 - - [12/Dec/2026:00:04:19 +0000] "GET / HTTP/1.1" 200 25115 "https://www.google.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
-198.51.100.246 - - [12/Dec/2026:00:04:19 +0000] "GET /assets/site.css HTTP/1.1" 304 0 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
-198.51.100.246 - - [12/Dec/2026:00:04:19 +0000] "GET /assets/store.css HTTP/1.1" 304 0 "https://shop.twiist-candy.example/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
-...
-```
-
-##### case-notes.txt
-
-The analyst's handover notes: what was collected, what looked wrong, and where they stopped. The case note is originally available [here](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/case-notes.txt).
-
-```markdown
-CASE TW-1212  -  handover notes, night shift
-==========================================
-
-How it came in
-  Customer care flagged an order for a NOVA-27 Rocket Sleigh paid at half price with a
-  coupon nobody remembers issuing. Nobody has beaten the arcade record, so nobody should
-  have a coupon. Somebody got into the coupon archive.
-
-What I collected (all from TWIIST-WEB01)
-  edge-access.log.txt     The reverse proxy's access log for 12 Dec, combined format, UTC.
-                          IIS's own log is no use for source addresses: behind the proxy,
-                          every request arrives from the proxy.
-  process-creation.csv    Sysmon process-creation events for the same day. UtcTime is UTC.
-  aspnet-temp-files.txt   The compiled page assemblies in the ASP.NET temp folder.
-                          Careful: PowerShell printed those times in SERVER LOCAL time.
-  web.config.txt          The site's web.config as it was that night.
-  host-summary.txt        Time zone, OS, and the System.Web build on the box.
-
-Where I got to
-  - The store only has one ASP.NET page of its own (order-archive.aspx). Every other
-    compile in that temp folder needs explaining.
-  - Something in the proxy log is asking for a path under C:\Windows. That should
-    never work. Some of those requests came back 200.
-  - Vendor guidance, as I read it: the flaw is in legacy request-path handling. Patch
-    System.Web, or at the very least opt the site in to 4.6.2-or-later runtime
-    behaviour in web.config. I have not checked whether ours does.
-
-Shift's over. I start at the Tooth Fairy's SOC on Monday. Good luck.
-```
-
-#### process-creation.csv
-
-Every process started on the web server that day (process-creation.csv), Sysmon, with its command line and the process that launched it. Originally available [here](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/process-creation.csv).
-
-Snippet:
-
-```csv
-UtcTime,EventID,Computer,User,ProcessId,Image,CommandLine,ParentProcessId,ParentImage
-2026-12-12 00:06:24.197,1,TWIIST-WEB01,NT AUTHORITY\SYSTEM,1488,C:\Windows\System32\svchost.exe,C:\Windows\System32\svchost.exe -k netsvcs -p -s Schedule,664,C:\Windows\System32\services.exe
-2026-12-12 00:06:24.697,1,TWIIST-WEB01,NT AUTHORITY\SYSTEM,3636,C:\Windows\System32\usoclient.exe,C:\Windows\system32\usoclient.exe StartScan,1488,C:\Windows\System32\svchost.exe
-2026-12-12 00:06:26.197,1,TWIIST-WEB01,NT AUTHORITY\SYSTEM,2100,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Ops\rotate-logs.ps1,1488,C:\Windows\System32\svchost.exe
-2026-12-12 00:06:26.297,1,TWIIST-WEB01,NT AUTHORITY\SYSTEM,2924,C:\Windows\System32\conhost.exe,\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1,2100,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
-2026-12-12 01:00:08.928,1,TWIIST-WEB01,NT AUTHORITY\SYSTEM,8708,C:\Windows\System32\svchost.exe,C:\Windows\System32\svchost.exe -k netsvcs -p -s Schedule,664,C:\Windows\System32\services.exe
-2026-12-12 01:00:09.328,1,TWIIST-WEB01,NT AUTHORITY\SYSTEM,6368,C:\Windows\System32\taskhostw.exe,taskhostw.exe,8708,C:\Windows\System32\svchost.exe
-2026-12-12 01:17:42.992,1,TWIIST-WEB01,IIS APPPOOL\DefaultAppPool,2568,C:\Windows\Microsoft.NET\Framework64\v4.0.30319\vbc.exe,"""C:\Windows\Microsoft.NET\Framework64\v4.0.30319\vbc.exe"" /noconfig @""C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Temporary ASP.NET Files\root\e22c2559\92c7e946\1sdazwy9.cmdline""",4812,C:\Windows\System32\inetsrv\w3wp.exe
-2026-12-12 01:17:43.279,1,TWIIST-WEB01,IIS APPPOOL\DefaultAppPool,7708,C:\Windows\Microsoft.NET\Framework64\v4.0.30319\cvtres.exe,"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\cvtres.exe /NOLOGO /READONLY /MACHINE:IX86 ""/OUT:C:\Windows\TEMP\RESFEBA.tmp"" ""C:\Windows\TEMP\vbc5731.tmp""",2568,C:\Windows\Microsoft.NET\Framework64\v4.0.30319\vbc.exe
-...
-```
-
-#### web.config.txt
-
-The store site's configuration file, copied as it stood on the night. IIS / ASP.NET site config. Originally available [here](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/web.config.txt). 
-
-#### ASPNET Temp Files
-
-The page assemblies IIS has compiled, listed from the ASP.NET temporary folder with their creation times. PowerShell listing, server local time. Originally available [here](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/aspnet-temp-files.txt).
-
-```text
-PS C:\> Get-ChildItem "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Temporary ASP.NET Files\root\e22c2559\92c7e946" -Filter App_Web_*.dll | Sort-Object CreationTime | Format-Table CreationTime, Length, Name -AutoSize
-
-CreationTime           Length Name
-------------           ------ ----
-12/11/2026 11:14:07 AM   6656 App_Web_tszj68jv.dll
-12/11/2026 4:17:43 PM    5632 App_Web_1sdazwy9.dll
-12/11/2026 6:41:08 PM    5632 App_Web_hzcxva3p.dll
-12/11/2026 6:41:54 PM    6144 App_Web_fch36zk3.dll
-12/12/2026 3:41:54 AM    6656 App_Web_76bbz18h.dll
-```
-
-#### host-summary.txt
-
-The basics about the server: operating system, time zone, and the build of the ASP.NET runtime it was running. Command output. Originally available [here](https://nemetwiist-soc.2026.holidayhackchallenge.com/soc/evidence/host-summary.txt).
+The questions below cite line numbers in these downloadable originals and show the commands used to test each conclusion.
 
 ### Investigation
 
@@ -401,7 +309,7 @@ Every row of the first-step table is explained by that mechanism: the cookieless
 
 | Evidence in the case files | What it shows |
 |---|---|
-| `host-summary.txt`: `System.Web.dll` ProductVersion `4.8.9344.0`, Windows Server 2022 | Vendor trackers list `4.8.9366.0` as the fixed build for this branch, so this server is **older than the fix**. (Build mapping comes from third-party tables: confirm against Microsoft's update guide.) |
+| `host-summary.txt`: `System.Web.dll` ProductVersion `4.8.9344.0`, Windows Server 2022 | Records the installed runtime for comparison with the applicable security update. The successful exploit and compile events establish exposure in this case; verify patch status against the installed KB rather than a version string alone. |
 | `web.config.txt`: `<httpRuntime>` has no `targetFramework` | Legacy path handling applies below 4.6.2 or when no target is declared, which is the precondition the researchers describe (see the last question) |
 | Incident date 12 December | Four days after the fix shipped, inside the window when mass exploitation was reported |
 | Sysmon: `w3wp.exe` to `vbc.exe` to `cvtres.exe` | Matches the compile-and-load step of the chain |
@@ -571,7 +479,7 @@ In ASP.NET, the `targetFramework` attribute of `<httpRuntime>` tells the runtime
 <httpRuntime targetFramework="4.8" maxRequestLength="8192" />
 ```
 
-The config above only has `maxRequestLength` and `requestPathInvalidCharacters`. The attribute is missing, so the site runs with the legacy behaviour.
+The captured configuration has `maxRequestLength` and `requestPathInvalidCharacters`, but no `targetFramework`. The example with `targetFramework="4.8"` above shows the proposed mitigation, not the configuration found on the server.
 
 ##### Step 3: Be careful about the other suspicious setting
 
@@ -590,7 +498,7 @@ All five answers, with the evidence each one rests on:
 | # | Question | Answer | Artefact and line | Main evidence |
 |---|---|---|---|---|
 | 1 | Who took it? | `203.0.113.77` | `edge-access.log.txt` line 631 (also 632-669) | Only client with a 200 and 163,382 bytes on an exploit request, then 37 `POST /redeem` and an order |
-| 2 | How did they get in? | `CVE-2026-142748` | `edge-access.log.txt` lines 179-181, 628-631 and others (payload marker); `host-summary.txt` line 10; `web.config.txt` line 5; external research for the CVE number | `/(X(A))/` cookieless path, VB code injection, `w3wp.exe` to `vbc.exe`, marker string "NemesIIS", System.Web 4.8.9344.0 below the fixed build |
+| 2 | How did they get in? | `CVE-2026-142748` | `edge-access.log.txt` lines 179-181, 628-631 and others (payload marker); `host-summary.txt` line 10; `web.config.txt` line 5; external research for the CVE number | `/(X(A))/` cookieless path, VB code injection, `w3wp.exe` to `vbc.exe`, marker string "NemesIIS", and a successful compile response |
 | 3 | What did they read? | `C:\ProgramData\TwIISt` | `edge-access.log.txt` line 631 | Decoded `Replace("C:.ProgramData.TwIISt",".",ChrW(92))` with `GetFiles(...,"*",AllDirectories)` |
 | 4 | What did it leave behind? | `App_Web_fch36zk3.dll` | `aspnet-temp-files.txt` line 8; `host-summary.txt` line 7; `process-creation.csv` line 15; `edge-access.log.txt` line 631 | 18:41:54 local (UTC-9) is 03:41:54 UTC, matching `vbc.exe` at 03:41:53.993 and the 03:41:55 response |
 | 5 | What would have stopped it? | `targetFramework` | `web.config.txt` line 5; `case-notes.txt` lines 24-26 | `<httpRuntime>` lacks it, so legacy path handling stays on |
@@ -624,11 +532,11 @@ How each answer was verified: every value is derived from a command that can be 
 
 ## Customer assessment
 
-**Finding and impact.** On 12 December 2026 an unauthenticated attacker at `203.0.113.77` exploited CVE-2026-142748 (NemesIIS) on `TWIIST-WEB01`, a Windows Server 2022 web server running a System.Web build (`4.8.9344.0`) older than the fixed build, with an `<httpRuntime>` element that does not set `targetFramework`. One GET request made IIS compile and run attacker-supplied Visual Basic inside `w3wp.exe`, which read every file under `C:\ProgramData\TwIISt` and returned 163,382 bytes. About 80 seconds later the same address began 37 redemption attempts and placed an order, which is the half-price sleigh purchase that opened the case. The same weakness was also probed by `198.51.100.23` and scanned by `192.0.2.146`, so any unpatched, similarly configured server on the internet is a target for automated exploitation. In a comparable system the impact is theft of any data the web application identity can read, plus fraud against anything that data authorises, and code execution on the server itself.
+**Finding and impact.** On 12 December 2026, requests from `203.0.113.77` exploited CVE-2026-142748 (NemesIIS) on `TWIIST-WEB01`. The proxy request, `w3wp.exe` → `vbc.exe` process event and generated assembly align. The decoded payload reads files under `C:\ProgramData\TwIISt`; the response was 163,382 bytes. The same address then made 37 coupon-redemption requests and placed an order, consistent with the half-price purchase reported by customer care. Other addresses probed the same path. In a comparable deployment, this level of web-worker code execution could expose readable files and enable fraud using any recovered secrets.
 
-**Recommendation.** Install the 8 December 2026 .NET Framework update for the branch in use and confirm the build is at or above the fixed one, **and** set `targetFramework` to 4.6.2 or later (for example `4.8`) in `<httpRuntime>`. Add detection for `w3wp.exe` starting `vbc.exe` outside deployments and for request paths beginning `/(X(`. Move secrets (such as coupon data) outside any directory that the web application identity can read. Also invalidate and re-issue all coupons in the archive. Test that shows it works: on a staging copy, check that `(Get-Item ...\System.Web.dll).VersionInfo.ProductVersion` is at or above the fixed build, then send a benign marker-only request of the kind seen in this case and confirm it returns `404`, no `vbc.exe` is spawned under `w3wp.exe`, and no new `App_Web_*.dll` appears in the temporary folder.
+**Recommendation.** Install the applicable December 2026 .NET Framework security update, reboot the server, and verify the installed KB against Microsoft's advisory. Microsoft describes patching as the primary remedy; set `targetFramework` to 4.6.2 or later in `<httpRuntime>` as an additional mitigation. Alert on unexpected `w3wp.exe` → `vbc.exe` process trees and suspicious `/(X(` request paths. Keep coupon secrets in the separate redemption service so the web worker cannot read them, and revoke codes exposed by this incident. On a staging copy, replay a harmless marker request and confirm that no attacker-controlled marker, compiler process or new `App_Web_*.dll` appears. [Microsoft's guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) distinguishes patching from detection and calls for a full reboot.
 
-**Limit.** The proxy log has no response bodies, so the claim that the archive left the server is an inference from the code, the 163,382-byte size and the coupon activity that followed. The evidence has no packet capture, no file-write or network telemetry (only Sysmon process creation), and no application log of coupon redemption, so it cannot show which coupon codes were valid, whether machine keys or other secrets were taken, or whether any persistence was installed. An IP address identifies a connection, not a person (and the challenge addresses are documentation ranges). The fixed-build mapping used for the "unpatched" finding comes from third-party tracking tables and should be confirmed against Microsoft's update guide.
+**Limit.** The proxy log has no response bodies, so exfiltration is inferred from the decoded file-read code, response size and subsequent coupon activity. There is no packet capture, file-write telemetry or redemption application log to establish the exact files returned, which codes worked, whether other secrets were taken, or whether persistence was installed. An IP address identifies a connection, not a person; the challenge uses reserved documentation addresses. The successful exploit proves exposure in this capture, while patch compliance on another host requires checking its installed update.
 
 ## Hints
 
@@ -639,15 +547,15 @@ How each answer was verified: every value is derived from a command that can be 
 
 ### AI-assisted workflow
 
-This case was worked as a human and AI collaboration, with the artefacts treated as read-only evidence ("No exploiting on this one. You read.").
+This case was worked as a human and AI collaboration, with the artefacts treated as read-only evidence ("No exploiting on this one. You read."). The original analysis used ChatGPT Daybreak Blue under analyst direction; the later Codex replay submitted the five evidence-derived answers and checked the live completion. Neither AI role turns the frozen case into an independently discovered intrusion.
 
 | Stage | Human | AI |
 |---|---|---|
 | Framing | Chose the challenge, set the audience and the structure of the write-up, asked for each step to be explained and reproducible on Debian | Restated the task as five evidence questions |
 | Evidence handling | Supplied the six artefacts | Read the small files directly; the 786 KB proxy log was too large to read in one pass, so it was queried with `awk`, `grep` and Python (counts, unique paths, status and size filters) |
 | Analysis | Decided the order of work and the final wording | Proposed hypotheses, ran the commands, and decoded the payloads |
-| Research | Reviews the CVE finding | Searched for the decoded marker name, then cross-checked the CVE, the affected builds and the mitigation across several independent sources |
-| Validation | Reviews and owns the final answers | Re-checked the numbers quoted in the article against the files |
+| Research | Reviewed the CVE finding | Searched for the decoded marker name, then cross-checked the CVE, the affected builds and the mitigation across several independent sources |
+| Validation | Reviewed and owned the final answers | Re-checked the numbers quoted in the article against the files |
 
 **Failure handling and validation.**
 - *Wrong first hypothesis.* The busiest suspicious address (`192.0.2.146`) looked like the culprit. Switching from request counts to status code and response size showed it never got a `200`.

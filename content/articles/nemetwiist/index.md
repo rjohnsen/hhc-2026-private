@@ -41,29 +41,27 @@ showReadingTime = true
 
 ## Solution
 
+The initial investigation and shopping-cart screenshot are from my manual `rjohnsen` playthrough. On 21 December I used the established `reedphish` account for a separate, writeup-guided replay. I distinguish those observations below; a replay on an already completed account does not establish independent discovery.
+
 ### Initial observations
 
-After starting the instance, I opened the NemetwIISt storefront. The first screenshot shows the challenge instance being started. 
+The challenge launch led to a candy storefront advertising a 50% discount for beating the SantaSlayte arcade record.
 
-![Starting the challenge instance](/images/nemetwIISt-1.png)
+![Starting the NemetwIISt challenge instance](/images/nemetwIISt-1.png)
 
-The second shows the store's home page, including its promotional banner and the links to SantaSlayte. 
+![Storefront promotion and SantaSlayte link](/images/nemetwIISt-2.png)
 
-![Storefront promotion and arcade link](/images/nemetwIISt-2.png)
-
-The third shows the arcade page where the game is presented.
-
-![SantaSlayte arcade](/images/nemetwiist-3.png)
+![SantaSlayte arcade cabinet](/images/nemetwiist-3.png)
 
 The storefront said a score of 100,000 points would unlock the coupon; the displayed staff record was 99,999. Jared's comment about old ASP.NET suggested a second route. I followed that lead because the objective explicitly allowed finding another way to claim the coupon.
 
 ### Investigation
 
-#### Finding and running the NemesIIS POC
+#### Testing the legacy ASP.NET path
 
 I first tried to construct the NemesIIS request manually. IIS rejected my overlong URL with HTTP 400 stating `The length of the URL for this request exceeds the configured maxUrlLength value.`
 
-I then went pragmatic and used a public proof of concept I had found on GitHub: [luizviana/iis2shell](https://github.com/luizviana/iis2shell). The script I ran is [`iis2shell.py`](https://github.com/luizviana/iis2shell/blob/main/iis2shell.py). The repository describes it as a single Python script with no additional dependencies. Running it without `--cmd` starts an interactive prompt.
+I moved to a published proof of concept and checked its result against the live instance: [luizviana/iis2shell](https://github.com/luizviana/iis2shell). The script I ran is [`iis2shell.py`](https://github.com/luizviana/iis2shell/blob/main/iis2shell.py). The repository describes it as a single Python script with no additional dependencies. Running it without `--cmd` starts an interactive prompt.
 
 From Debian, in `/tmp/NemeTwiist/iis2shell`, I ran:
 
@@ -144,7 +142,7 @@ C:\app\api\server\coupon.txt
 C:\app\api\deploy\site\web.config
 ```
 
-The server file pointed me toward the promo archive:
+A server-side note pointed me towards the promo archive:
 
 ```cmd
 more C:\app\api\server\coupon.txt
@@ -179,9 +177,7 @@ C:\ProgramData\TwIISt\coupon-archive\node_x\data\misc\junk\tmp52\feed\__\archive
 C:\ProgramData\TwIISt\coupon-archive\stage\DO_NOT_DELETE\otfdr_dz89dc.lst
 ```
 
-The coupon candidates from these archive files did not validate.
-
-I then inspected the operations configuration file under `C:\app\api\ops`.
+The archive contained plausible codes, but none I tested was accepted. I therefore treated the note as a lead, not proof that the archive held the live code. I then inspected the operations configuration file under `C:\app\api\ops`.
 
 ```cmd
 type C:\app\api\ops\redeem.config.example.json
@@ -198,13 +194,13 @@ This gave me a candidate, `BLIZZARDVIP2026FK29Q7`. Since the file is named `rede
 
 ### Final result
 
-I repeated the coupon submission on 21 December 2026 as `reedphish` in an established Story Mode session. The live `POST /redeem` response returned `valid: true`, `discountPercent: 50` and `completed: true`; the game then displayed `objNemetwiist_completed`. This was a replay on an account that had previously finished the objective, not an independent first completion. The code came from the earlier manual write-up; the replay independently checked its current validity and the authoritative completion marker.
+In the manual `rjohnsen` run, I added the Shattered Ice-Orb TwIISt Peppermint Bark ($54) to the bag and applied `BLIZZARDVIP2026FK29Q7`. The storefront displayed “50% OFF UNLOCKED and completion recorded at the North Pole”, reducing the item to $27. The screenshot records that accepted storefront result.
 
-I added the Shattered Ice-Orb TwIISt Peppermint Bark ($54) to the bag and applied `BLIZZARDVIP2026FK29Q7`. The storefront displayed “50% OFF UNLOCKED and completion recorded at the North Pole.” It showed a $27 discount and a $27 total. That successful response is the evidence that the recovered candidate was valid.
+![Coupon accepted in the manual storefront run](/images/nemetwIISt-5.png)
 
-![Coupon successfully applied](/images/nemetwIISt-5.png)
+On 21 December 2026, the `reedphish` replay submitted the same code to the live `/redeem` route. Its response returned `valid: true`, `discountPercent: 50` and `completed: true`; the game showed `objNemetwiist_completed`. This confirmed that the documented code still worked, but the account had completed the objective before this replay.
 
-I did not beat SantaSlayte; I submitted the recovered code through the storefront's `/redeem` flow. A direct score of 100,000 sent to `/api/redeem` returned `flagged: true`, so the accepted coupon response cannot be explained by a forged arcade score. The example configuration is a weak place to keep a live coupon: its filename suggests a template, yet the turnstile accepted its value. The stronger control would be to keep redeemable codes in a protected store and never ship live values in deployment examples.
+I did not beat SantaSlayte. A direct 100,000-point submission to `/api/redeem` returned `flagged: true`, whereas the coupon route accepted the code. Those are different server checks. The security issue is that a code accepted by the turnstile was readable in an example configuration file within reach of the vulnerable IIS worker.
 
 ## NPC closing words
 
@@ -218,13 +214,12 @@ I did not beat SantaSlayte; I submitted the recovered code through the storefron
 
 ## Customer assessment
 
-**Finding and impact.** The challenge's legacy ASP.NET request handling allowed remote code execution in the IIS worker process. The POC confirmed execution, and commands in that worker context exposed application files, including a coupon candidate that the storefront accepted. In a comparable deployment, code execution in a web worker could expose application data and reach services available to that worker.
+**Finding and impact.** The NemesIIS request executed code in the IIS worker. That access exposed an example configuration containing a coupon which the separate redemption service accepted. The observed result is a 50% discount and recorded challenge completion. In a comparable deployment, worker-level code execution could disclose readable files and allow misuse of any secrets held there.
 
-**Recommendation.** Apply the vendor fix for CVE-2026-142748, set `httpRuntime targetFramework` to 4.6.2 or later, remove live coupons from application examples, and rotate any codes readable by the IIS worker. In staging, replay a harmless marker request and confirm there is no code execution or new `App_Web_*.dll`. Microsoft's [mitigation guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) also calls for disabling legacy path handling.
+**Recommendation.** Apply the .NET Framework security update for CVE-2026-142748, reboot the server and verify the installed update; Microsoft identifies patching as the primary remedy. Set `httpRuntime targetFramework` to 4.6.2 or later as an additional mitigation. Remove live coupons from deployment examples, rotate exposed codes, and keep redemption secrets behind a service identity the web worker cannot read. In staging, replay a harmless marker request and confirm that it produces neither code execution nor a new `App_Web_*.dll`. See [Microsoft's guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) and its [upgrade advice](https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359).
 
 **Limit.** This evidence comes from one intentionally vulnerable challenge instance. It does not establish the configuration, privileges, or reachable services of any production system. The example configuration contained placeholder flag and challenge-hash values; I did not recover or validate those values.
 
 ## Hints
 
 - **Jared Folkins, Castle Approach:** His dialogue points to the store's old ASP.NET stack. That in-game hint is quoted above. I did not capture a separate badge-record URL for this bonus objective.
-- **Discord community discussion:** Players connected NemesIIS exploitation with retrieving the coupon. This was community guidance, separate from the executed method above.
