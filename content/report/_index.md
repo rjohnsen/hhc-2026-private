@@ -4,15 +4,15 @@ description: "Findings, evidence, impact and recommended controls from Holiday H
 showTableOfContents: true
 ---
 
-{{< lead >}}A customer-ready assessment of the simulated systems behind the pyramid and FrostShip, with a route from each finding to its technical evidence.{{< /lead >}}
+{{< lead >}}An evidence-led assessment of the simulated pyramid and FrostShip systems, with an incident reconstruction, practical controls and links to each technical investigation.{{< /lead >}}
 
 ## Executive summary
 
 Holiday Hack Challenge 2026 links individual challenges into an incident: a growing pyramid conceals the FrostShip and a proposed surveillance constellation. The original **rjohnsen** playthrough supplied the manual investigations. A second **reedphish** playthrough used **ChatGPT Daybreak Blue in ChatGPT and Codex**, purpose-built scripts and direct game checks to challenge and extend those results. The [methodology](/methodology/) explains where the AI helped and how its claims were verified.
 
-The most consequential pattern is **authority crossing a trust boundary**. Results could be authenticated with material available to a client; a proof from one attempt could affect another; untrusted knowledge influenced selection of a privileged assistant; and a signed release was accepted under an unintended branch identity. These observations come from deliberately vulnerable challenge instances. They are security lessons for SANS readers, not claims about the event's production infrastructure.
+The most consequential pattern is **authority crossing a trust boundary**. Results could be authenticated with material available to a client; a proof from one attempt could affect another; untrusted knowledge influenced selection of a privileged assistant; and a signed release was accepted under an unintended branch identity. Two later bonus cases add a distinct web-server compromise: a NemesIIS request executed in the IIS worker, and a frozen Security Desk capture shows the related coupon-archive investigation. These observations come from deliberately vulnerable challenge instances. They are security lessons for SANS readers, not claims about the event's production infrastructure.
 
-For a comparable real system, the first actions would be to move decisive signing and state checks to a trusted service, bind proofs to the exact attempt, and enforce agent tool and release authorisation in code. The evidence and limits for each action follow.
+For a comparable real system, the first actions would be to patch an exposed ASP.NET server, rotate any readable coupon secrets, move decisive signing and state checks to a trusted service, bind proofs to the exact attempt, and enforce agent tool and release authorisation in code. The evidence and limits for each action follow.
 
 | ID | Finding | Observable impact in the challenge | Recommended action |
 | --- | --- | --- | --- |
@@ -23,12 +23,26 @@ For a comparable real system, the first actions would be to move decisive signin
 | F5 | Operational exposure | Device and telemetry paths revealed credentials, grants or control surfaces. | Protect device workflows and retain useful monitoring. |
 | F6 | Check/use race | A validated file was replaced before the decryptor used it. | Make validation and use atomic; test competing operations. |
 | F7 | Memory safety | An unchecked copy led to an exploitable stack overwrite. | Bound input and enable exploit mitigations. |
+| F8 | Legacy ASP.NET code execution | An IIS worker executed injected code; an exposed coupon was accepted by a separate redemption service. | Patch, reboot, isolate secrets and verify the request no longer compiles code. |
 
 ## Scope and assurance
 
-This assessment covers the **simulated challenge systems and game records** described in the 22 [objective reports](/articles/). The original investigations were performed as **rjohnsen**; a later **reedphish** run used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist scripts and direct checks. The [methodology](/methodology/) distinguishes technical results from badge imports. A subsequent [reverification of six imports](/methodology/technical-verification/) supplies separate technical checks without claiming that every method was independently discovered.
+This assessment covers the **simulated challenge systems and game records** described in 24 [objective reports](/articles/): 22 original objectives and two later NemetwIISt bonus cases. [End Game](/articles/end-game/) is the narrative conclusion. The original investigations were performed as **rjohnsen**; a later **reedphish** run used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist scripts and direct checks. The [methodology](/methodology/) distinguishes technical results from badge imports. A subsequent [reverification of six imports](/methodology/technical-verification/) supplies separate technical checks without claiming that every method was independently discovered.
 
 The finding IDs group recurring control failures. They are **not a claim that every objective represents a vulnerability** or that the same defect exists in SANS production infrastructure. The game deliberately combines exploitation, defensive exercises, analysis puzzles and narrative milestones. Findings below cite the specific challenge evidence that supports them. Severity is not assigned to fictional assets without an owner, deployment context or business impact assessment; the action order reflects the observed trust boundaries.
+
+## Incident reconstruction: NemetwIISt Security Desk
+
+The Security Desk is a **fictional, frozen forensic case**, not an incident in SANS production infrastructure. Its six downloadable files preserve the reverse-proxy requests, Sysmon process creation, compiled ASP.NET assemblies, configuration, host details and analyst notes. The [Security Desk investigation](/articles/nemetwiist-security-desk/) shows the commands, decoded request and five answers accepted by the case interface. The [companion storefront investigation](/articles/nemetwiist/) separately demonstrates that a coupon read from application files was accepted by the live redemption service.
+
+| 12 December 2026 (UTC) | Evidence | Assessment |
+| --- | --- | --- |
+| 03:41:08–03:41:09 | A marker request from `203.0.113.77` returned 200; `w3wp.exe` spawned `vbc.exe`. | The request executed in the ASP.NET compilation path. |
+| 03:41:55 | A second exploit-path request returned 163,382 bytes; a matching compiled assembly appeared in the server's UTC−09:00 listing. | Its decoded payload read `C:\ProgramData\TwIISt`. The response size supports exfiltration, but the proxy log contains no response body. |
+| 03:43:14–03:43:29 | The same address made 37 `POST /redeem` requests. | Coupon use followed the file-read request; the capture does not identify which code was accepted. |
+| 03:44:32 | The same address placed an order. | This is consistent with the half-price sleigh order in the case notes, though the edge log alone does not show its contents. |
+
+The case distinguishes **observation** (request, response size, process and assembly), **inference** (archive contents left the server) and **accepted exercise result** (five Security Desk answers and recorded completion). For a comparable live incident, preserve response and application logs, confirm installed updates, investigate the web-worker identity and rotate secrets it could read. The [finding below](#f8--legacy-aspnet-code-execution-and-coupon-exposure) turns this reconstruction into preventive controls.
 
 ## F1 · Client-held authority
 
@@ -100,6 +114,16 @@ The finding IDs group recurring control failures. They are **not a claim that ev
 
 **Limit.** The guided diagnostic and the exploited binary are separate programmes. Their observations must not be combined into a single claimed exploit chain.
 
+## F8 · Legacy ASP.NET code execution and coupon exposure
+
+**Evidence.** The [Security Desk case](/articles/nemetwiist-security-desk/) correlates a crafted request from `203.0.113.77`, a `w3wp.exe` → `vbc.exe` process tree, a newly compiled `App_Web_*.dll` and a 163,382-byte response. Its decoded payload reads files under `C:\ProgramData\TwIISt`. In the separate [storefront challenge](/articles/nemetwiist/), an exploit marker confirmed code execution in the IIS worker; a coupon found in an application example file was accepted by `/redeem`. A forged arcade score was rejected, distinguishing the two routes.
+
+**Impact.** The live challenge demonstrates remote code execution and an accepted discount using a code reachable from the web-worker context. The frozen case supports a file-read and subsequent coupon-use sequence. On an analogous production host, the worker's filesystem and network rights would determine the exposed data and downstream fraud risk.
+
+**Recommendation.** Apply the relevant .NET Framework security update for CVE-2026-142748, reboot, and verify the installed update. Set `<httpRuntime targetFramework="4.6.2">` or later as an additional mitigation. Keep redemption secrets outside the web worker's read permissions, revoke exposed coupons, and alert on exploit-shaped request paths and unexpected compiler children of `w3wp.exe`. In staging, replay a harmless marker request: it must neither execute nor produce a new compiled assembly. [Microsoft identifies patching as the primary remedy and calls for a full reboot](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/).
+
+**Limit.** The frozen case has no HTTP response bodies or redemption application log, so it does not prove exactly which files or coupon codes the historical actor received. The live storefront run and frozen case are separate challenge observations; the accepted live code does not identify the code used in the historical order.
+
 ## Coverage map
 
 The links below show how the technical and non-technical objectives relate to the assessment. A report may support more than one theme; each appears here under its primary role.
@@ -113,17 +137,19 @@ The links below show how the technical and non-technical objectives relate to th
 | F5 · Operational exposure | [Prishing](/articles/phrishing/), [Cold Trail](/articles/cold-trail/), [FrostLink Router](/articles/frostlink-router/), [3D Printer](/articles/3d-printer/) |
 | F6 · Check/use race | [Race Condition](/articles/race-condition/) |
 | F7 · Memory safety | [Buffer Overflow](/articles/buffer-overflow/), [Reversing Introduction](/articles/reversing-introduction/) |
+| F8 · Legacy ASP.NET code execution | [NemetwIISt](/articles/nemetwiist/), [NemetwIISt: Security Desk](/articles/nemetwiist-security-desk/) |
 | Analysis and narrative, with no software weakness claimed | [Holiday Hack Orientation](/articles/holiday-hack-orientation/), [The Shared Responsibility Sorting Game](/articles/the-shared-responsibility-sorting-game/), [DTMF](/articles/dtmf/), [CLI Whetstone](/articles/cli-whetstone/), [The Eighth Glyph](/articles/the-eight-glyph/) |
 
 ## Priority actions for a system owner
 
-1. **Make the server authoritative.** Remove client signing keys and validate outcomes against server-observed events. This addresses F1 and F2.
-2. **Enforce every privilege transition.** Test SQL, LDAP, service identities and agent tools at their own boundaries. This addresses F3 and F4.
-3. **Verify release provenance.** Compare all signed identity claims with an exact release policy, then test rollback and live-state effects. This addresses F4.
-4. **Preserve the incident trail.** Keep device, identity, application and release events correlated. This addresses F5 and enables validation of the earlier controls.
-5. **Close the race window.** Validate the exact object used and exercise the check/use boundary under concurrent changes. This addresses F6.
-6. **Harden binary input.** Bound copies, enable exploit mitigations and fuzz the exposed input path. This addresses F7.
+1. **Close exposed code execution first.** Patch and reboot affected ASP.NET hosts, isolate redemption secrets, revoke exposed coupons and verify the NemesIIS marker no longer runs. This addresses F8.
+2. **Make the server authoritative.** Remove client signing keys and validate outcomes against server-observed events. This addresses F1 and F2.
+3. **Enforce every privilege transition.** Test SQL, LDAP, service identities and agent tools at their own boundaries. This addresses F3 and F4.
+4. **Verify release provenance.** Compare all signed identity claims with an exact release policy, then test rollback and live-state effects. This addresses F4.
+5. **Preserve the incident trail.** Keep device, identity, application and release events correlated. This addresses F5 and enables validation of the earlier controls.
+6. **Close the race window.** Validate the exact object used and exercise the check/use boundary under concurrent changes. This addresses F6.
+7. **Harden binary input.** Bound copies, enable exploit mitigations and fuzz the exposed input path. This addresses F7.
 
-For acceptance, the owner should demonstrate the negative cases in a test environment: synthetic client results and replayed proofs are rejected; injected query and command input cannot change access; retrieved documents cannot grant agent tools; a correctly signed build with the wrong identity is refused; device and identity events can be reconstructed; a file swap after validation cannot expose protected plaintext; and an oversized binary input cannot redirect execution. These are testable control outcomes derived from the challenge evidence, not assertions about the existing SANS platform.
+For acceptance, the owner should demonstrate the negative cases in a test environment: a harmless NemesIIS marker cannot execute or trigger compilation; synthetic client results and replayed proofs are rejected; injected query and command input cannot change access; retrieved documents cannot grant agent tools; a correctly signed build with the wrong identity is refused; device and identity events can be reconstructed; a file swap after validation cannot expose protected plaintext; and an oversized binary input cannot redirect execution. These are testable control outcomes derived from the challenge evidence, not assertions about the existing SANS platform.
 
 The [objective index](/articles/) contains the full technical writeups in playthrough order. The [game world](/field-guide/) provides the illustrated story, map, items, hints and achievements; the [AI methodology](/methodology/) records tool use, human corrections and verification standards.

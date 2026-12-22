@@ -3,6 +3,7 @@ title = 'NemetwIISt: Security Desk'
 subtitle = 'Bonus objective · no points'
 date = 2026-12-20T09:47:40+01:00
 draft = false
+weight = 24
 description = 'A five-question incident reconstruction from proxy, Sysmon, ASP.NET and configuration evidence.'
 summary = 'Correlating a 163,382-byte exploit response with IIS compilation and coupon redemption identified the source, NemesIIS path, stolen directory, generated assembly and missing mitigation.'
 tags = ['HHC2026']
