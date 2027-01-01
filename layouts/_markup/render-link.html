@@ -1,0 +1,8 @@
+{{- $destination := .Destination -}}
+{{- $article := hasPrefix $destination "/articles/" -}}
+{{- $path := replaceRE "[?#].*$" "" $destination -}}
+{{- if and $article (ne $path "/articles/") (not (site.GetPage $path)) -}}
+<span class="unpublished-reference" title="Objective report in preparation">{{ .Text | safeHTML }}</span>
+{{- else -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}
