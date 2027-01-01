@@ -6,7 +6,7 @@ showTableOfContents: true
 ---
 
 The agent lives in the separate [HHC 2026 agent repository](https://github.com/rjohnsen/hhc-2026-agent).
-The [reviewed source snapshot](https://github.com/rjohnsen/hhc-2026-agent/tree/47e7be8)
+The [reviewed source snapshot](https://github.com/rjohnsen/hhc-2026-agent/tree/fc6dfb6)
 pins the implementation described here. Codex drove the [recorded playthrough](/methodology/recorded-playthrough/)
 through the local agent code, consulting manual writeups and live game feedback.
 The analyst supervised the run; Codex diagnosed and repaired blocked routes and
@@ -17,7 +17,7 @@ discovery of every answer or an unattended one-prompt completion.
 
 | Review point | Main source |
 | --- | --- |
-| Reviewer setup and claim boundary | [Codex and Chrome setup](https://github.com/rjohnsen/hhc-2026-agent/blob/47e7be8/docs/CODEX_SETUP.md), `docs/REVIEWER_GUIDE.md` and `AGENTS.md` |
+| Reviewer setup and claim boundary | [Codex and Chrome setup](https://github.com/rjohnsen/hhc-2026-agent/blob/fc6dfb6/docs/CODEX_SETUP.md), `docs/REVIEWER_GUIDE.md` and `AGENTS.md` |
 | Borrowed Chrome connection and challenge tab ownership | `agent/browser-session.cjs` and `agent/tab-scope.cjs` |
 | Worker status, deferrals and ordered Story route | `agent/story-runner.cjs`, `agent/story-next-target.cjs` and `agent/story-auto-step.cjs` |
 | Specialist selection and separate technical and Story checks | `agent/challenge-adapters.cjs` and `agent/objective-lifecycle.cjs` |

@@ -64,7 +64,7 @@ The lifecycle ledger's six `badge_import` records are **Buffer Overflow, Holiday
 
 ## Reviewable agent source
 
-The [agent source appendix](/methodology/agent-source/) identifies the modules and tests used for the campaign. The executable agent code is available in the separate [HHC 2026 agent repository](https://github.com/rjohnsen/hhc-2026-agent). The [reviewed commit](https://github.com/rjohnsen/hhc-2026-agent/tree/47e7be8) fixes the source version behind this description.
+The [agent source appendix](/methodology/agent-source/) identifies the modules and tests used for the campaign. The executable agent code is available in the separate [HHC 2026 agent repository](https://github.com/rjohnsen/hhc-2026-agent). The [reviewed commit](https://github.com/rjohnsen/hhc-2026-agent/tree/fc6dfb6) fixes the source version behind this description.
 
 | Source | What a reviewer can inspect |
 | --- | --- |
