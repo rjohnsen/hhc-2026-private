@@ -332,3 +332,6 @@ img.pyramid-panorama {
 @media (max-width: 640px) {
   .prose figure:has(img.author-portrait) { float: none; width: min(70%, 14rem); margin: .5rem auto 1.5rem; }
 }
+
+/* A short author note does not need article date or reading-time chrome. */
+body:has(img.author-portrait) #single_header > div.mt-1.mb-6 { display: none; }

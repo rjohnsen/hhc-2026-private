@@ -1,6 +1,7 @@
-﻿---
+---
 title: "About Roger Johnsen"
 description: "The security analyst behind the Holiday Hack Challenge 2026 investigations"
+date: 2027-01-01
 showTableOfContents: false
 ---
 
