@@ -12,7 +12,7 @@ showTableOfContents: true
 
 **reedphish** is the later AI-assisted player identity. I used **Daybreak Blue in ChatGPT and Codex** to inspect code, develop solvers, automate repeatable interactions and compare alternative methods with the original writeups. A solver using information learned from an existing writeup is not evidence that an agent independently discovered that solution. I identify such a dependency rather than presenting answer submission as autonomous problem solving.
 
-**rjohnsen1**, **rjohnsen2** and **rjohnsen3** were development and rehearsal identities. The five-part [recorded Story Mode playthrough](/methodology/recorded-playthrough/) used a fresh **rjohnsen4** player. The recordings cover the complete objective route and Santa ending with explicit human–Codex interventions where the engine stalled. They are evidence of a reference-assisted campaign, not of independent discovery or an unattended one-prompt solve.
+**rjohnsen1**, **rjohnsen2** and **rjohnsen3** were development and rehearsal identities. The five-part [recorded Story Mode playthrough](/methodology/recorded-playthrough/) used a fresh **rjohnsen4** player. The recordings cover the complete objective route and Santa ending with explicit human–Codex interventions where the engine stalled. Codex controlled the browser through the local agent code; OpenCode did not drive these recordings. They are evidence of a reference-assisted campaign, not of independent discovery or an unattended one-prompt solve.
 
 ## Investigation loop
 
@@ -64,7 +64,7 @@ The lifecycle ledger's six `badge_import` records are **Buffer Overflow, Holiday
 
 ## Reviewable agent source
 
-The [agent source appendix](/methodology/agent-source/) identifies the modules and tests used for the campaign. All executable agent code lives in the separate `HHC2026` repository. A public repository link is pending; this report does not present stale source snapshots as the current agent.
+The [agent source appendix](/methodology/agent-source/) identifies the modules and tests used for the campaign. The executable agent code is available in the separate [HHC 2026 agent repository](https://github.com/rjohnsen/hhc-2026-agent). The [reviewed commit](https://github.com/rjohnsen/hhc-2026-agent/tree/9b7bd82) fixes the source version behind this description.
 
 | Source | What a reviewer can inspect |
 | --- | --- |
@@ -74,7 +74,7 @@ The [agent source appendix](/methodology/agent-source/) identifies the modules a
 | `Objective lifecycle` | Allowed state transitions, required evidence and rejection of sensitive evidence fields. |
 | `Godot inspector` | The optional local-model suggestion path and its `executed: false` boundary. |
 
-The associated [test files and TAP result](/methodology/agent-source/) cover these boundaries. On 14 December 2026, `node --test` passed **32 of 32** selected offline tests in the complete agent repository. The tests check code behaviour; they do not substitute for server acceptance, player badge state or a genuine independent solve.
+The [agent source appendix](/methodology/agent-source/) explains how to review the current code. Its clean review snapshot passed **532 of 532 offline tests**. The tests check code behaviour; they do not substitute for server acceptance, player badge state or independent discovery.
 
 The most convincing AI contribution is a transparent improvement over a manual route. In [Holiday Portal](/articles/holiday-portal/), the manual account explains the spectral regulator and the nine-chamber expedition. The later investigation examined the completion protocol and constructed fast repeatable runs. The leaderboard capture is evidence of a recorded result, while the recovered client source explains only the client side of the protocol. Neither establishes the server's full timing rules.
 
@@ -100,4 +100,4 @@ The [Hints index](/field-guide/hints/) now routes readers to the **Hints** secti
 
 The campaign encountered challenge launch failures, changing browser state, pathfinding around holes in the Subterranean Chamber, and false starts when a CTF badge was selected but the challenge was not open. Those states prompted changes to the browser and navigation tooling; they are not counted as solved objectives. Solvers should record a checkpoint, verify the current challenge and player identity, and resume only from a state supported by the interface or server response.
 
-The repository holds scripts, run logs and supporting artefacts. Published articles retain the commands and observations needed to understand a result, but live tokens and instance credentials are not needed to reproduce the reasoning. The [executive report](/report/) translates the challenge lessons into defensive priorities.
+The source repository holds scripts and tests. Run logs and supporting artefacts remain in the private development workspace. Published articles retain the commands and observations needed to understand a result, while live tokens and instance credentials stay out of Git. The [executive report](/report/) translates the challenge lessons into defensive priorities.

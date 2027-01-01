@@ -1,38 +1,70 @@
-﻿---
+---
 title: "Agent source appendix"
-description: "A guide to the agent repository, historical tests and evidence boundaries"
+description: "How to inspect the Story Mode agent, its tests and the limits of the recorded run"
 date: 2026-12-14
-showTableOfContents: false
+showTableOfContents: true
 ---
 
-The agent code and executable tests are maintained in the separate `HHC2026` repository. This appendix identifies the modules behind the published evidence and the exact historical test commands. The agent repository has no public remote configured yet, so a source link will be added before publication. The tests require the complete agent repository to run.
+The agent lives in the separate [HHC 2026 agent repository](https://github.com/rjohnsen/hhc-2026-agent).
+The [reviewed source snapshot](https://github.com/rjohnsen/hhc-2026-agent/tree/9b7bd82)
+pins the implementation described here. Codex drove the [recorded playthrough](/methodology/recorded-playthrough/)
+through the local agent code, consulting manual writeups and live game feedback.
+The analyst supervised the run; Codex diagnosed and repaired blocked routes and
+solvers. This was a **reference-assisted Story Mode campaign**, not independent
+discovery of every answer or an unattended one-prompt completion.
 
-| Component | Source | Test |
-| --- | --- | --- |
-| Borrowed browser session | `browser-session.cjs` | Browser ownership and tab selection are described in the [methodology](/methodology/). |
-| Objective lifecycle | `objective-lifecycle.cjs` | `Lifecycle tests` |
-| CTF campaign | `ctf-campaign.cjs` | `Campaign tests` |
-| Challenge adapters | `challenge-adapters.cjs` | `Adapter tests` |
-| Optional Godot model inspector | `godot-inspector.cjs` | `Inspector tests` |
+## Start with the code
 
-The `TAP test output` records **32 passed, 0 failed** on Node.js 26.14.0 on 14 December 2026. The command was:
+| Review point | Main source |
+| --- | --- |
+| Reviewer setup and claim boundary | `docs/REVIEWER_GUIDE.md` and `AGENTS.md` |
+| Borrowed Chrome connection and challenge tab ownership | `agent/browser-session.cjs` and `agent/tab-scope.cjs` |
+| Worker status, deferrals and ordered Story route | `agent/story-runner.cjs`, `agent/story-next-target.cjs` and `agent/story-auto-step.cjs` |
+| Specialist selection and separate technical and Story checks | `agent/challenge-adapters.cjs` and `agent/objective-lifecycle.cjs` |
+| Portal protocol investigation | `portal-*.cjs` specialists and their tests |
+
+The repository also contains an optional OpenCode `/play-story` command and a local
+worker. OpenCode was used in earlier development, not to drive the five recordings.
+The worker reports a block independently of model response time. The source
+coverage audit
+lists paths implemented in code, but does not certify a live player's progress.
+
+## Reproduce the offline checks
+
+From a clean checkout with Node.js and npm:
 
 ```text
-node --test --test-reporter=tap agent/objective-lifecycle.test.cjs agent/ctf-campaign.test.cjs agent/challenge-adapters.test.cjs agent/godot-inspector.test.cjs
+npm ci
+npm test
+node agent/story-readiness.cjs
 ```
 
-The tests exercise evidence gates, badge import provenance, adapter contracts and the optional model-suggestion boundary. They are unit tests of the orchestration code. The [derived objective ledger](/resources/agent-objective-evidence.json) and individual [objective reports](/articles/) distinguish those code checks from observed challenge results and badge completion.
+The prepared review snapshot passed **532 of 532 offline tests**. These tests
+exercise navigation, browser scoping, challenge specialists, state transitions
+and failure handling with mocks and fixtures. They do not establish that a
+challenge server accepted a result, an NPC replied, a Story badge advanced or
+the endgame was reached on a new player. Those are distinct checks in the
+[methodology](/methodology/) and [five recordings](/methodology/recorded-playthrough/).
+
+Earlier development checkpoints recorded 32 selected tests and then 234 tests
+as more adapters were added. They are historical milestones, not the current
+test count. The [technical reverification](/methodology/technical-verification/)
+documents a separate set of live checks for six records previously imported
+from badge status.
 
 ## Reverification revision
 
-Agent commit `48e57f5` added the [technical reverification](/methodology/technical-verification/) and corrected a Holiday Hack Hero false-positive path. The previous verifier could see an already completed badge and return before a new song had finished. The revised solver waits for a fresh Expert result and a successful completion response from the server. Its first narrow timing window missed enough notes to fail the 95% threshold; the accepted replay struck all 402 notes. An intermediate 100% local result was also rejected as evidence when the test closed the frame before the server answered.
+An earlier Hero verifier could accept a pre-existing completion marker before
+a new song had finished. The revised path waits for a fresh Expert result and
+the server's completion response. Its first narrow timing window failed the
+accuracy threshold; the later replay reached the accepted result. This is one
+example of why the agent records a technical response separately from a badge
+that may have existed before the run.
 
-| Source | Review point |
-| --- | --- |
-| `Hero solver` and `tests` | Note scheduling, fresh result scene and server acceptance. |
-| `Updated adapter` and `tests` | An old `challenge-complete` label can no longer pass the technical check. |
-| `Fresh-run harness` | New sessions for Buffer Overflow, Holiday Hack Hero and HumanCHECK; it never treats a prior badge as a new run. |
-| `Printer forensics` and `G-code renderer` | Browser-side capture parsing, HID reconstruction and printable geometry. Visual reading remained an analyst-assisted step. |
-| `Evidence-ledger builder` | Checks the six local records and exports bounded, credential-free observations. |
+## Evidence and distribution boundary
 
-The `complete agent test output` records **234 passed, 0 failed** on 14 December 2026. It checks code paths; the [reverification records](/methodology/technical-verification/) supply the live observations.
+The review repository contains source, tests, the vendored third-party proof
+of concept with its licence, and the reviewer guide. Authenticated browser
+profiles, cookies, local challenge instances, run records and raw progression
+proofs stay out of Git. The five videos and the published report provide a
+bounded view of the campaign, including failures and human corrections.
