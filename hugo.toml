@@ -109,6 +109,12 @@ theme = 'blowfish'
   pageRef = "methodology"
   weight = 2
 
+[[menus.main]]
+  name = "Recorded playthrough"
+  parent = "security"
+  pageRef = "methodology/recorded-playthrough"
+  weight = 3
+
 [markup.goldmark.extensions.passthrough]
 enable = true
 

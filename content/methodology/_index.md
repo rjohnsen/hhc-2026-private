@@ -1,16 +1,18 @@
 ---
-title: "Two playthroughs, one chain of evidence"
-description: "How the two Holiday Hack Challenge 2026 playthroughs were investigated, automated and verified"
+title: "Manual investigation, AI development and a recorded Story run"
+description: "How the Holiday Hack Challenge 2026 investigations, agent development and recorded campaign were verified"
 showTableOfContents: true
 ---
 
-{{< lead >}}How a security analyst used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist tools and direct verification to investigate the challenge.{{< /lead >}}
+{{< lead >}}How a security analyst used ChatGPT Daybreak Blue in ChatGPT and Codex, specialist tools and direct verification to investigate the challenge and record a fresh Story Mode campaign.{{< /lead >}}
 
 ## Roles and chronology
 
 **rjohnsen** is my manual player identity and the source of the original writeups. As a security analyst, I drove the interfaces, spoke to NPCs, formed hypotheses, ran tools and recorded screenshots. I used **ChatGPT Daybreak Blue** to assist with analysis in several investigations; *manual* describes who controlled and verified the playthrough, not an absence of AI assistance.
 
 **reedphish** is the later AI-assisted player identity. I used **Daybreak Blue in ChatGPT and Codex** to inspect code, develop solvers, automate repeatable interactions and compare alternative methods with the original writeups. A solver using information learned from an existing writeup is not evidence that an agent independently discovered that solution. I identify such a dependency rather than presenting answer submission as autonomous problem solving.
+
+**rjohnsen1**, **rjohnsen2** and **rjohnsen3** were development and rehearsal identities. The five-part [recorded Story Mode playthrough](/methodology/recorded-playthrough/) used a fresh **rjohnsen4** player. The recordings cover the complete objective route and Santa ending with explicit human–Codex interventions where the engine stalled. They are evidence of a reference-assisted campaign, not of independent discovery or an unattended one-prompt solve.
 
 ## Investigation loop
 
@@ -35,7 +37,7 @@ The return arrow is as important as the success path: an attractive explanation 
 
 ## What the agent could and could not do
 
-The Codex project contains a browser session layer, world and objective records, CTF-mode discovery, challenge-specific adapters and verification methods. Adapters distinguish *technical completion* from *objective completion*. For Holiday Portal they also distinguish server-accepted progress from leaderboard registration. The portal adapter itself still reports that unattended campaign execution needs a specialist toolchain; the separate portal scripts and observed runs should therefore not be described as one fully autonomous campaign command.
+The Codex project contains a browser session layer, world and objective records, CTF-mode discovery, challenge-specific adapters and verification methods. Adapters distinguish *technical completion* from *objective completion*. For Holiday Portal they also distinguish server-accepted progress from leaderboard registration. The [recorded rjohnsen4 campaign](/methodology/recorded-playthrough/) reached all Story objective markers and the ending, but required live analyst–Codex diagnosis, code changes and retries. The portal scripts and observed runs should therefore not be described as one unattended autonomous campaign command.
 
 **Model boundary.** Daybreak Blue was used by the analyst in ChatGPT and Codex to investigate, write code and challenge explanations. The CTF campaign runner itself is deterministic Node.js and makes no Daybreak Blue call while it runs. A separate, opt-in Godot inspector can ask a local Ollama model to propose browser experiments; it records that suggestion as `executed: false`. A model proposal becomes evidence only after a tool or human performs the experiment and checks the result. The current implementation is therefore an AI-assisted investigation and toolchain, with specific automated challenge runs, rather than a continuously model-driven autonomous campaign.
 

@@ -48,5 +48,5 @@ The badge has a separate record for each inscription learned from an elf. These 
 
 ## Discovery and ending
 
-- **[I found Jason!!!](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementFoundJason)** — The badge congratulates the player on finding Jason. The available investigation does not establish the exact trigger, so no location or technique is inferred from this record.
+- **[I found Jason!!!](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementFoundJason)** — Jason was found in the Pyramid. After approaching and speaking to him in Story Mode, the live player gained the `spokeToJason` marker and the achievement card displayed its congratulatory message. This sequence confirms the encounter and award, without isolating which interaction first triggered the award.
 - **[You Won!](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementYouWon)** — The badge states that Project Permafrost was uncovered, FrostShip was grounded and FrostLink was offline. The [End Game](/articles/end-game/) account documents Santa's conversation and the credits. This ending record is distinct from optional challenge achievements.

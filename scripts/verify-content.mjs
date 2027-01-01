@@ -17,7 +17,12 @@ for (const entry of articles) {
   if (!/^## Customer assessment\s*$/m.test(body)) failures.push(`${file}: missing Customer assessment`);
   if (body.includes('Image not found in PDF export')) failures.push(`${file}: unresolved image placeholder`);
 }
-if (articles.length !== 22) failures.push(`expected 22 objective reports, found ${articles.length}`);
+if (articles.length !== 24) failures.push(`expected 24 objective reports, found ${articles.length}`);
+const recorded = read('content/methodology/recorded-playthrough.md');
+const videoIds = [...recorded.matchAll(/playthrough-video id="([A-Za-z0-9_-]{11})"/g)].map(match => match[1]);
+const expectedVideoIds = ['uQ7YNRyTfRU', 'yEGty31M0ek', 'OLrMrzXBodk', 'H5AcCrcxNsw', 'vgCCd6LVwb0'];
+if (JSON.stringify(videoIds) !== JSON.stringify(expectedVideoIds))
+  failures.push('recorded playthrough must embed all five supplied videos in order');
 if (hintIds.length !== 79 || new Set(hintIds).size !== 79)
   failures.push(`expected 79 distinct hint links, found ${hintIds.length} links and ${new Set(hintIds).size} identifiers`);
 
