@@ -1,7 +1,7 @@
 +++
 title = 'Reversing Introduction'
 date = 2026-11-29T13:49:58+01:00
-draft = false
+draft = true
 weight = 13
 description = 'Tracing a hidden debug path in a Linux binary and identifying a stack-based buffer overflow with Ghidra.'
 summary = 'A nine-step reverse engineering investigation: from compiler strings and control flow to a hidden modulo-42 debug menu and an unsafe strcpy.'

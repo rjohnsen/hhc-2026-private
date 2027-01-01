@@ -1,7 +1,7 @@
 +++
 title = 'Kubernetes Introduction'
 date = 2026-12-01T15:11:02+01:00
-draft = false
+draft = true
 weight = 20
 description = 'From a satellite ping form to Kubernetes Service Account impersonation and Secret disclosure.'
 summary = 'A Flask command injection provides a foothold in a Kubernetes Pod. The decisive finding is not root access, but an RBAC impersonation permission that turns a limited Service Account into a Secrets reader.'

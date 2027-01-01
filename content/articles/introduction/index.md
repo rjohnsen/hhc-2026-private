@@ -1,7 +1,7 @@
 ---
 title: "Introduction"
 date: 2026-11-19
-draft: false
+draft: true
 build:
   list: never
 description: "A manual investigation, AI-assisted development and a recorded Story Mode campaign through Holiday Hack Challenge 2026."

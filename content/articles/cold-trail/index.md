@@ -1,7 +1,7 @@
 +++
 title = 'Cold Trail'
 date = 2026-11-29T11:16:11+01:00
-draft = false
+draft = true
 weight = 12
 description = 'An API-driven incident investigation and response exercise in the North Pole SOC.'
 summary = 'Reverse engineering a simulated SOC portal, collecting structured evidence, reconstructing a multi-stage domain compromise, and automating containment.'

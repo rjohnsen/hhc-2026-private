@@ -1,7 +1,7 @@
 +++
 title = '3D Jigsaw Pyramid'
 date = 2026-11-30T09:25:03+01:00
-draft = false
+draft = true
 weight = 15
 description = 'Completing the impossible ninth pyramid by tracing a hidden client-side builder, recovering an exposed HMAC key, and forging a plausible signed result.'
 summary = 'The ninth pyramid cannot be solved within the timer by hand. The client, however, contains both an automatic builder and everything needed to sign a result the server will accept.'

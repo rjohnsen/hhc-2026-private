@@ -1,7 +1,7 @@
 +++
 title = 'DTMF'
 date = 2026-11-27T13:39:30+01:00
-draft = false
+draft = true
 weight = 9
 description = 'Recovering DTMF tones from a noisy audio recording using ChatGPT and spectral analysis.'
 summary = 'An investigation into how ChatGPT can be used to identify and decode DTMF tones embedded in a noisy train station recording.'

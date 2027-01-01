@@ -1,7 +1,7 @@
 +++
 title = 'The Eight Glyph'
 date = 2026-12-01T10:30:06+01:00
-draft = false
+draft = true
 weight = 18
 description = 'Decoding the eighth glyph through comparative analysis and inspection of the Holiday Hack Challenge game client.'
 summary = 'Seven known inscriptions, five unknown meanings, and a hidden spacecraft. A practical exercise in hypothesis testing, semantic analysis and client-side code inspection.'

@@ -1,7 +1,7 @@
 +++
 title = 'Buffer Overflow'
 date = 2026-11-30T10:04:54+01:00
-draft = false
+draft = true
 weight = 16
 description = 'Exploit a 32-bit stack buffer overflow with pwntools and GDB, calculate the exact EIP offset, identify a jmp esp gadget, and redirect execution into shellcode.'
 summary = 'A guided but complete stack buffer overflow: from the first controlled crash to an interactive shell.'

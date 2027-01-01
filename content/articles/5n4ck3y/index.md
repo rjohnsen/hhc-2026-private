@@ -1,7 +1,7 @@
 +++
 title = '5n4ck3y'
 date = 2026-11-27T14:43:36+01:00
-draft = false
+draft = true
 weight = 11
 description = 'Solving SN4CK3Y through Morse-code analysis, JavaScript inspection, and a prototype pollution vulnerability in its maintenance console.'
 summary = 'A crumpled ticket leads to a Morse-transmitted service flag. A vulnerable configuration merge then turns guest access into a Badge Vault bypass and reveals the final vend code.'

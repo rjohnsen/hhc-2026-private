@@ -1,7 +1,7 @@
 +++
 title = 'CLI Whetstone'
 date = 2026-11-27T07:59:24+01:00
-draft = false
+draft = true
 weight = 7
 description = 'WebSocket protocol analysis and a self-learning Playwright solver for the CLI Whetstone challenge.'
 summary = 'I used the game’s own feedback loop to build a persistent answer database and defeat both predictors with 12 correct answers and 60 points.'

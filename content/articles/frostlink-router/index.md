@@ -1,7 +1,7 @@
 +++
 title = 'FrostLink Router'
 date = 2026-12-02T08:33:22+01:00
-draft = false
+draft = true
 weight = 21
 description = 'Investigating a satellite relay through SPI flash acquisition, firmware reconstruction and offline FLNK traffic decryption.'
 summary = 'From a simulated hardware extraction bench to an encrypted satellite beacon: a controlled firmware investigation with evidence at each step.'

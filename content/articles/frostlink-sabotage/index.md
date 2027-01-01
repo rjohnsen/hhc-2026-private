@@ -1,7 +1,7 @@
 +++
 title = 'FrostLink Sabotage'
 date = 2026-12-02T10:03:24+01:00
-draft = false
+draft = true
 weight = 22
 description = 'An end-to-end investigation of FrostLink: badge/clearance investigation, LDAP injection, RAG poisoning, agent privilege escalation, Gitea and Sigstore identity confusion, eBPF analysis, and a physical emergency stop.'
 summary = 'From operator-route access to a stopped satellite launch: an evidence-driven walkthrough of the FrostLink Sabotage challenge.'

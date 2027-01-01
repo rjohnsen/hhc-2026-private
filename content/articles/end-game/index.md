@@ -1,7 +1,7 @@
 +++
 title = 'End Game'
 date = 2026-12-02T14:33:09+01:00
-draft = false
+draft = true
 weight = 25
 description = 'Returning to Santa after FrostLink Sabotage and examining the unexpected post-credits dialogue.'
 summary = 'The conclusion of the 2026 Holiday Hack Challenge, and one more block of ice.'

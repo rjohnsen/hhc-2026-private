@@ -2,7 +2,7 @@
 title = 'NemetwIISt'
 subtitle = 'Bonus objective · no points'
 date = 2026-12-20T10:49:48+01:00
-draft = false
+draft = true
 weight = 23
 description = 'Using the NemesIIS flaw to find and redeem the arcade coupon.'
 summary = 'Legacy ASP.NET path handling let a request execute in the IIS worker. A configuration-file coupon was then validated through the real storefront, while a forged arcade score was rejected.'

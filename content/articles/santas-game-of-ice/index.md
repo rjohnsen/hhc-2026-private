@@ -1,7 +1,7 @@
 +++
 title = "Santa's Game of Ice"
 date = 2026-11-20T11:04:40+01:00
-draft = false
+draft = true
 weight = 4
 description = 'Investigating Santa’s Game of Ice, automating the ice-field assignments, and replaying a signed Gold proof against a Silver attempt.'
 summary = 'A signed Gold proof was accepted for a different attempt that had earned Silver. I used three JavaScript scripts to reproduce the performances and demonstrate the mismatch in Official Records.'

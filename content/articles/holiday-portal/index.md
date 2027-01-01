@@ -1,7 +1,7 @@
 +++
 title = 'Holiday Portal'
 date = 2026-11-25T10:14:55+01:00
-draft = false
+draft = true
 weight = 6
 description = 'Two Holiday Portal expeditions: a manual spectral-regulator solution and an AI-assisted investigation of server-accepted progression and leaderboard timing.'
 summary = 'The rjohnsen playthrough cleared nine chambers; the later reedphish investigation traced completion packets and reached the overall leaderboard. The two results answer different questions.'
