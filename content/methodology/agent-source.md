@@ -23,6 +23,10 @@ This is an **AI-assisted, reference-assisted investigation**. The recordings sho
 
 The deterministic worker can run directly through Node.js; it does not need a model service to move. Codex provided the investigation and control loop during the recordings. Some specialists need live challenge instances or Python and Kali WSL tools. The source readiness audit describes implemented paths, not a guarantee that a new player's full campaign will run unattended.
 
+## Reverification revision
+
+An earlier Holiday Hack Hero verifier could accept a pre-existing completion marker before a new Expert song finished. The corrected solver waits for a fresh result scene and the server's completion response. During reverification, a narrow timing window missed the required accuracy, and another locally perfect result was rejected as evidence because the frame closed before the server replied. The later run met both checks. This illustrates why the agent records the technical response separately from an existing badge; the [technical reverification](/methodology/technical-verification/) gives the bounded evidence.
+
 ## Review the implementation
 
 | Review point | Source |
