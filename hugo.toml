@@ -115,6 +115,18 @@ theme = 'blowfish'
   pageRef = "methodology/recorded-playthrough"
   weight = 3
 
+[[menus.main]]
+  name = "Technical reverification"
+  parent = "security"
+  pageRef = "methodology/technical-verification"
+  weight = 4
+
+[[menus.main]]
+  name = "Agent source appendix"
+  parent = "security"
+  pageRef = "methodology/agent-source"
+  weight = 5
+
 [markup.goldmark.extensions.passthrough]
 enable = true
 

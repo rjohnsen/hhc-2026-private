@@ -55,6 +55,26 @@ for (const record of reverification.records) {
   }
 }
 
+const menuRefs = new Set([...read('hugo.toml').matchAll(/^\s*pageRef\s*=\s*"([^"]+)"/gm)].map(match => match[1]));
+function checkPublicNavigation(directory = 'content') {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) { checkPublicNavigation(file); continue; }
+    // Objective writeups are reached from the Objectives index, not each main-menu dropdown.
+    if (file.startsWith(path.join('content', 'articles') + path.sep) && file !== path.join('content', 'articles', '_index.md')) continue;
+    if (!entry.name.endsWith('.md') || file === path.join('content', '_index.md')) continue;
+    const source = read(file).replace(/^\uFEFF/, '');
+    const delimiter = source.startsWith('+++') ? '+++' : source.startsWith('---') ? '---' : null;
+    const frontMatter = delimiter ? source.split(delimiter, 3)[1] || '' : '';
+    if (/^draft\s*[:=]\s*true\s*$/m.test(frontMatter) || /^headless\s*[:=]\s*true\s*$/m.test(frontMatter)) continue;
+    const relative = path.relative('content', file).replaceAll(path.sep, '/');
+    const pageRef = relative.endsWith('/_index.md') ? relative.slice(0, -10)
+      : relative.endsWith('/index.md') ? relative.slice(0, -9)
+      : relative.slice(0, -3);
+    if (!menuRefs.has(pageRef)) failures.push('public page missing from main menu: ' + pageRef);
+  }
+}
+checkPublicNavigation();
 console.log(`${articles.length} objective reports; ${hintIds.length} hint links; ${achievementIds.length} achievement links; ${ledger.records.length} agent records; ${reverification.records.length} technical rechecks; ${failures.length} problems`);
 for (const failure of failures) console.error(failure);
 process.exitCode = failures.length ? 1 : 0;
