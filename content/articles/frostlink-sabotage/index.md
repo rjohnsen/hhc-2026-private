@@ -565,7 +565,7 @@ After `relay-verify` accepted and tested the candidate, the status map showed:
 {"key": 0, "value": 4}
 ```
 
-That was a delta of four from the zero baseline, consistent with the four shortened-marker frames and exceeding the documented threshold of three new aborts within ten seconds. The Mission Control incident recorder later independently reported that the **FrostGuard XDP watchdog tripped**. It is the combination of counter delta and incident status—not the counter alone—that established the watchdog event. The terminal screenshots do not independently show a second `bpftool net show` after the trip, so the **actual ingress detach** is supported by the watchdog's documented behaviour and the Mission Control event, not by a captured before-and-after interface attachment dump.
+That was a delta of four from the zero baseline, consistent with the four shortened-marker frames and exceeding the documented threshold of three new aborts within ten seconds. The Mission Control incident recorder later independently reported that the **FrostGuard XDP watchdog tripped**. It is the combination of counter delta and incident status, not the counter alone, that established the watchdog event. The terminal screenshots do not independently show a second `bpftool net show` after the trip, so the **actual ingress detach** is supported by the watchdog's documented behaviour and the Mission Control event, not by a captured before-and-after interface attachment dump.
 
 ![Post-verification FrostGuard status shows four abort events](/images/frostlink-sabotage-28.png)
 

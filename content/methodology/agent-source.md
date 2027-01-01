@@ -5,7 +5,7 @@ date: 2026-12-14
 showTableOfContents: true
 ---
 
-The [HHC 2026 agent repository](https://github.com/rjohnsen/hhc-2026-agent) contains the code used in the [five-part Story Mode playthrough](/methodology/recorded-playthrough/). The [reviewed source snapshot](https://github.com/rjohnsen/hhc-2026-agent/tree/cb7c9e2) fixes the version described here. Codex directed the local tools while the analyst supplied the original writeups, supervised the game, investigated failures and checked results.
+The [HHC 2026 agent repository](https://github.com/rjohnsen/hhc-2026-agent) contains the code used in the [five-part Story Mode playthrough](/methodology/recorded-playthrough/). The [reviewed source snapshot](https://github.com/rjohnsen/hhc-2026-agent/tree/86cba32) fixes the version described here. Codex directed the local tools while the analyst supplied the original writeups, supervised the game, investigated failures and checked results.
 
 ## Why the agent exists
 
@@ -31,7 +31,7 @@ An earlier Holiday Hack Hero verifier could accept a pre-existing completion mar
 
 | Review point | Source |
 | --- | --- |
-| Setup and a bounded Codex demonstration | [Codex and Chrome setup](https://github.com/rjohnsen/hhc-2026-agent/blob/cb7c9e2/docs/CODEX_SETUP.md) |
+| Setup and a bounded Codex demonstration | [Codex and Chrome setup](https://github.com/rjohnsen/hhc-2026-agent/blob/86cba32/docs/CODEX_SETUP.md) |
 | Claims and evidence boundaries | `docs/REVIEWER_GUIDE.md` and `AGENTS.md` |
 | Borrowed Chrome and challenge tab ownership | `agent/browser-session.cjs` and `agent/tab-scope.cjs` |
 | Navigation and Story route | `agent/navigation.cjs`, `agent/map-travel.cjs` and `agent/story-next-target.cjs` |

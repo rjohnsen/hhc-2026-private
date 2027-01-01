@@ -63,7 +63,7 @@ The indicator lamps became active, and the machine started emitting a repeating 
 
 This was the first useful pivot. The NPC had warned that the machine would not answer *in words*. I now had a radio-style message on the display and a signal to investigate.
 
-**A small radio detour:** `CQ` is a general call to any station listening, while `DE` identifies the station making the call. `CQ CQ DE 5N4CK3Y` is essentially *"Calling all stations, this is 5N4CK3Y."* For anyone familiar with amateur radio or CW (continuous-wave Morse), the display is a clue to the communication method—not the message itself.
+**A small radio detour:** `CQ` is a general call to any station listening, while `DE` identifies the station making the call. `CQ CQ DE 5N4CK3Y` is essentially *"Calling all stations, this is 5N4CK3Y."* For anyone familiar with amateur radio or CW (continuous-wave Morse), the display is a clue to the communication method, not the message itself.
 
 ### Investigation
 
@@ -401,7 +401,7 @@ The interesting part of this challenge was not guessing the codes. It was follow
 
 The Morse signal provided the intended path to the maintenance console. JavaScript analysis made that path reproducible and exposed an alternative way of reading the service flag. The second half then demonstrated a much more consequential mistake: **using data affected by a prototype-pollutable merge in an authorisation decision**.
 
-For an application handling untrusted JSON, the defensive lesson is to validate configuration against an explicit schema, reject dangerous property names such as `__proto__`, `constructor`, and `prototype`, avoid unsafe recursive merges, and evaluate administrative privileges from explicit server-controlled session properties—not from inherited object properties. Configuration and authorisation should be separate trust domains.
+For an application handling untrusted JSON, the defensive lesson is to validate configuration against an explicit schema, reject dangerous property names such as `__proto__`, `constructor`, and `prototype`, avoid unsafe recursive merges, and evaluate administrative privileges from explicit server-controlled session properties, not from inherited object properties. Configuration and authorisation should be separate trust domains.
 
 ## Customer assessment
 

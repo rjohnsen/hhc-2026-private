@@ -38,15 +38,15 @@ The game's [Achievements tab](https://2026.holidayhackchallenge.com/badge?sectio
 
 The badge has a separate record for each inscription learned from an elf. These correspond to the seven entries in the [translation journal](/field-guide/journal/), rather than seven additional technical objectives.
 
-1. [Translation Recorded: The Growing Mountain](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph1) — Alabaster Snowball, Passageway.
-2. [Translation Recorded: The Locked Vessel](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph2) — Fitzy Shortstack, Grand Gallery.
-3. [Translation Recorded: The Sealed Gaze](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph3) — Eve Snowshoes, Subterranean Chamber.
-4. [Translation Recorded: Into the Heavens](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph4) — Poinsettia McMittens, Grand Gallery.
-5. [Translation Recorded: The Endless Watchers](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph5) — Bubble Lightington, Passageway.
-6. [Translation Recorded: The Opened Watch](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph6) — Sparkle Redberry, Antechamber.
-7. [Translation Recorded: The Watcher Crowned](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph7) — Rose Mold, King's Chamber.
+1. [Translation Recorded: The Growing Mountain](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph1): Alabaster Snowball, Passageway.
+2. [Translation Recorded: The Locked Vessel](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph2): Fitzy Shortstack, Grand Gallery.
+3. [Translation Recorded: The Sealed Gaze](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph3): Eve Snowshoes, Subterranean Chamber.
+4. [Translation Recorded: Into the Heavens](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph4): Poinsettia McMittens, Grand Gallery.
+5. [Translation Recorded: The Endless Watchers](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph5): Bubble Lightington, Passageway.
+6. [Translation Recorded: The Opened Watch](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph6): Sparkle Redberry, Antechamber.
+7. [Translation Recorded: The Watcher Crowned](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementGlyph7): Rose Mold, King's Chamber.
 
 ## Discovery and ending
 
-- **[I found Jason!!!](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementFoundJason)** — Jason was found in the Pyramid. After approaching and speaking to him in Story Mode, the live player gained the `spokeToJason` marker and the achievement card displayed its congratulatory message. This sequence confirms the encounter and award, without isolating which interaction first triggered the award.
-- **[You Won!](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementYouWon)** — The badge states that Project Permafrost was uncovered, FrostShip was grounded and FrostLink was offline. The [End Game](/articles/end-game/) account documents Santa's conversation and the credits. This ending record is distinct from optional challenge achievements.
+- **[I found Jason!!!](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementFoundJason)**. Jason was found in the Pyramid. After approaching and speaking to him in Story Mode, the live player gained the `spokeToJason` marker and the achievement card displayed its congratulatory message. This sequence confirms the encounter and award, without isolating which interaction first triggered the award.
+- **[You Won!](https://2026.holidayhackchallenge.com/badge?section=achievement&id=achievementYouWon)**. The badge states that Project Permafrost was uncovered, FrostShip was grounded and FrostLink was offline. The [End Game](/articles/end-game/) account documents Santa's conversation and the credits. This ending record is distinct from optional challenge achievements.

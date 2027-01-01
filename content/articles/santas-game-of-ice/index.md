@@ -163,7 +163,7 @@ The following sequence worked in five pulses, using three changes:
 | 1 | `(5,8)` | Make alive |
 | 2 | `(7,8)` | Make dead |
 | 3 | `(4,4)` | Make alive |
-| 4–5 | — | No edit |
+| 4–5 | None | No edit |
 
 The move list in `01-relight-toyshop.js` is:
 
@@ -199,7 +199,7 @@ For Gold, I needed to achieve this with no more than three edits. The following 
 | --- | --- | --- |
 | 1 | `(6,5)` | Make alive |
 | 2 | `(7,7)` | Make dead |
-| 3–13 | — | No edit |
+| 3–13 | None | No edit |
 
 The complete move list in `02-clear-entrance-gold.js` was:
 
@@ -267,7 +267,7 @@ I started a fresh entrance attempt and used the following moves:
 | 2 | `(7,7)` | Make dead |
 | 3 | `(3,4)` | Make dead |
 | 4 | `(4,6)` | Make alive |
-| 5–13 | — | No edit |
+| 5–13 | None | No edit |
 
 These are the same first two changes as the Gold sequence, followed by two additional edits. The final board was still stable and the entrance was clear, but the activity consumed four edits.
 

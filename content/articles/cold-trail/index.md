@@ -304,7 +304,7 @@ The reconstructed alert timeline is shown below. All timestamps are UTC and belo
 
 The report IDs in the table have the common prefix `evt-pyramid-`. These IDs provide a pivot from the alert summary into the underlying event data. The table describes the observed activity, not every possible action between the recorded events.
 
-#### Act 1 — How they got in
+#### Act 1: How they got in
 
 ##### The way in
 
@@ -365,7 +365,7 @@ The two answers were accepted by the portal. This was an important distinction f
 
 **Answer:** `frostlink-cdn.planetfrost.icu`
 
-#### Act 2 — Digging deeper
+#### Act 2: Digging deeper
 
 The initial compromise was only the beginning. Incident 102 described the subsequent compromise of Active Directory and the research environment. Following the user, device and process entities exposed a chain of related behaviour.
 
@@ -395,7 +395,7 @@ The next alert described `svc-telemetry` being added to `Domain Admins` by `adm-
 
 **Answer:** `svc-telemetry`
 
-#### Act 3 — What they came for
+#### Act 3: What they came for
 
 The attacker eventually reached `np-research-01`, the server hosting the pyramid research. The archive-staging alert described research documents concerning decoded glyphs, constellation analysis and a growth model being compressed into an archive named `np_research_archive.zip` under `C:\Windows\Temp`.
 
@@ -403,7 +403,7 @@ A scheduled task named `ResearchSync` was subsequently created. The exfiltration
 
 **Answer:** `np-research-01`
 
-#### Act 4 — Shutting it down
+#### Act 4: Shutting it down
 
 At this point the task changed from investigation to response. The portal required four actions: block an external address, isolate the initial workstation, isolate the research server and disable the persistence account.
 

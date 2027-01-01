@@ -447,10 +447,10 @@ The following files contain the implementation and the recorded data used in thi
 |---|---|
 | [Python solver](/resources/cli-whetstone/cli-whetstone-solver.py) | Playwright-based implementation used in both recorded matches. |
 | [Knowledge database](/resources/cli-whetstone/cli-whetstone-answers.json) | Twelve scenario/template keys and their correct answers. |
-| [Learning match — questions](/resources/cli-whetstone/cli-whetstone-learning-questions.json) | Question records from the passive collection run. |
-| [Learning match — result](/resources/cli-whetstone/cli-whetstone-learning-result.json) | Server-reported outcome and standings. |
-| [Solver match — questions](/resources/cli-whetstone/cli-whetstone-solver-questions.json) | Automated answers and server-reported reaction times. |
-| [Solver match — result](/resources/cli-whetstone/cli-whetstone-solver-result.json) | Server-reported outcome and standings. |
+| [Learning match: questions](/resources/cli-whetstone/cli-whetstone-learning-questions.json) | Question records from the passive collection run. |
+| [Learning match: result](/resources/cli-whetstone/cli-whetstone-learning-result.json) | Server-reported outcome and standings. |
+| [Solver match: questions](/resources/cli-whetstone/cli-whetstone-solver-questions.json) | Automated answers and server-reported reaction times. |
+| [Solver match: result](/resources/cli-whetstone/cli-whetstone-solver-result.json) | Server-reported outcome and standings. |
 
 To reproduce the experiment, download the Python solver as `whetstone_v12.py` into a fresh directory, use a dedicated browser profile with no previously learned Whetstone answers, and follow the CDP setup above. Run with `--learn-only` and leave the questions unanswered. Once the match ends, the script will have written `evidence/answers.json`. Start the solver again without `--learn-only` and enter a new match. If the same questions recur, the solver will answer them automatically. If using the supplied knowledge database instead, save it as `evidence/answers.json` before starting the solver.
 
@@ -464,7 +464,7 @@ Locate empty directories that could be cleaned up
 
 Completed command: `find . -type d -empty`
 
-![Question 01 — correct answer](/images/cli-whetstone-question-01-reveal.png)
+![Question 01: correct answer](/images/cli-whetstone-question-01-reveal.png)
 
 ### Question 02
 
@@ -472,7 +472,7 @@ Find only directories named 'src' in the project
 
 Completed command: `find . -name 'src' -type d`
 
-![Question 02 — correct answer](/images/cli-whetstone-question-02-reveal.png)
+![Question 02: correct answer](/images/cli-whetstone-question-02-reveal.png)
 
 ### Question 03
 
@@ -480,7 +480,7 @@ Output found filenames separated by null characters for xargs -0
 
 Completed command: `find . -name '*.tmp' -print0`
 
-![Question 03 — correct answer](/images/cli-whetstone-question-03-reveal.png)
+![Question 03: correct answer](/images/cli-whetstone-question-03-reveal.png)
 
 ### Question 04
 
@@ -488,7 +488,7 @@ Show found files in ls -dils format with inode and blocks
 
 Completed command: `find /tmp -type f -ls`
 
-![Question 04 — correct answer](/images/cli-whetstone-question-04-reveal.png)
+![Question 04: correct answer](/images/cli-whetstone-question-04-reveal.png)
 
 ### Question 05
 
@@ -496,7 +496,7 @@ Display the filename on stdout after each match (default behavior)
 
 Completed command: `find . -name '*.txt' -print`
 
-![Question 05 — correct answer](/images/cli-whetstone-question-05-reveal.png)
+![Question 05: correct answer](/images/cli-whetstone-question-05-reveal.png)
 
 ### Question 06
 
@@ -504,7 +504,7 @@ Find all README files regardless of case (readme, README, Readme)
 
 Completed command: `find . -iname 'readme*'`
 
-![Question 06 — correct answer](/images/cli-whetstone-question-06-reveal.png)
+![Question 06: correct answer](/images/cli-whetstone-question-06-reveal.png)
 
 ### Question 07
 
@@ -512,7 +512,7 @@ Find all zero-length files in the directory
 
 Completed command: `find . -type f -empty`
 
-![Question 07 — correct answer](/images/cli-whetstone-question-07-reveal.png)
+![Question 07: correct answer](/images/cli-whetstone-question-07-reveal.png)
 
 ### Question 08
 
@@ -520,7 +520,7 @@ Search for files named exactly 'config.json' in /etc
 
 Completed command: `find /etc -name 'config.json'`
 
-![Question 08 — correct answer](/images/cli-whetstone-question-08-reveal.png)
+![Question 08: correct answer](/images/cli-whetstone-question-08-reveal.png)
 
 ### Question 09
 
@@ -528,7 +528,7 @@ Delete all empty files from the temp directory
 
 Completed command: `find /tmp -type f -empty -delete`
 
-![Question 09 — correct answer](/images/cli-whetstone-question-09-reveal.png)
+![Question 09: correct answer](/images/cli-whetstone-question-09-reveal.png)
 
 ### Question 10
 
@@ -536,7 +536,7 @@ List all symbolic links in /usr/bin
 
 Completed command: `find /usr/bin -type l`
 
-![Question 10 — correct answer](/images/cli-whetstone-question-10-reveal.png)
+![Question 10: correct answer](/images/cli-whetstone-question-10-reveal.png)
 
 ### Question 11
 
@@ -544,7 +544,7 @@ Locate all Python source files in the current directory tree
 
 Completed command: `find . -name '*.py'`
 
-![Question 11 — correct answer](/images/cli-whetstone-question-11-reveal.png)
+![Question 11: correct answer](/images/cli-whetstone-question-11-reveal.png)
 
 ### Question 12
 
@@ -552,7 +552,7 @@ Find all regular files (not directories or links) under /var/log
 
 Completed command: `find /var/log -type f`
 
-![Question 12 — correct answer](/images/cli-whetstone-question-12-reveal.png)
+![Question 12: correct answer](/images/cli-whetstone-question-12-reveal.png)
 
 ## Hints
 

@@ -331,9 +331,9 @@ These hints were recorded in the game badge. Each title opens its original recor
 
 All three Python tools use only the standard library and are available directly from this site:
 
-- [extract_pck.py — Godot PCK extractor](/resources/freezer-dream/extract_pck.py)
-- [hhz_save_tool.py — HHZ save decoder, encoder and HMAC verifier](/resources/freezer-dream/hhz_save_tool.py)
-- [modify_save.py — Tournament combat-stat modifier](/resources/freezer-dream/modify_save.py)
+- [extract_pck.py: Godot PCK extractor](/resources/freezer-dream/extract_pck.py)
+- [hhz_save_tool.py: HHZ save decoder, encoder and HMAC verifier](/resources/freezer-dream/hhz_save_tool.py)
+- [modify_save.py: Tournament combat-stat modifier](/resources/freezer-dream/modify_save.py)
 
 These tools work with the reader's own exported checkpoint. The workflow does not depend on downloading a pre-forged save or using another player's owner token. An existing, legitimate Tournament checkpoint is still required.
 

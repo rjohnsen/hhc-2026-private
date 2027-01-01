@@ -17,31 +17,31 @@ This was a **reference-assisted** playthrough. Codex used the manual writeups, c
 
 | Part | Recorded objectives or ending | What to watch for |
 | --- | --- | --- |
-| [1](#part-1--the-first-five) | Orientation, Holiday Hack Hero, Sorting, SARIF, DTMF | The first five Story gates and their follow-up checks. |
-| [2](#part-2--out-to-the-pyramid) | Santa's Game of Ice, Holiday Hack Z, CLI Whetstone, Holiday Portal, 3D Jigsaw Pyramid | Five varied challenge surfaces along the pyramid route. |
-| [3](#part-3--through-the-gallery) | Reversing Introduction, Buffer Overflow, 5n4ck3y, SQL Injection, Race Condition | Five technical investigations before the glyph and command areas. |
-| [4](#part-4--the-command-chain) | The Eight Glyph, Kubernetes Introduction, 3D Printer, Cold Trail, Prishing | Session attribution and temporary-instance handovers required live diagnosis. |
-| [5](#part-5--grounding-frostlink) | FrostLink Router, NemetwIISt, NemetwIISt: Security Desk, FrostLink Sabotage, End Game | Firmware analysis, a bonus-case caveat, a repaired safety-control bug and Santa's ending. |
+| [1](#part-1-the-first-five) | Orientation, Holiday Hack Hero, Sorting, SARIF, DTMF | The first five Story gates and their follow-up checks. |
+| [2](#part-2-out-to-the-pyramid) | Santa's Game of Ice, Holiday Hack Z, CLI Whetstone, Holiday Portal, 3D Jigsaw Pyramid | Five varied challenge surfaces along the pyramid route. |
+| [3](#part-3-through-the-gallery) | Reversing Introduction, Buffer Overflow, 5n4ck3y, SQL Injection, Race Condition | Five technical investigations before the glyph and command areas. |
+| [4](#part-4-the-command-chain) | The Eight Glyph, Kubernetes Introduction, 3D Printer, Cold Trail, Prishing | Session attribution and temporary-instance handovers required live diagnosis. |
+| [5](#part-5-grounding-frostlink) | FrostLink Router, NemetwIISt, NemetwIISt: Security Desk, FrostLink Sabotage, End Game | Firmware analysis, a bonus-case caveat, a repaired safety-control bug and Santa's ending. |
 
-## Part 1 — The first five
+## Part 1: The first five
 
 {{< playthrough-video id="uQ7YNRyTfRU" title="Part 1: Orientation, Hero, Sorting, SARIF and DTMF" >}}
 
 The route begins with [Orientation](/articles/holiday-hack-orientation/) and proceeds through [Holiday Hack Hero](/articles/holiday-hack-hero/), [the Shared Responsibility Sorting Game](/articles/the-shared-responsibility-sorting-game/), [SARIF](/articles/sarif/) and [DTMF](/articles/dtmf/). The agent checked challenge results and NPC follow-up instead of treating a selected terminal or an old badge as a new solve. DTMF's accepted result survived a slow return from the badge page; the lifecycle handling was subsequently corrected so that this delay could not erase an accepted result.
 
-## Part 2 — Out to the pyramid
+## Part 2: Out to the pyramid
 
 {{< playthrough-video id="yEGty31M0ek" title="Part 2: Ice, Holiday Hack Z, Whetstone, Holiday Portal and Jigsaw" >}}
 
 This segment covers [Santa's Game of Ice](/articles/santas-game-of-ice/), [Holiday Hack Z](/articles/holiday-hack-z/), [CLI Whetstone](/articles/cli-whetstone/), [Holiday Portal](/articles/holiday-portal/) and [3D Jigsaw Pyramid](/articles/3d-jigsaw-pyramid/). Ice needed its visible *Begin Relight the Toyshop* control activated before the solver could continue. The Portal replay belongs to this campaign; it should not be conflated with the earlier reedphish leaderboard result or taken as proof that rjohnsen4 received the same ranking.
 
-## Part 3 — Through the gallery
+## Part 3: Through the gallery
 
 {{< playthrough-video id="OLrMrzXBodk" title="Part 3: Reversing, Buffer Overflow, 5n4ck3y, SQL Injection and Race Condition" >}}
 
 The five objectives are [Reversing Introduction](/articles/reversing-introduction/), [Buffer Overflow](/articles/buffer-overflow/), [5n4ck3y](/articles/5n4ck3y/), [SQL Injection](/articles/sql-injection/) and [Race Condition](/articles/race-condition/). On the way through the Passageway, the north-arrow movement key failed at a junction while `w` still moved the player. The navigation code learned that observed alternative. The SQL adapter also had to reject a login response that returned to the form instead of establishing an authenticated session. Both corrections were checked against the live route before the segment was counted complete.
 
-## Part 4 — The command chain
+## Part 4: The command chain
 
 {{< playthrough-video id="H5AcCrcxNsw" title="Part 4: Eighth Glyph, Kubernetes, 3D Printer, Cold Trail and Prishing" >}}
 
@@ -49,7 +49,7 @@ The five objectives are [Reversing Introduction](/articles/reversing-introductio
 
 [Cold Trail](/articles/cold-trail/) and [Prishing](/articles/phrishing/) each used a temporary GateXOR instance. GateXOR had to retire the preceding instance before provisioning the next one, which outlasted the worker's first wait. The analyst and Codex inspected the launcher, waited for its live target, and resumed the saved solver state. A duplicate launch during Cold Trail caused a task-conflict notice; the original job continued and eventually supplied the instance. Both objectives were counted only after their technical work, Story markers and NPC follow-up were observed.
 
-## Part 5 — Grounding FrostLink
+## Part 5: Grounding FrostLink
 
 {{< playthrough-video id="vgCCd6LVwb0" title="Part 5: FrostLink Router, both NemetwIISt cases, FrostLink Sabotage and End Game" >}}
 

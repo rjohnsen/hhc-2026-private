@@ -58,7 +58,7 @@ The application presents ten satellites in a dropdown. Each has a private IP add
 
 ![FrostLink Satellite Pinger with the satellite selector open](/images/kubernetes-introduction-1.png)
 
-*Figure 1 — The actual FrostLink Satellite Pinger interface captured during the investigation.*
+*Figure 1: The actual FrostLink Satellite Pinger interface captured during the investigation.*
 
 The form is straightforward:
 

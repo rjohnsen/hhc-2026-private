@@ -75,7 +75,7 @@ The following challenges are associated with the seven translations. I later cor
 
 Rather than try to assign a unique English word to every symbol in the pyramid, I focused on the five symbols required by the altar. The known inscriptions provide the context necessary to distinguish their meanings.
 
-#### Inscription 1 — Passageway
+#### Inscription 1: Passageway
 
 ![Reference inscription 1](/images/the-eight-glyph-2.png)
 
@@ -85,7 +85,7 @@ Rather than try to assign a unique English word to every symbol in the pyramid, 
 
 The mountain, rising columns, frozen ground, repeated marks and horizon establish some of the visual vocabulary. None is a direct match for the five target symbols. This inscription is still useful when comparing the mountain and frozen ground with later references. In particular, the rising columns are not the same symbol as the vessel with an upward arrow.
 
-#### Inscription 2 — Grand Gallery
+#### Inscription 2: Grand Gallery
 
 ![Reference inscription 2](/images/the-eight-glyph-3.png)
 
@@ -95,7 +95,7 @@ The mountain, rising columns, frozen ground, repeated marks and horizon establis
 
 The snowflake surrounded by rays matches the fourth symbol on the altar. Its meaning is **winter**. The plain vessel is a useful contrast to the vessel with an upward arrow in the target inscription; the latter represents a different concept.
 
-#### Inscription 3 — Subterranean Chamber
+#### Inscription 3: Subterranean Chamber
 
 ![Reference inscription 3](/images/the-eight-glyph-4.png)
 
@@ -105,7 +105,7 @@ The snowflake surrounded by rays matches the fourth symbol on the altar. Its mea
 
 The crystal on a pedestal is the **artifact**. The open doorway expresses **reveal** or **open**, while the final circular symbol expresses **gaze**. This gives us three important matches, although their precise grammatical roles still need to be established.
 
-#### Inscription 4 — Grand Gallery
+#### Inscription 4: Grand Gallery
 
 ![Reference inscription 4](/images/the-eight-glyph-5.png)
 
@@ -115,7 +115,7 @@ The crystal on a pedestal is the **artifact**. The open doorway expresses **reve
 
 This is the most important reference for the first altar symbol. The vessel with the upward arrow appears in the fourth position and corresponds to **launched**. The open doorway, which we previously interpreted as reveal, is used here to express release. The surrounding words change, but the underlying concept remains recognisable.
 
-#### Inscription 5 — Passageway
+#### Inscription 5: Passageway
 
 ![Reference inscription 5](/images/the-eight-glyph-6.png)
 
@@ -125,7 +125,7 @@ This is the most important reference for the first altar symbol. The vessel with
 
 The circular symbol occurs in the second position and corresponds to **watchers**. This supports an interpretation related to observation or watching rather than, for example, a planet or an energy source. Earth has its own distinct symbol in this inscription.
 
-#### Inscription 6 — Antechamber
+#### Inscription 6: Antechamber
 
 ![Reference inscription 6](/images/the-eight-glyph-7.png)
 
@@ -135,7 +135,7 @@ The circular symbol occurs in the second position and corresponds to **watchers*
 
 This inscription is particularly useful because the first two symbols give us the words **watch** and **opens**. Both also appear in the target inscription. Unlike the previous references, this translation provides the exact forms that ultimately worked in the final answer.
 
-#### Inscription 7 — King's Chamber
+#### Inscription 7: King's Chamber
 
 ![Reference inscription 7](/images/the-eight-glyph-8.png)
 

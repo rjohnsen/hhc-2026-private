@@ -41,7 +41,7 @@ I used the platform's **Strings** and **Decompilation** views for the guided inv
 
 ### Initial observations
 
-#### Step 1 — Identify the compiler and target platform
+#### Step 1: Identify the compiler and target platform
 
 I started with the **Strings** tab. Alongside menu text and standard C library functions, one string identified the compiler build:
 
@@ -76,7 +76,7 @@ So we were dealing with a **32-bit Linux ELF executable**, with symbols still pr
 
 ### Investigation
 
-#### Step 2 — Follow user input from `main`
+#### Step 2: Follow user input from `main`
 
 The second question asked which function processes the user's menu selection. I selected `main` in the Decompilation tab and focused on the input-handling sequence:
 
@@ -104,7 +104,7 @@ There is a useful technical distinction here. The exercise refers to `main` as t
 
 **Step 2 answer:** `func_choice`
 
-#### Step 3 — Trace the control flow
+#### Step 3: Trace the control flow
 
 I then opened `func_choice`. This was the first indication that the displayed menu did not tell the whole story.
 
@@ -156,7 +156,7 @@ The assembly is more elaborate than the C code. It includes an `imul` with the c
 
 **Step 3 answer:** `modulo`
 
-#### Step 4 — Recover the secret number
+#### Step 4: Recover the secret number
 
 The previous function also answers the next question. The divisor is `0x2a`, or **42** in decimal.
 
@@ -176,7 +176,7 @@ This is obscurity, not authentication. The path is absent from the menu, but its
 
 **Step 4 answer:** `42`
 
-#### Step 5 — Discover the undocumented debug path
+#### Step 5: Discover the undocumented debug path
 
 The branch for a zero remainder contains the function call:
 
@@ -199,7 +199,7 @@ The comparison checks for a zero return value. If the result is not zero, execut
 
 **Step 5 answer:** `func_debug`
 
-#### Step 6 — Follow the debug menu to block verification
+#### Step 6: Follow the debug menu to block verification
 
 Opening `func_debug` exposed a second menu that was not advertised by the original program:
 
@@ -248,7 +248,7 @@ The important finding was not just the function's name. We had established **rea
 
 **Step 6 answer:** `func_block_verification`
 
-#### Step 7 — Compare the buffers
+#### Step 7: Compare the buffers
 
 I opened `func_block_verification`, where Ghidra revealed two local character arrays:
 
@@ -272,7 +272,7 @@ However, the next line moves the data to a much smaller destination. The input l
 
 **Step 7 answer:** `512`
 
-#### Step 8 — Identify the unsafe operation
+#### Step 8: Identify the unsafe operation
 
 The unsafe function is `strcpy`:
 
@@ -294,7 +294,7 @@ The exact PLT addresses are useful when cross-checking the static analysis, but 
 
 **Step 8 answer:** `strcpy`
 
-#### Step 9 — Understand the overflow
+#### Step 9: Understand the overflow
 
 The final question asked for the destination buffer's size. Ghidra showed `char local_8c[132]`, so the answer was **132**.
 
@@ -375,7 +375,7 @@ One additional finding deserves a note: the binary contains a function named `fu
 
 - [MITRE CWE-121: Stack-based Buffer Overflow](https://cwe.mitre.org/data/definitions/121.html)
 - [MITRE CWE-120: Buffer Copy without Checking Size of Input](https://cwe.mitre.org/data/definitions/120.html)
-- [Ghidra — NSA's software reverse engineering framework](https://github.com/NationalSecurityAgency/ghidra)
+- [Ghidra: NSA's software reverse engineering framework](https://github.com/NationalSecurityAgency/ghidra)
 
 ## Hints
 
